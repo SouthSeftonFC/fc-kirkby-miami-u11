@@ -345,8 +345,11 @@
                     <span>📊</span>
                     <span>Matchday Lineup Sheet</span>
                 </button>
-                <button id="md-mode-shape" onclick="setMatchdayBoard('shape')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-pink-600 text-white shadow-sm transition">
-                    3-2-1 Base Shape
+                <button id="md-mode-attack" onclick="setMatchdayBoard('attack')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-pink-600 text-white shadow-sm transition">
+                    Attacking Shape
+                </button>
+                <button id="md-mode-defence" onclick="setMatchdayBoard('defence')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-zinc-100 text-zinc-800 hover:bg-zinc-200 transition">
+                    Defensive Shape
                 </button>
                 <button id="md-mode-kickin-att" onclick="setMatchdayBoard('kickin_att')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-zinc-100 text-zinc-800 hover:bg-zinc-200 transition">
                     Attacking Kick-In
@@ -362,8 +365,8 @@
             <div class="lg:col-span-7 bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-zinc-200/80 space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <span id="md-board-tag" class="text-xs font-extrabold uppercase tracking-wider text-pink-600">7v7 Formation</span>
-                        <h3 id="md-board-title" class="text-lg font-bold text-zinc-950">3-2-1 Shape (GK + 3 Defenders + 2 Midfielders + 1 Striker)</h3>
+                        <span id="md-board-tag" class="text-xs font-extrabold uppercase tracking-wider text-pink-600">7v7 Attacking Formation</span>
+                        <h3 id="md-board-title" class="text-lg font-bold text-zinc-950">3-2-1 In Possession (Wide Defenders High &amp; Stretched)</h3>
                     </div>
                     <span class="px-2.5 py-1 rounded-lg bg-zinc-900 text-pink-300 text-xs font-bold">Size 3 Ball</span>
                 </div>
@@ -373,13 +376,16 @@
                     <div class="flex flex-wrap items-center gap-1.5">
                         <span class="text-[10px] font-extrabold uppercase tracking-wider text-pink-400 px-1.5">Board Tool:</span>
                         <button id="md-tool-move" onclick="setMatchdayTool('move')" class="px-2.5 py-1 rounded-lg font-bold bg-pink-600 text-white transition">
-                            ✋ Drag Players / Tips
+                            ✋ Drag Players / Arrows
                         </button>
                         <button id="md-tool-run" onclick="setMatchdayTool('run')" class="px-2.5 py-1 rounded-lg font-bold bg-zinc-800 text-zinc-300 hover:text-white transition">
                             + Cover/Run Arrow
                         </button>
                         <button id="md-tool-pass" onclick="setMatchdayTool('pass')" class="px-2.5 py-1 rounded-lg font-bold bg-zinc-800 text-zinc-300 hover:text-white transition">
                             + Pass Arrow
+                        </button>
+                        <button id="md-tool-dribble" onclick="setMatchdayTool('dribble')" class="px-2.5 py-1 rounded-lg font-bold bg-zinc-800 text-zinc-300 hover:text-white transition">
+                            + Dribble/Press Arrow
                         </button>
                     </div>
                     <div class="flex items-center gap-1.5">
@@ -403,6 +409,9 @@
                             </marker>
                             <marker id="md-arrow-run" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#f472b6" />
+                            </marker>
+                            <marker id="md-arrow-dribble" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#facc15" />
                             </marker>
                         </defs>
 
@@ -2275,7 +2284,7 @@
         let currentWeekIdx = 0;
         let currentPhaseIdx = 0;
         let currentView = "plan";
-        let matchdayBoardMode = "shape";
+        let matchdayBoardMode = "attack";
         let isCoachMode = false;
         // SHA-256 hash of default Coach PIN ("8592")
         let coachPinHash = "57f01a08456c4a0d547c8e5c0a1813bc34499038c4e82112708660066b64c11c";
@@ -2312,23 +2321,43 @@
 
         function createDefaultMatchdayBoards() {
             return {
-                shape: {
+                attack: {
                     nodes: [
-                        { id: "GK", slot: "GK", x: 120, y: 250, label: "GK", sub: "Keeper", color: "#09090b", border: "#facc15" },
+                        { id: "GK", slot: "GK", x: 125, y: 250, label: "GK", sub: "Keeper", color: "#09090b", border: "#facc15" },
                         { id: "CB", slot: "CB", x: 245, y: 250, label: "CB", sub: "Central Def", color: "#ec4899", border: "#ffffff" },
-                        { id: "LWB", slot: "LWB", x: 280, y: 105, label: "LWB", sub: "Wide Def", color: "#ec4899", border: "#ffffff" },
-                        { id: "RWB", slot: "RWB", x: 280, y: 395, label: "RWB", sub: "Wide Def", color: "#ec4899", border: "#ffffff" },
-                        { id: "LCM", slot: "LCM", x: 425, y: 180, label: "LCM", sub: "Central Mid", color: "#ec4899", border: "#ffffff" },
-                        { id: "RCM", slot: "RCM", x: 425, y: 320, label: "RCM", sub: "Central Mid", color: "#ec4899", border: "#ffffff" },
-                        { id: "ST", slot: "ST", x: 575, y: 250, label: "ST", sub: "Striker", color: "#ec4899", border: "#ffffff" }
+                        { id: "LWB", slot: "LWB", x: 350, y: 82, label: "LWB", sub: "High & Wide", color: "#ec4899", border: "#ffffff" },
+                        { id: "RWB", slot: "RWB", x: 350, y: 418, label: "RWB", sub: "High & Wide", color: "#ec4899", border: "#ffffff" },
+                        { id: "LCM", slot: "LCM", x: 455, y: 175, label: "LCM", sub: "Central Mid", color: "#ec4899", border: "#ffffff" },
+                        { id: "RCM", slot: "RCM", x: 455, y: 325, label: "RCM", sub: "Central Mid", color: "#ec4899", border: "#ffffff" },
+                        { id: "ST", slot: "ST", x: 615, y: 250, label: "ST", sub: "Striker", color: "#ec4899", border: "#ffffff" }
                     ],
                     arrows: [
-                        { x1: 138, y1: 238, x2: 264, y2: 115, type: "pass" },
-                        { x1: 298, y1: 105, x2: 408, y2: 172, type: "pass" },
-                        { x1: 442, y1: 185, x2: 558, y2: 242, type: "pass" },
-                        { x1: 295, y1: 395, x2: 415, y2: 395, type: "run" }
+                        { x1: 142, y1: 238, x2: 332, y2: 92, type: "pass" },
+                        { x1: 368, y1: 88, x2: 440, y2: 165, type: "pass" },
+                        { x1: 472, y1: 182, x2: 598, y2: 242, type: "pass" },
+                        { x1: 365, y1: 418, x2: 515, y2: 412, type: "run" },
+                        { x1: 470, y1: 325, x2: 560, y2: 300, type: "run" }
                     ],
-                    ballPos: { x: 136, y: 242 }
+                    ballPos: { x: 140, y: 242 }
+                },
+                defence: {
+                    nodes: [
+                        { id: "GK", slot: "GK", x: 115, y: 250, label: "GK", sub: "Keeper", color: "#09090b", border: "#facc15" },
+                        { id: "CB", slot: "CB", x: 205, y: 250, label: "CB", sub: "Anchor Middle", color: "#ec4899", border: "#ffffff" },
+                        { id: "LWB", slot: "LWB", x: 225, y: 145, label: "LWB", sub: "Tuck Narrow", color: "#ec4899", border: "#ffffff" },
+                        { id: "RWB", slot: "RWB", x: 225, y: 355, label: "RWB", sub: "Tuck Narrow", color: "#ec4899", border: "#ffffff" },
+                        { id: "LCM", slot: "LCM", x: 330, y: 190, label: "LCM", sub: "Screen/Press", color: "#ec4899", border: "#ffffff" },
+                        { id: "RCM", slot: "RCM", x: 330, y: 310, label: "RCM", sub: "Screen/Press", color: "#ec4899", border: "#ffffff" },
+                        { id: "ST", slot: "ST", x: 450, y: 250, label: "ST", sub: "First Press", color: "#ec4899", border: "#ffffff" }
+                    ],
+                    arrows: [
+                        { x1: 450, y1: 250, x2: 525, y2: 220, type: "dribble" },
+                        { x1: 330, y1: 190, x2: 395, y2: 165, type: "run" },
+                        { x1: 330, y1: 310, x2: 295, y2: 270, type: "run" },
+                        { x1: 225, y1: 145, x2: 215, y2: 185, type: "run" },
+                        { x1: 225, y1: 355, x2: 215, y2: 315, type: "run" }
+                    ],
+                    ballPos: { x: 540, y: 215 }
                 },
                 kickin_att: {
                     nodes: [
@@ -2467,7 +2496,11 @@
                                     matchdayLineup = { ...createDefaultMatchdayLineup(), ...data.matchdayLineup };
                                 }
                                 if (data.matchdayBoards && typeof data.matchdayBoards === "object") {
-                                    matchdayBoards = { ...createDefaultMatchdayBoards(), ...data.matchdayBoards };
+                                    const defBoards = createDefaultMatchdayBoards();
+                                    matchdayBoards = { ...defBoards, ...data.matchdayBoards };
+                                    if (data.matchdayBoards.shape && !data.matchdayBoards.attack) {
+                                        matchdayBoards.attack = data.matchdayBoards.shape;
+                                    }
                                 }
                                 renderAll();
                             }
@@ -3598,7 +3631,7 @@
                 const board = matchdayBoards[matchdayBoardMode];
                 if (!board) return;
 
-                if (matchdayActiveTool === "run" || matchdayActiveTool === "pass") {
+                if (matchdayActiveTool === "run" || matchdayActiveTool === "pass" || matchdayActiveTool === "dribble") {
                     const newArrow = { x1: pos.x, y1: pos.y, x2: pos.x + 1, y2: pos.y + 1, type: matchdayActiveTool };
                     board.arrows.push(newArrow);
                     mdDragState = { kind: "newArrow", arrowIdx: board.arrows.length - 1 };
@@ -3843,13 +3876,15 @@
         function renderMatchdayView() {
             initMatchdayBoardInteractions();
 
-            const btnShape = document.getElementById("md-mode-shape");
+            const btnAttack = document.getElementById("md-mode-attack");
+            const btnDefence = document.getElementById("md-mode-defence");
             const btnAtt = document.getElementById("md-mode-kickin-att");
             const btnDef = document.getElementById("md-mode-kickin-def");
 
             const activeCls = "px-3.5 py-2 rounded-xl text-xs font-bold bg-pink-600 text-white shadow-sm transition";
             const idleCls = "px-3.5 py-2 rounded-xl text-xs font-bold bg-zinc-100 text-zinc-800 hover:bg-zinc-200 transition";
-            if (btnShape) btnShape.className = matchdayBoardMode === "shape" ? activeCls : idleCls;
+            if (btnAttack) btnAttack.className = matchdayBoardMode === "attack" ? activeCls : idleCls;
+            if (btnDefence) btnDefence.className = matchdayBoardMode === "defence" ? activeCls : idleCls;
             if (btnAtt) btnAtt.className = matchdayBoardMode === "kickin_att" ? activeCls : idleCls;
             if (btnDef) btnDef.className = matchdayBoardMode === "kickin_def" ? activeCls : idleCls;
 
@@ -3857,11 +3892,13 @@
             const toolMove = document.getElementById("md-tool-move");
             const toolRun = document.getElementById("md-tool-run");
             const toolPass = document.getElementById("md-tool-pass");
+            const toolDribble = document.getElementById("md-tool-dribble");
             const tActive = "px-2.5 py-1 rounded-lg font-bold bg-pink-600 text-white transition";
             const tIdle = "px-2.5 py-1 rounded-lg font-bold bg-zinc-800 text-zinc-300 hover:text-white transition";
             if (toolMove) toolMove.className = matchdayActiveTool === "move" ? tActive : tIdle;
             if (toolRun) toolRun.className = matchdayActiveTool === "run" ? tActive : tIdle;
             if (toolPass) toolPass.className = matchdayActiveTool === "pass" ? tActive : tIdle;
+            if (toolDribble) toolDribble.className = matchdayActiveTool === "dribble" ? tActive : tIdle;
 
             const tagEl = document.getElementById("md-board-tag");
             const titleEl = document.getElementById("md-board-title");
@@ -3869,10 +3906,14 @@
             const layer = document.getElementById("matchday-layer");
             if (!layer) return;
 
-            if (matchdayBoardMode === "shape") {
-                if (tagEl) tagEl.textContent = "7v7 Base Formation";
-                if (titleEl) titleEl.textContent = "3-2-1 Shape (GK + 3 Defenders + 2 Midfielders + 1 Striker)";
-                if (captionEl) captionEl.innerHTML = "<strong>How FC Kirkby Miami sets up (3-2-1):</strong> Our <strong>Central Defender (CB)</strong> anchors the middle while our <strong>Left &amp; Right Wide Defenders (LWB &amp; RWB)</strong> stretch wide on goal kicks and push forward in attack. The <strong>2 Central Midfielders (LCM &amp; RCM)</strong> create passing triangles around the <strong>Striker (ST)</strong>.";
+            if (matchdayBoardMode === "attack") {
+                if (tagEl) tagEl.textContent = "7v7 Attacking Formation (In Possession)";
+                if (titleEl) titleEl.textContent = "3-2-1 Attacking Shape (Wide Defenders High & Stretched)";
+                if (captionEl) captionEl.innerHTML = "<strong>In Possession (Attack):</strong> Our <strong>Left &amp; Right Wide Defenders (LWB &amp; RWB)</strong> push high and wide to stretch the pitch while <strong>CB</strong> stays central as our safety anchor. <strong>LCM &amp; RCM</strong> create passing triangles to feed our <strong>Striker (ST)</strong>.";
+            } else if (matchdayBoardMode === "defence") {
+                if (tagEl) tagEl.textContent = "7v7 Defensive Formation (Out of Possession)";
+                if (titleEl) titleEl.textContent = "3-2-1 Defensive Block (Compact & Narrow)";
+                if (captionEl) captionEl.innerHTML = "<strong>Out of Possession (Defence):</strong> Both <strong>Wide Defenders (LWB &amp; RWB)</strong> tuck inside alongside our <strong>Central Defender (CB)</strong> to protect the middle. <strong>LCM &amp; RCM</strong> screen central passes while <strong>ST</strong> presses the ball and cuts off the switch.";
             } else if (matchdayBoardMode === "kickin_att") {
                 if (tagEl) tagEl.textContent = "7v7 Attacking Set Piece";
                 if (titleEl) titleEl.textContent = "Rapid Attacking Kick-In (3-Second Rule & Opposite Movements)";
@@ -3890,14 +3931,18 @@
 
             const arrowsHtml = arrows.map(a => {
                 const isPass = a.type === "pass";
+                const isDribble = a.type === "dribble";
+                const strokeColor = isPass ? "#ffffff" : isDribble ? "#facc15" : "#f472b6";
+                const dashAttr = isPass ? 'stroke-dasharray="8 6"' : isDribble ? 'stroke-dasharray="4 5"' : "";
+                const markerId = isPass ? "md-arrow-pass" : isDribble ? "md-arrow-dribble" : "md-arrow-run";
                 const handles = isCoachMode ? `
                     <circle cx="${a.x1}" cy="${a.y1}" r="5" fill="#ffffff" stroke="#09090b" stroke-width="1.5" style="cursor:grab" />
                     <circle cx="${a.x2}" cy="${a.y2}" r="6" fill="#facc15" stroke="#09090b" stroke-width="1.5" style="cursor:grab" />
                 ` : "";
                 return `<line x1="${a.x1}" y1="${a.y1}" x2="${a.x2}" y2="${a.y2}"
-                    stroke="${isPass ? "#ffffff" : "#f472b6"}" stroke-width="3.2"
-                    ${isPass ? 'stroke-dasharray="8 6"' : ""}
-                    marker-end="url(#${isPass ? "md-arrow-pass" : "md-arrow-run"})" />${handles}`;
+                    stroke="${strokeColor}" stroke-width="3.2"
+                    ${dashAttr}
+                    marker-end="url(#${markerId})" />${handles}`;
             }).join("");
 
             const nodesHtml = nodes.map(n => {
