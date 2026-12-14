@@ -365,8 +365,7 @@
                 <button onclick="closeCoachModal()" class="text-zinc-400 hover:text-zinc-600 text-lg font-bold px-1">&times;</button>
             </div>
             <p class="text-xs text-zinc-600 leading-relaxed">
-                Parents view this hub in <strong>Read-Only Mode</strong>. Enter your 4-digit Coach PIN to unlock editing for player names, attendance, ratings, and notes.
-                <span class="block mt-1 text-zinc-500">(Default Coach PIN: <strong class="font-mono text-zinc-900">2011</strong> — you can change it once unlocked)</span>
+                Parents view this hub in <strong>Read-Only Mode</strong>. Enter the Coach PIN to unlock editing for player names, attendance, ratings, and notes.
             </p>
             <form id="coach-pin-form" class="space-y-3">
                 <input type="password" id="coach-pin-input" inputmode="numeric" maxlength="8" placeholder="Enter Coach PIN"
@@ -450,7 +449,7 @@
                 week: 1,
                 title: "First Touch & Cushion Control",
                 goal: "Take the pace off the ball with a relaxed ankle and push the first touch into open space away from pressure.",
-                equipment: ["10x Size 4 Footballs", "16x Flat Cones", "4x Bibs", "Stopwatch / Whistle"],
+                equipment: ["10x Size 3 Footballs", "16x Flat Cones", "4x Bibs", "Stopwatch / Whistle"],
                 phases: [
                     {
                         id: "w1p1",
@@ -584,7 +583,7 @@
                 week: 2,
                 title: "Short Passing Weight & Accuracy",
                 goal: "Lock the ankle, plant the non-kicking foot beside the ball, and strike through the middle so passes stay flat.",
-                equipment: ["10x Size 4 Footballs", "18x Cones", "5x Bibs", "2x Mini Goals"],
+                equipment: ["10x Size 3 Footballs", "18x Cones", "5x Bibs", "1x Main Goal"],
                 phases: [
                     {
                         id: "w2p1",
@@ -651,9 +650,9 @@
                         id: "w2p3",
                         type: "Conditioned Game",
                         duration: 15,
-                        name: "3-Pass Gate & Goal Game",
+                        name: "3-Pass Gate & Single-Goal Game",
                         area: "30x22 yds",
-                        desc: "5v5 small-sided match with two wide cone gates in midfield and mini-goals at each end. Teams earn 1 bonus point for passing through a midfield gate before scoring.",
+                        desc: "5v5 small-sided match with two wide cone gates in midfield, attacking one main goal (guarded by your permanent GK) while the defending team scores by passing through two counter-gates at the opposite end.",
                         cues: [
                             "Look for the early forward pass when a gate is open",
                             "Move into space immediately after you pass",
@@ -663,19 +662,19 @@
                         stepUp: "Goals only count after passing through at least one midfield gate.",
                         diagram: {
                             boxes: [[100, 55, 600, 390]],
-                            goals: [[95, 215, 95, 285], [705, 215, 705, 285]],
-                            gates: [[390, 120, 410, 120], [390, 380, 410, 380]],
+                            goals: [[695, 200, 695, 300]],
+                            gates: [[100, 120, 100, 175], [100, 325, 100, 380], [390, 120, 410, 120], [390, 380, 410, 380]],
                             players: [
                                 { x: 220, y: 240, team: "blue", label: "B1", ball: true },
                                 { x: 340, y: 130, team: "blue", label: "B2", ball: false },
                                 { x: 520, y: 150, team: "blue", label: "B3", ball: false },
                                 { x: 360, y: 230, team: "red", label: "R1", ball: false },
-                                { x: 560, y: 260, team: "red", label: "R2", ball: false }
+                                { x: 675, y: 250, team: "red", label: "GK", ball: false }
                             ],
                             arrows: [
                                 { type: "pass", x1: 220, y1: 240, x2: 335, y2: 135 },
                                 { type: "pass", x1: 340, y1: 130, x2: 505, y2: 145 },
-                                { type: "run", x1: 520, y1: 150, x2: 610, y2: 225 }
+                                { type: "pass", x1: 520, y1: 150, x2: 685, y2: 225 }
                             ]
                         }
                     },
@@ -685,7 +684,7 @@
                         duration: 15,
                         name: "Rapid Pairs Wembley",
                         area: "24x20 yds",
-                        desc: "Pairs compete against each other in fast 90-second 2v2 rounds to a single goal with a rotating keeper. Scoring pair stays on; next pair sprints in immediately!",
+                        desc: "Pairs compete against each other in fast 90-second 2v2 rounds to the single goal with your permanent keeper in net. Scoring pair stays on; next pair sprints in immediately!",
                         cues: [
                             "Quick wall-passes (1-2s) to beat the defender",
                             "Follow every shot in for rebounds",
@@ -716,7 +715,7 @@
                 week: 3,
                 title: "Dribbling & Close Control Under Pressure",
                 goal: "Use small pinky-toe touches at speed, sell a convincing body feint, and burst past defenders into space.",
-                equipment: ["10x Size 4 Footballs", "16x Cones", "5x Bibs"],
+                equipment: ["10x Size 3 Footballs", "16x Cones", "5x Bibs"],
                 phases: [
                     {
                         id: "w3p1",
@@ -844,7 +843,7 @@
                 week: 4,
                 title: "1v1 Defending & Body Positioning",
                 goal: "Close down fast, slow down early, stay low and side-on to force the attacker wide, and stay on your feet.",
-                equipment: ["8x Size 4 Footballs", "16x Cones", "5x Bibs", "2x Mini Goals"],
+                equipment: ["8x Size 3 Footballs", "18x Cones", "5x Bibs"],
                 phases: [
                     {
                         id: "w4p1",
@@ -908,19 +907,19 @@
                         id: "w4p3",
                         type: "Conditioned Game",
                         duration: 15,
-                        name: "2v2 Cover & Balance Mini-Goals",
+                        name: "2v2 Cover & Balance Cone Gates",
                         area: "26x20 yds",
-                        desc: "2v2 small-sided game with two mini-goals at each end. First defender presses the ball; second defender drops slightly behind to cover the second goal.",
+                        desc: "2v2 small-sided game with two 2-yard cone gates at each end. First defender presses the ball; second defender drops slightly behind to cover the second cone gate.",
                         cues: [
                             "Nearest player presses ('I've got ball!'), partner covers ('I've got cover!')",
                             "Keep tight distance between the two defenders so attackers can't split you",
-                            "Counter-attack quickly as soon as you win possession"
+                            "Counter-attack quickly through the opposite cone gates as soon as you win possession"
                         ],
                         stepDown: "Play 3v2 in favor of defenders for 5 minutes to build confidence.",
                         stepUp: "Award 2 points to defenders if they win the ball inside the attacking half.",
                         diagram: {
                             boxes: [[130, 65, 540, 370]],
-                            goals: [[125, 115, 125, 175], [125, 325, 125, 385], [675, 115, 675, 175], [675, 325, 675, 385]],
+                            gates: [[130, 115, 130, 175], [130, 325, 130, 385], [670, 115, 670, 175], [670, 325, 670, 385]],
                             players: [
                                 { x: 470, y: 170, team: "blue", label: "A1", ball: true },
                                 { x: 490, y: 320, team: "blue", label: "A2", ball: false },
@@ -971,7 +970,7 @@
                 week: 5,
                 title: "Receiving on the Half-Turn & Scanning",
                 goal: "Check over your shoulder before the ball arrives, open your hips, and play forward on your second touch.",
-                equipment: ["10x Size 4 Footballs", "16x Cones (Multi-Color)", "5x Bibs", "4x Mini Goals"],
+                equipment: ["10x Size 3 Footballs", "18x Cones (Multi-Color)", "5x Bibs", "1x Main Goal"],
                 phases: [
                     {
                         id: "w5p1",
@@ -1033,30 +1032,31 @@
                         id: "w5p3",
                         type: "Conditioned Game",
                         duration: 15,
-                        name: "Four-Goal Switch Match",
+                        name: "Switch-Play Cone Gates & Single-Goal Match",
                         area: "32x24 yds",
-                        desc: "5v5 game with two mini-goals at each end (wide left and wide right) to reward scanning and switching play away from crowded areas.",
+                        desc: "5v5 game attacking the single main goal (with your permanent GK) at one end and two wide cone gates at the opposite end to reward scanning and switching play away from crowded areas.",
                         cues: [
-                            "Scan before receiving: if one side is blocked, switch to the open goal",
+                            "Scan before receiving: if one side is blocked, switch to the open side",
                             "Central players stay on the half-turn to connect left to right",
                             "Spread out wide when your team wins the ball"
                         ],
-                        stepDown: "Allow unlimited touches and widen all 4 mini-goals.",
+                        stepDown: "Allow unlimited touches and widen the counter cone gates.",
                         stepUp: "Bonus point if a central player receives on the half-turn and assists a goal.",
                         diagram: {
                             boxes: [[100, 55, 600, 390]],
-                            goals: [[95, 100, 95, 165], [95, 335, 95, 400], [705, 100, 705, 165], [705, 335, 705, 400]],
+                            goals: [[695, 195, 695, 305]],
+                            gates: [[100, 100, 100, 165], [100, 335, 100, 400]],
                             players: [
                                 { x: 240, y: 150, team: "blue", label: "B1", ball: true },
                                 { x: 390, y: 250, team: "blue", label: "B2", ball: false },
                                 { x: 530, y: 350, team: "blue", label: "B3", ball: false },
                                 { x: 330, y: 165, team: "red", label: "R1", ball: false },
-                                { x: 480, y: 220, team: "red", label: "R2", ball: false }
+                                { x: 675, y: 250, team: "red", label: "GK", ball: false }
                             ],
                             arrows: [
                                 { type: "pass", x1: 240, y1: 150, x2: 380, y2: 245 },
                                 { type: "pass", x1: 390, y1: 250, x2: 520, y2: 345 },
-                                { type: "pass", x1: 530, y1: 350, x2: 690, y2: 365 }
+                                { type: "pass", x1: 530, y1: 350, x2: 685, y2: 270 }
                             ]
                         }
                     },
@@ -1066,23 +1066,24 @@
                         duration: 15,
                         name: "Miami Champions League Cup",
                         area: "30x22 yds",
-                        desc: "Split the 10 players into two 5-a-side squads (or three fast-rotating teams) for high-tempo 3-minute World Cup finals matches with golden-goal tiebreakers.",
+                        desc: "Attacking team attacks the single main goal (with your permanent GK) while the defending team scores by dribbling or passing through two wide cone gates on the counter—swap ends halfway!",
                         cues: [
                             "Put everything together: scan, first touch, pass, and move",
                             "Celebrate great teamwork and passes just as much as goals",
                             "Quick restarts so the ball stays rolling"
                         ],
                         stepDown: "Coach feeds a new ball in immediately whenever one goes out.",
-                        stepUp: "Last minute of each match counts double!",
+                        stepUp: "Last minute of each half counts double!",
                         diagram: {
                             boxes: [[110, 60, 580, 380]],
-                            goals: [[105, 205, 105, 295], [695, 205, 695, 295]],
+                            goals: [[695, 195, 695, 305]],
+                            gates: [[110, 110, 110, 175], [110, 325, 110, 390]],
                             players: [
                                 { x: 240, y: 250, team: "blue", label: "B1", ball: true },
                                 { x: 370, y: 140, team: "blue", label: "B2", ball: false },
                                 { x: 510, y: 270, team: "blue", label: "B3", ball: false },
                                 { x: 360, y: 255, team: "red", label: "R1", ball: false },
-                                { x: 560, y: 185, team: "red", label: "R2", ball: false }
+                                { x: 675, y: 250, team: "red", label: "GK", ball: false }
                             ],
                             arrows: [
                                 { type: "pass", x1: 240, y1: 250, x2: 360, y2: 145 },
@@ -1097,7 +1098,7 @@
                 week: 6,
                 title: "Shooting Technique & Composure",
                 goal: "Take a clean preparation touch out of your feet, plant beside the ball, keep your knee over the ball, and hit the target.",
-                equipment: ["10x Size 4 Footballs", "12x Cones", "5x Bibs", "1x 9v9 Goal + Cones"],
+                equipment: ["10x Size 3 Footballs", "14x Cones", "5x Bibs", "1x Main Goal + Goalkeeper"],
                 phases: [
                     {
                         id: "w6p1",
@@ -1165,17 +1166,18 @@
                         duration: 15,
                         name: "Double-Point Shot Zone Match",
                         area: "34x24 yds",
-                        desc: "5v5 match with goalkeepers. Any goal scored first-time or from inside the marked attacking shooting zone counts as 2 goals to encourage positive, composed finishing.",
+                        desc: "5v5 match using your single main goal (guarded by your permanent GK) and two counter-attack cone gates at the opposite end (swap roles at halftime). Goals inside the shooting zone count as 2!",
                         cues: [
                             "Look up quickly before shooting — placement beats pure power",
                             "Attack the back post when a teammate shoots or crosses",
-                            "Keep play fast with quick throw-ins and goal kicks"
+                            "Keep play fast with quick kick-ins and goal kicks"
                         ],
                         stepDown: "Every shot on target earns 1 point even if the keeper saves it.",
                         stepUp: "Two-touch limit inside the shooting zone.",
                         diagram: {
                             boxes: [[110, 60, 580, 380], [530, 60, 160, 380]],
-                            goals: [[105, 190, 105, 310], [695, 190, 695, 310]],
+                            goals: [[695, 190, 695, 310]],
+                            gates: [[110, 115, 110, 180], [110, 320, 110, 385]],
                             players: [
                                 { x: 410, y: 210, team: "blue", label: "B1", ball: true },
                                 { x: 565, y: 310, team: "blue", label: "B2", ball: false },
@@ -1221,7 +1223,7 @@
                 week: 7,
                 title: "Combination Play & Give-and-Go (1-2s)",
                 goal: "Pass firmly into a teammate's front foot and immediately sprint into space behind the defender to receive the return pass.",
-                equipment: ["10x Size 4 Footballs", "16x Cones", "5x Bibs", "2x Mini Goals"],
+                equipment: ["10x Size 3 Footballs", "16x Cones", "5x Bibs", "1x Main Goal"],
                 phases: [
                     {
                         id: "w7p1",
@@ -1291,7 +1293,7 @@
                         duration: 15,
                         name: "Double-Point Wall-Pass Match",
                         area: "30x22 yds",
-                        desc: "5v5 small-sided game. Any goal scored after a give-and-go combination (Passer A -> Passer B -> Passer A) counts as 2 goals!",
+                        desc: "5v5 small-sided game attacking one main goal (with your permanent GK) and two cone gates at the opposite end (swap ends halfway). Goals scored after a 1-2 combination count as 2!",
                         cues: [
                             "Create triangles around the ball so there is always a wall option",
                             "Call '1-2!' or 'Hold!' to trigger the combination",
@@ -1301,12 +1303,13 @@
                         stepUp: "Wall player is limited to one touch.",
                         diagram: {
                             boxes: [[110, 60, 580, 380]],
-                            goals: [[105, 205, 105, 295], [695, 205, 695, 295]],
+                            goals: [[695, 195, 695, 305]],
+                            gates: [[110, 115, 110, 175], [110, 325, 110, 385]],
                             players: [
                                 { x: 310, y: 200, team: "blue", label: "B1", ball: true },
                                 { x: 430, y: 310, team: "blue", label: "B2", ball: false },
                                 { x: 420, y: 205, team: "red", label: "R1", ball: false },
-                                { x: 560, y: 250, team: "red", label: "R2", ball: false }
+                                { x: 675, y: 250, team: "red", label: "GK", ball: false }
                             ],
                             arrows: [
                                 { type: "pass", x1: 310, y1: 200, x2: 425, y2: 305 },
@@ -1322,7 +1325,7 @@
                         duration: 15,
                         name: "Pinball Bounce-Man Arena",
                         area: "24x20 yds",
-                        desc: "3v3 inside the pitch with 4 neutral 'Bounce Players' standing outside the sidelines. Attackers can bounce 1-2s off any outside player at any time!",
+                        desc: "3v3 inside the pitch with 4 neutral 'Bounce Players' outside the sidelines, attacking the single main goal (with your permanent GK) or two counter-gates at the opposite end!",
                         cues: [
                             "Use the outside bounce players to escape tight corners",
                             "Bounce players have 2 touches max and can't score",
@@ -1332,13 +1335,14 @@
                         stepUp: "Outside bounce players must play one-touch!",
                         diagram: {
                             boxes: [[160, 80, 480, 340]],
-                            goals: [[155, 210, 155, 290], [645, 210, 645, 290]],
+                            goals: [[645, 205, 645, 295]],
+                            gates: [[160, 125, 160, 180], [160, 320, 160, 375]],
                             players: [
                                 { x: 290, y: 170, team: "blue", label: "B1", ball: true },
                                 { x: 400, y: 60, team: "pink", label: "W1", ball: false },
                                 { x: 400, y: 440, team: "pink", label: "W2", ball: false },
                                 { x: 370, y: 210, team: "red", label: "R1", ball: false },
-                                { x: 480, y: 270, team: "red", label: "R2", ball: false }
+                                { x: 625, y: 250, team: "red", label: "GK", ball: false }
                             ],
                             arrows: [
                                 { type: "pass", x1: 290, y1: 170, x2: 395, y2: 68 },
@@ -1353,7 +1357,7 @@
                 week: 8,
                 title: "Width & Creating 2v1 Overloads",
                 goal: "Stretch the pitch wide when in possession, recognize a 2v1 overload, and decide whether to pass or dribble.",
-                equipment: ["10x Size 4 Footballs", "18x Cones", "5x Bibs", "2x Mini Goals"],
+                equipment: ["10x Size 3 Footballs", "18x Cones", "5x Bibs", "1x Main Goal"],
                 phases: [
                     {
                         id: "w8p1",
@@ -1420,7 +1424,7 @@
                         duration: 15,
                         name: "Wide Wing-Zone Overload Game",
                         area: "34x26 yds",
-                        desc: "5v5 match with 4-yard wide wing channels marked down both sides. Wingers have 3 seconds unopposed inside the wing channel to cross or combine into the middle.",
+                        desc: "5v5 match with 4-yard wide wing channels down both sides, attacking the single main goal (with your permanent GK) or counter-attacking through two wide cone gates at the opposite end.",
                         cues: [
                             "Make the pitch big — get wide as soon as our team wins the ball",
                             "Look to switch from a crowded wing to the open opposite wing",
@@ -1430,13 +1434,14 @@
                         stepUp: "One defender may enter the wing channel after the winger takes their first touch.",
                         diagram: {
                             boxes: [[110, 55, 580, 390], [110, 55, 580, 65], [110, 380, 580, 65]],
-                            goals: [[105, 205, 105, 295], [695, 205, 695, 295]],
+                            goals: [[695, 195, 695, 305]],
+                            gates: [[110, 140, 110, 195], [110, 305, 110, 360]],
                             players: [
                                 { x: 330, y: 250, team: "blue", label: "B1", ball: true },
                                 { x: 460, y: 88, team: "blue", label: "B2", ball: false },
                                 { x: 520, y: 230, team: "blue", label: "B3", ball: false },
                                 { x: 410, y: 230, team: "red", label: "R1", ball: false },
-                                { x: 570, y: 250, team: "red", label: "R2", ball: false }
+                                { x: 675, y: 250, team: "red", label: "GK", ball: false }
                             ],
                             arrows: [
                                 { type: "pass", x1: 330, y1: 250, x2: 455, y2: 92 },
@@ -1451,7 +1456,7 @@
                         duration: 15,
                         name: "Attack vs Defense Wave Overload",
                         area: "30x22 yds",
-                        desc: "Fast-paced 3v2 waves! Three attackers attack two defenders; as soon as a shot goes in or defenders win it, two new attackers join the defenders to counter the other way!",
+                        desc: "Fast-paced 3v2 waves attacking the single main goal (with your permanent GK)! If defenders win the ball, they counter-attack through two cone gates at the halfway line.",
                         cues: [
                             "Use the extra player (3v2) — pass around the two defenders",
                             "Attack at speed before extra defenders recover",
@@ -1461,13 +1466,14 @@
                         stepUp: "Attackers have 10 seconds to finish their 3v2 overload!",
                         diagram: {
                             boxes: [[120, 65, 560, 370]],
-                            goals: [[115, 205, 115, 295], [685, 205, 685, 295]],
+                            goals: [[685, 195, 685, 305]],
+                            gates: [[120, 120, 120, 180], [120, 320, 120, 380]],
                             players: [
                                 { x: 340, y: 250, team: "blue", label: "B1", ball: true },
                                 { x: 410, y: 120, team: "blue", label: "B2", ball: false },
                                 { x: 410, y: 380, team: "blue", label: "B3", ball: false },
                                 { x: 510, y: 205, team: "red", label: "R1", ball: false },
-                                { x: 510, y: 295, team: "red", label: "R2", ball: false }
+                                { x: 665, y: 250, team: "red", label: "GK", ball: false }
                             ],
                             arrows: [
                                 { type: "pass", x1: 340, y1: 250, x2: 405, y2: 125 },
@@ -1482,7 +1488,7 @@
                 week: 9,
                 title: "Transition & Quick Counter-Attacks",
                 goal: "React the split-second possession changes: look forward immediately when winning the ball, or sprint back goal-side when losing it.",
-                equipment: ["10x Size 4 Footballs", "16x Cones", "5x Bibs", "2x Mini Goals"],
+                equipment: ["10x Size 3 Footballs", "18x Cones", "5x Bibs", "1x Main Goal"],
                 phases: [
                     {
                         id: "w9p1",
@@ -1521,7 +1527,7 @@
                         duration: 20,
                         name: "Rondo Break-Out Counter",
                         area: "24x20 yds",
-                        desc: "4v2 possession box in one half with two mini-goals at the far end. If the 2 defenders win the ball, they immediately break out to counter-attack and score before the 4 recover!",
+                        desc: "4v2 possession box in one half facing the single main goal (guarded by your permanent GK). If the 2 defenders win the ball, they immediately break out to counter-attack and score on goal!",
                         cues: [
                             "Defenders: first look is forward as soon as you win the ball",
                             "Dribble fast into open space or pass ahead to your partner",
@@ -1531,18 +1537,17 @@
                         stepUp: "Defenders must score within 6 seconds of winning the ball.",
                         diagram: {
                             boxes: [[130, 80, 290, 340], [130, 80, 540, 340]],
-                            goals: [[670, 140, 670, 200], [670, 300, 670, 360]],
+                            goals: [[670, 195, 670, 305]],
                             players: [
                                 { x: 165, y: 120, team: "blue", label: "B1", ball: false },
                                 { x: 385, y: 120, team: "blue", label: "B2", ball: false },
                                 { x: 165, y: 380, team: "blue", label: "B3", ball: false },
                                 { x: 260, y: 230, team: "red", label: "D1", ball: true },
-                                { x: 340, y: 310, team: "red", label: "D2", ball: false }
+                                { x: 650, y: 250, team: "red", label: "GK", ball: false }
                             ],
                             arrows: [
                                 { type: "dribble", x1: 260, y1: 230, x2: 455, y2: 210 },
-                                { type: "run", x1: 340, y1: 310, x2: 545, y2: 325 },
-                                { type: "pass", x1: 455, y1: 210, x2: 540, y2: 320 }
+                                { type: "pass", x1: 455, y1: 210, x2: 660, y2: 230 }
                             ]
                         }
                     },
@@ -1552,7 +1557,7 @@
                         duration: 15,
                         name: "6-Second Counter-Attack Match",
                         area: "32x24 yds",
-                        desc: "5v5 small-sided match. Whenever a team wins possession from the opposition, any goal scored within 6 seconds counts as 2 goals!",
+                        desc: "5v5 small-sided match with one main goal (permanent GK) and two counter-gates at the opposite end (swap ends halfway). Any goal or gate-pass within 6 seconds of winning possession counts as 2!",
                         cues: [
                             "Play forward early when you win the ball — don't turn back into trouble",
                             "Forwards make diagonal runs as soon as a teammate makes a tackle",
@@ -1562,13 +1567,14 @@
                         stepUp: "Must complete at least one forward pass during the counter-attack.",
                         diagram: {
                             boxes: [[110, 60, 580, 380]],
-                            goals: [[105, 205, 105, 295], [695, 205, 695, 295]],
+                            goals: [[695, 195, 695, 305]],
+                            gates: [[110, 115, 110, 175], [110, 325, 110, 385]],
                             players: [
                                 { x: 260, y: 260, team: "blue", label: "B1", ball: true },
                                 { x: 450, y: 140, team: "blue", label: "B2", ball: false },
                                 { x: 490, y: 330, team: "blue", label: "B3", ball: false },
                                 { x: 330, y: 250, team: "red", label: "R1", ball: false },
-                                { x: 540, y: 220, team: "red", label: "R2", ball: false }
+                                { x: 675, y: 250, team: "red", label: "GK", ball: false }
                             ],
                             arrows: [
                                 { type: "pass", x1: 260, y1: 260, x2: 445, y2: 145 },
@@ -1581,29 +1587,31 @@
                         id: "w9p4",
                         type: "Fun Reward",
                         duration: 15,
-                        name: "End-to-End Lightning Ladder",
+                        name: "Single-Goal Lightning Waves",
                         area: "30x20 yds",
-                        desc: "Continuous 2v2 / 3v3 transition game: Team A attacks Team B. Whether Team A scores or misses, Team C immediately sprints on from behind the goal to counter Team A!",
+                        desc: "Continuous 3v2 transition waves to your single main goal (with your permanent GK): Team A attacks; if defenders win the ball, they counter through two halfway cone gates before the next wave enters!",
                         cues: [
                             "Instant reaction — celebrate for 1 second, then defend!",
                             "Communicate who presses the new ball carrier",
                             "Non-stop fun and high-speed transitions"
                         ],
                         stepDown: "2-second countdown before the next team enters.",
-                        stepUp: "Winning team stays on to defend up to 3 waves in a row!",
+                        stepUp: "Defending pair stays on to stop up to 3 waves in a row!",
                         diagram: {
                             boxes: [[120, 65, 560, 370]],
-                            goals: [[115, 205, 115, 295], [685, 205, 685, 295]],
+                            goals: [[685, 195, 685, 305]],
+                            gates: [[120, 120, 120, 180], [120, 320, 120, 380]],
                             players: [
-                                { x: 530, y: 250, team: "blue", label: "A1", ball: false },
-                                { x: 470, y: 170, team: "blue", label: "A2", ball: false },
-                                { x: 645, y: 250, team: "red", label: "C1", ball: true },
-                                { x: 620, y: 340, team: "red", label: "C2", ball: false }
+                                { x: 250, y: 200, team: "blue", label: "A1", ball: true },
+                                { x: 270, y: 310, team: "blue", label: "A2", ball: false },
+                                { x: 470, y: 210, team: "red", label: "D1", ball: false },
+                                { x: 470, y: 295, team: "red", label: "D2", ball: false },
+                                { x: 665, y: 250, team: "red", label: "GK", ball: false }
                             ],
                             arrows: [
-                                { type: "dribble", x1: 645, y1: 250, x2: 455, y2: 265 },
-                                { type: "run", x1: 620, y1: 340, x2: 410, y2: 355 },
-                                { type: "run", x1: 530, y1: 250, x2: 390, y2: 245 }
+                                { type: "pass", x1: 250, y1: 200, x2: 265, y2: 300 },
+                                { type: "run", x1: 250, y1: 200, x2: 530, y2: 185 },
+                                { type: "pass", x1: 270, y1: 310, x2: 525, y2: 190 }
                             ]
                         }
                     }
@@ -1613,7 +1621,7 @@
                 week: 10,
                 title: "Pressing Together & Winning the Ball High",
                 goal: "Hunt in pairs: one player presses the ball while teammates block passing lanes and trap opponents near the touchline.",
-                equipment: ["8x Size 4 Footballs", "16x Cones", "5x Bibs", "4x Mini Goals"],
+                equipment: ["8x Size 3 Footballs", "18x Cones", "5x Bibs", "1x Main Goal"],
                 phases: [
                     {
                         id: "w10p1",
@@ -1681,7 +1689,7 @@
                         duration: 15,
                         name: "High-Press Halfway Bonus Match",
                         area: "32x24 yds",
-                        desc: "5v5 match with a clear halfway line. Any ball won cleanly in the opponent's half earns 1 point immediately, and scoring from that high regain counts as 2 goals!",
+                        desc: "5v5 match with a clear halfway line, one main goal (permanent GK), and two counter cone gates at the opposite end (swap ends halfway). Winning the ball high earns 1 point immediately and double points for scoring!",
                         cues: [
                             "Push up together as a unit — don't leave big gaps behind",
                             "Press on back-passes and goal kicks",
@@ -1691,13 +1699,14 @@
                         stepUp: "Add a 5-second shot clock after winning the ball high.",
                         diagram: {
                             boxes: [[110, 60, 580, 380]],
-                            goals: [[105, 205, 105, 295], [695, 205, 695, 295]],
+                            goals: [[695, 195, 695, 305]],
+                            gates: [[110, 115, 110, 175], [110, 325, 110, 385]],
                             players: [
                                 { x: 580, y: 170, team: "blue", label: "B1", ball: true },
                                 { x: 570, y: 330, team: "blue", label: "B2", ball: false },
                                 { x: 495, y: 190, team: "red", label: "R1", ball: false },
                                 { x: 470, y: 270, team: "red", label: "R2", ball: false },
-                                { x: 410, y: 220, team: "red", label: "R3", ball: false }
+                                { x: 675, y: 250, team: "red", label: "GK", ball: false }
                             ],
                             arrows: [
                                 { type: "run", x1: 495, y1: 190, x2: 550, y2: 175 },
@@ -1743,7 +1752,7 @@
                 week: 11,
                 title: "Crossing, Cut-Backs & Box Movement",
                 goal: "Look up before crossing, pick out a teammate with a driven pass or cut-back, and time staggered runs into the penalty box.",
-                equipment: ["10x Size 4 Footballs", "14x Cones", "5x Bibs", "1x 9v9 Goal + Goalkeeper"],
+                equipment: ["10x Size 3 Footballs", "16x Cones", "5x Bibs", "1x Main Goal + Goalkeeper"],
                 phases: [
                     {
                         id: "w11p1",
@@ -1812,7 +1821,7 @@
                         duration: 15,
                         name: "Wide Delivery Double-Goal Match",
                         area: "34x26 yds",
-                        desc: "5v5 match with goalkeepers. Any goal scored directly from a wide cross or cut-back inside the box counts as 2 goals!",
+                        desc: "5v5 match using your single main goal (permanent GK) and two counter cone gates at the opposite end (swap ends halfway). Any goal scored from a wide cross or cut-back counts as 2 goals!",
                         cues: [
                             "Stretch the defense wide to open crossing lanes",
                             "Attack the box with hunger when a teammate gets into a wide area",
@@ -1822,7 +1831,8 @@
                         stepUp: "First-time finishes from crosses count as 3 goals!",
                         diagram: {
                             boxes: [[110, 55, 580, 390]],
-                            goals: [[105, 190, 105, 310], [695, 190, 695, 310]],
+                            goals: [[695, 190, 695, 310]],
+                            gates: [[110, 115, 110, 175], [110, 325, 110, 385]],
                             players: [
                                 { x: 560, y: 90, team: "blue", label: "B1", ball: true },
                                 { x: 520, y: 220, team: "blue", label: "B2", ball: false },
@@ -1870,28 +1880,28 @@
             },
             {
                 week: 12,
-                title: "Set Pieces, Composure & Miami Finals",
-                goal: "Organize quickly on throw-ins, corners, and goal kicks, stay composed under pressure, and apply all 12 weeks of skills.",
-                equipment: ["10x Size 4 Footballs", "16x Cones", "5x Bibs", "2x Goals + Trophy/Medals"],
+                title: "Kick-Ins, Set Pieces & Miami Finals",
+                goal: "Take kick-ins quickly with sharp off-ball movement, defend opposition kick-ins compactly, and apply all 12 weeks of skills.",
+                equipment: ["10x Size 3 Footballs", "18x Cones", "5x Bibs", "1x Main Goal + Trophy/Medals"],
                 phases: [
                     {
                         id: "w12p1",
                         type: "Warm-Up",
                         duration: 10,
-                        name: "Quick Throw-In & Set Movement",
+                        name: "Rapid Kick-In Patterns & Movement",
                         area: "22x20 yds",
-                        desc: "In trios along the touchline, thrower looks for two teammates making opposite movements: one checks short to feet while the second spins down the line into space.",
+                        desc: "In trios along the touchline, the kick-in taker sets the ball dead on the line within 3 seconds while two teammates make opposite movements: one checks short to feet and the second spins down the line into space.",
                         cues: [
-                            "Both feet on the ground behind the line, two hands over head",
-                            "Never stand still on a throw-in — create two angles",
-                            "First touch protects the ball away from the marker"
+                            "Ball must be completely stationary on the touchline — take it within 3 seconds!",
+                            "Never stand still on a kick-in — create two clear passing angles (short & down the line)",
+                            "First touch protects the ball away from the closing defender"
                         ],
-                        stepDown: "Unopposed throw-in patterns to feet and into space.",
-                        stepUp: "Add one live defender trying to intercept the throw.",
+                        stepDown: "Unopposed quick kick-in patterns to feet and into space.",
+                        stepUp: "Add one live defender pressing from 5 yards away to test speed of thought.",
                         diagram: {
                             boxes: [[150, 75, 500, 350]],
                             players: [
-                                { x: 350, y: 60, team: "blue", label: "T1", ball: true },
+                                { x: 350, y: 60, team: "blue", label: "K1", ball: true },
                                 { x: 310, y: 170, team: "blue", label: "B1", ball: false },
                                 { x: 440, y: 160, team: "blue", label: "B2", ball: false },
                                 { x: 390, y: 195, team: "red", label: "D1", ball: false }
@@ -1907,30 +1917,31 @@
                         id: "w12p2",
                         type: "Core Block",
                         duration: 20,
-                        name: "Playing Out from Goal Kicks & Short Corners",
-                        area: "30x24 yds",
-                        desc: "Practice two smart U11 set-piece routines: splitting center-backs wide on goal kicks to play through midfield, and short 2v1 corner routines for a driven cut-back.",
+                        name: "Defending Kick-Ins & Countering Fast",
+                        area: "26x22 yds",
+                        desc: "3v3 + GK inside a touchline zone: Attacking team restarts with a kick-in (5-yard retreat rule). Defenders set up quickly—nearest player presses the ball-side receiver, second blocks the central lane, and third protects the goal!",
                         cues: [
-                            "Goal kicks: split wide early and open your hips to see the pitch",
-                            "Corners: short 2v1 option drags a defender out and opens the box",
-                            "Keep the ball on the ground and play with confidence"
+                            "Get set the instant the ball goes out — never turn your back on the touchline",
+                            "Nearest defender stands 5 yards back blocking the dangerous inside/down-the-line pass",
+                            "Second defender marks tight to intercept any soft square pass and counter-attack!"
                         ],
-                        stepDown: "Walk through each routine twice before adding passive pressure.",
-                        stepUp: "Live 5v5 game restarts from goal kicks and corners.",
+                        stepDown: "Walk through defensive starting positions before live kick-ins.",
+                        stepUp: "Attackers only get 4 seconds to play the kick-in or possession turns over.",
                         diagram: {
-                            boxes: [[130, 60, 540, 380]],
-                            goals: [[125, 195, 125, 305]],
+                            boxes: [[140, 65, 520, 370]],
+                            goals: [[665, 195, 665, 305]],
                             players: [
-                                { x: 155, y: 250, team: "blue", label: "GK", ball: true },
-                                { x: 245, y: 115, team: "blue", label: "B1", ball: false },
-                                { x: 245, y: 385, team: "blue", label: "B2", ball: false },
-                                { x: 380, y: 250, team: "blue", label: "M1", ball: false },
-                                { x: 340, y: 165, team: "red", label: "R1", ball: false }
+                                { x: 320, y: 55, team: "blue", label: "K1", ball: true },
+                                { x: 300, y: 185, team: "blue", label: "B1", ball: false },
+                                { x: 455, y: 145, team: "blue", label: "B2", ball: false },
+                                { x: 345, y: 135, team: "red", label: "D1", ball: false },
+                                { x: 445, y: 215, team: "red", label: "D2", ball: false },
+                                { x: 645, y: 250, team: "red", label: "GK", ball: false }
                             ],
                             arrows: [
-                                { type: "pass", x1: 155, y1: 250, x2: 240, y2: 380 },
-                                { type: "dribble", x1: 245, y1: 385, x2: 335, y2: 365 },
-                                { type: "pass", x1: 335, y1: 365, x2: 380, y2: 258 }
+                                { type: "run", x1: 345, y1: 135, x2: 335, y2: 115 },
+                                { type: "pass", x1: 320, y1: 55, x2: 450, y2: 140 },
+                                { type: "run", x1: 445, y1: 215, x2: 450, y2: 155 }
                             ]
                         }
                     },
@@ -1938,25 +1949,26 @@
                         id: "w12p3",
                         type: "Conditioned Game",
                         duration: 15,
-                        name: "Scenario Match: 1-0 Down with 5 Mins Left",
+                        name: "Quick Kick-In & Scenario Match",
                         area: "34x24 yds",
-                        desc: "5v5 match scenarios! Play two 7-minute halves with real match challenges (e.g. 'Pink starts 1-0 up and must stay compact' vs 'Black needs a goal and presses high').",
+                        desc: "5v5 match using your single main goal (permanent GK) and two counter cone gates at the opposite end (swap ends halfway). Every out-of-play ball is a rapid U11 kick-in—goals scored within 6 seconds of a kick-in count double!",
                         cues: [
-                            "Manage the game: when ahead, keep the ball and protect the middle",
-                            "When chasing a goal, move the ball quickly and take shots",
+                            "Sprint to retrieve dead balls and take kick-ins before the defense organizes",
+                            "When defending a kick-in, block the inside lane and force them backwards",
                             "Encourage teammates under pressure"
                         ],
                         stepDown: "Coach calls a 15-second team huddle halfway through to adjust tactics.",
-                        stepUp: "Every dead ball is played as a real throw-in, corner, or goal kick.",
+                        stepUp: "5-second countdown on every kick-in or possession switches to the other team.",
                         diagram: {
                             boxes: [[110, 60, 580, 380]],
-                            goals: [[105, 195, 105, 305], [695, 195, 695, 305]],
+                            goals: [[695, 195, 695, 305]],
+                            gates: [[110, 115, 110, 175], [110, 325, 110, 385]],
                             players: [
                                 { x: 250, y: 250, team: "blue", label: "B1", ball: true },
                                 { x: 400, y: 130, team: "blue", label: "B2", ball: false },
                                 { x: 520, y: 290, team: "blue", label: "B3", ball: false },
                                 { x: 370, y: 245, team: "red", label: "R1", ball: false },
-                                { x: 560, y: 210, team: "red", label: "R2", ball: false }
+                                { x: 675, y: 250, team: "red", label: "GK", ball: false }
                             ],
                             arrows: [
                                 { type: "pass", x1: 250, y1: 250, x2: 395, y2: 135 },
@@ -1970,8 +1982,8 @@
                         type: "Fun Reward",
                         duration: 15,
                         name: "FC Kirkby Miami Super Cup & Awards",
-                        area: "Full Training Pitch",
-                        desc: "Finish the 12-week curriculum with the FC Kirkby Miami Super Cup Final (with golden-goal sudden death) followed by Player of the Block awards and team cheer!",
+                        area: "Single-Goal Training Pitch",
+                        desc: "Finish the 12-week curriculum with the FC Kirkby Miami Super Cup Final (two 6-minute halves attacking the single main goal with your permanent GK and counter-gates at the opposite end) followed by awards!",
                         cues: [
                             "Play with bravery, creativity, and sportsmanship",
                             "Show off everything learned across all 12 weeks",
@@ -1981,13 +1993,14 @@
                         stepUp: "Golden-goal tiebreaker and celebratory penalty shootout!",
                         diagram: {
                             boxes: [[110, 60, 580, 380]],
-                            goals: [[105, 195, 105, 305], [695, 195, 695, 305]],
+                            goals: [[695, 195, 695, 305]],
+                            gates: [[110, 115, 110, 175], [110, 325, 110, 385]],
                             players: [
                                 { x: 280, y: 250, team: "blue", label: "B1", ball: true },
                                 { x: 420, y: 145, team: "blue", label: "B2", ball: false },
                                 { x: 540, y: 260, team: "blue", label: "B3", ball: false },
                                 { x: 380, y: 255, team: "red", label: "R1", ball: false },
-                                { x: 570, y: 185, team: "red", label: "R2", ball: false }
+                                { x: 675, y: 250, team: "red", label: "GK", ball: false }
                             ],
                             arrows: [
                                 { type: "pass", x1: 280, y1: 250, x2: 415, y2: 150 },
@@ -2005,7 +2018,8 @@
         let currentPhaseIdx = 0;
         let currentView = "plan";
         let isCoachMode = false;
-        let coachPin = "2011";
+        // SHA-256 hash of default Coach PIN ("8592") so the PIN is not visible in plain text
+        let coachPinHash = "5b942e2883c497942562d91746ec16e2462122645a992f3432989166a4183124";
         let showMotion = true;
         let completedBlocks = {};
         let players = [];
@@ -2037,7 +2051,7 @@
 
         // Optional: Paste a Published Google Sheet CSV URL here so parents & coaches
         // always load the latest roster automatically even without Firebase
-        const DEFAULT_GOOGLE_SHEET_CSV_URL = "";
+        const DEFAULT_GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vS00yhXSLE-0kSzl5yPxcqITSgzu8JOGxRs4wfXM7iFXK3vVr6HujifhNfCy_LkQxlxfdY-tHALfH3a/pub?gid=0&single=true&output=csv";
 
         // Firebase References
         let db = null;
@@ -2077,10 +2091,19 @@
             if (!toast) return;
             toast.textContent = msg;
             toast.classList.remove("hidden");
-            clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => {
+            clearTimeout(toast._hideTimer);
+            toast._hideTimer = setTimeout(() => {
                 toast.classList.add("hidden");
             }, 3000);
+        }
+
+        async function hashPin(pinStr) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(String(pinStr).trim());
+            const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+            return Array.from(new Uint8Array(hashBuffer))
+                .map(b => b.toString(16).padStart(2, "0"))
+                .join("");
         }
 
         async function saveHubData(toastText = "") {
@@ -2090,7 +2113,7 @@
                 await setDoc(hubDocRef, {
                     players,
                     completedBlocks,
-                    coachPin,
+                    coachPinHash,
                     googleSheetCsvUrl,
                     updatedAt: Date.now()
                 }, { merge: true });
@@ -2130,8 +2153,8 @@
                             if (data.completedBlocks && typeof data.completedBlocks === "object") {
                                 completedBlocks = data.completedBlocks;
                             }
-                            if (typeof data.coachPin === "string" && data.coachPin.length >= 4) {
-                                coachPin = data.coachPin;
+                            if (typeof data.coachPinHash === "string" && data.coachPinHash.length === 64) {
+                                coachPinHash = data.coachPinHash;
                             }
                             if (typeof data.googleSheetCsvUrl === "string" && data.googleSheetCsvUrl.trim()) {
                                 googleSheetCsvUrl = data.googleSheetCsvUrl.trim();
@@ -2833,7 +2856,7 @@
                 ${
                     isCoachMode
                         ? `<div class="pt-2 border-t border-zinc-100 flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-zinc-500">Coach PIN: <strong class="font-mono text-zinc-900">${escapeHtml(coachPin)}</strong></span>
+                            <span class="text-[11px] text-zinc-500">Coach Access: <strong class="text-emerald-600">Unlocked</strong></span>
                             <button onclick="promptChangePin()" class="text-xs font-bold text-pink-600 hover:text-pink-800 underline">Change PIN</button>
                            </div>`
                         : ""
@@ -3303,7 +3326,7 @@
 
         function setupEventListeners() {
             // Coach PIN Form
-            document.getElementById("coach-pin-form").addEventListener("submit", (e) => {
+            document.getElementById("coach-pin-form").addEventListener("submit", async (e) => {
                 e.preventDefault();
                 const modal = document.getElementById("coach-modal");
                 const input = document.getElementById("coach-pin-input");
@@ -3316,7 +3339,7 @@
                         err.classList.remove("hidden");
                         return;
                     }
-                    coachPin = val;
+                    coachPinHash = await hashPin(val);
                     delete modal.dataset.mode;
                     input.placeholder = "Enter Coach PIN";
                     closeCoachModal();
@@ -3325,7 +3348,8 @@
                     return;
                 }
 
-                if (val === coachPin) {
+                const enteredHash = await hashPin(val);
+                if (enteredHash === coachPinHash) {
                     isCoachMode = true;
                     closeCoachModal();
                     renderAll();
