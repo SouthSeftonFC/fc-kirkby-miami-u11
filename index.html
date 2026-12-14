@@ -79,13 +79,13 @@
                 <!-- Coach / Parent Mode Switch -->
                 <button id="mode-switch-btn" onclick="toggleCoachMode()" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 bg-zinc-900 hover:bg-zinc-800 text-pink-300 border-pink-500/40" title="Switch between Read-Only Parent View and Editable Coach Mode">
                     <span id="mode-lock-icon">🔒</span>
-                    <span id="mode-switch-label">Parent View (Unlock Coach)</span>
-                </button>
-
-                <!-- View Switcher: Plan vs Squad Roster -->
+                <!-- View Switcher: Plan vs Squad Roster vs 7v7 Matchday -->
                 <div class="flex bg-zinc-900 p-1 rounded-xl border border-zinc-800">
                     <button id="view-plan-btn" onclick="switchView('plan')" class="px-3 py-1 rounded-lg text-xs font-bold bg-pink-500 text-white transition">
                         Session Plan
+                    </button>
+                    <button id="view-matchday-btn" onclick="switchView('matchday')" class="px-3 py-1 rounded-lg text-xs font-bold text-zinc-300 hover:text-white transition">
+                        7v7 Matchday (3-2-1)
                     </button>
                     <button id="view-squad-btn" onclick="switchView('squad')" class="px-3 py-1 rounded-lg text-xs font-bold text-zinc-300 hover:text-white transition flex items-center gap-1.5">
                         <span>Squad (Max 10)</span>
@@ -150,6 +150,24 @@
                     Kit & Setup Checklist
                 </h3>
                 <ul id="equipment-list" class="space-y-1.5 text-xs text-zinc-700"></ul>
+            </div>
+        </section>
+
+        <!-- Weekly Goalkeeper Focus & Rainy Day Small-Space Adaptation -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-zinc-950 text-white rounded-2xl p-4 shadow-sm border border-pink-500/30 flex items-start gap-3">
+                <span class="w-9 h-9 rounded-xl bg-pink-500/20 border border-pink-400/40 text-pink-300 flex items-center justify-center text-base shrink-0">🧤</span>
+                <div class="space-y-1">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-pink-400 block">Permanent Goalkeeper Weekly Focus</span>
+                    <p id="week-gk-focus" class="text-xs sm:text-sm text-zinc-200 leading-relaxed">Set position early on shots, cushion low balls into the body, and roll out quickly to wide defenders.</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-zinc-200/80 flex items-start gap-3">
+                <span class="w-9 h-9 rounded-xl bg-sky-50 border border-sky-200 text-sky-700 flex items-center justify-center text-base shrink-0">🌧️</span>
+                <div class="space-y-1">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-700 block">Rainy Day / Half-Grid Small Space Swap</span>
+                    <p id="week-rainy-day" class="text-xs sm:text-sm text-zinc-700 leading-relaxed">If pitch space is tight, halve the grid to 12x12 yds and run two 5-player rotation waves.</p>
+                </div>
             </div>
         </section>
 
@@ -311,6 +329,172 @@
         </section>
     </main>
 
+    <!-- 7v7 Matchday Formation (3-2-1) & Kick-In Visual Guide View -->
+    <main id="matchday-view" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+        <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-zinc-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-black text-pink-400">7v7 MATCHDAY SHAPE</span>
+                    <span class="text-xs font-semibold text-zinc-500">FC Kirkby Miami U11 &bull; 3-2-1 Formation &bull; 7 On Pitch + 3 Rolling Subs</span>
+                </div>
+                <h2 class="text-2xl font-extrabold text-zinc-950">3-2-1 Formation &amp; Kick-In Setup</h2>
+                <p class="text-xs sm:text-sm text-zinc-600 max-w-2xl">1 Goalkeeper &bull; 1 Central Defender &bull; 2 Wide Defenders &bull; 2 Central Midfielders &bull; 1 Striker</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 no-print">
+                <button id="md-sheet-sync-btn" onclick="openMatchdaySheetModal()" class="hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition flex items-center gap-1.5">
+                    <span>📊</span>
+                    <span>Matchday Lineup Sheet</span>
+                </button>
+                <button id="md-mode-shape" onclick="setMatchdayBoard('shape')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-pink-600 text-white shadow-sm transition">
+                    3-2-1 Base Shape
+                </button>
+                <button id="md-mode-kickin-att" onclick="setMatchdayBoard('kickin_att')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-zinc-100 text-zinc-800 hover:bg-zinc-200 transition">
+                    Attacking Kick-In
+                </button>
+                <button id="md-mode-kickin-def" onclick="setMatchdayBoard('kickin_def')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-zinc-100 text-zinc-800 hover:bg-zinc-200 transition">
+                    Defending Kick-In
+                </button>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Left: 7v7 Tactical Pitch Board -->
+            <div class="lg:col-span-7 bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-zinc-200/80 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span id="md-board-tag" class="text-xs font-extrabold uppercase tracking-wider text-pink-600">7v7 Formation</span>
+                        <h3 id="md-board-title" class="text-lg font-bold text-zinc-950">3-2-1 Shape (GK + 3 Defenders + 2 Midfielders + 1 Striker)</h3>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-zinc-900 text-pink-300 text-xs font-bold">Size 3 Ball</span>
+                </div>
+
+                <!-- Coach Interactive Arrow & Position Editor Toolbar -->
+                <div id="md-coach-editor-bar" class="hidden bg-zinc-950 text-white rounded-xl p-2.5 border border-pink-500/40 flex flex-wrap items-center justify-between gap-2 text-xs no-print">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-pink-400 px-1.5">Board Tool:</span>
+                        <button id="md-tool-move" onclick="setMatchdayTool('move')" class="px-2.5 py-1 rounded-lg font-bold bg-pink-600 text-white transition">
+                            ✋ Drag Players / Tips
+                        </button>
+                        <button id="md-tool-run" onclick="setMatchdayTool('run')" class="px-2.5 py-1 rounded-lg font-bold bg-zinc-800 text-zinc-300 hover:text-white transition">
+                            + Cover/Run Arrow
+                        </button>
+                        <button id="md-tool-pass" onclick="setMatchdayTool('pass')" class="px-2.5 py-1 rounded-lg font-bold bg-zinc-800 text-zinc-300 hover:text-white transition">
+                            + Pass Arrow
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="undoLastMatchdayArrow()" class="px-2.5 py-1 rounded-lg font-bold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition" title="Remove last arrow">
+                            Undo Arrow
+                        </button>
+                        <button onclick="clearMatchdayArrows()" class="px-2.5 py-1 rounded-lg font-bold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition" title="Clear all arrows on this board">
+                            Clear Arrows
+                        </button>
+                        <button onclick="resetMatchdayBoardLayout()" class="px-2.5 py-1 rounded-lg font-bold bg-red-950/80 hover:bg-red-900 text-pink-300 border border-pink-500/30 transition" title="Reset positions and arrows to default">
+                            Reset Board
+                        </button>
+                    </div>
+                </div>
+
+                <div class="relative w-full aspect-[16/10] rounded-xl overflow-hidden shadow-inner border-4 border-black pitch-bg select-none">
+                    <svg id="matchday-svg" viewBox="80 35 640 430" class="w-full h-full touch-none">
+                        <defs>
+                            <marker id="md-arrow-pass" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#ffffff" />
+                            </marker>
+                            <marker id="md-arrow-run" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#f472b6" />
+                            </marker>
+                        </defs>
+
+                        <!-- 7v7 Pitch Markings -->
+                        <g stroke="rgba(255,255,255,0.5)" stroke-width="2.8" fill="none">
+                            <!-- Outer Touchlines & Goal Lines -->
+                            <rect x="95" y="48" width="610" height="404" rx="8" />
+                            <!-- Halfway Line & Center Circle -->
+                            <line x1="400" y1="48" x2="400" y2="452" />
+                            <circle cx="400" cy="250" r="48" />
+                            <circle cx="400" cy="250" r="3.5" fill="rgba(255,255,255,0.7)" />
+                            <!-- Defending Penalty Box & Goal (Left) -->
+                            <rect x="95" y="135" width="95" height="230" />
+                            <rect x="85" y="205" width="10" height="90" fill="rgba(255,255,255,0.25)" stroke="#facc15" stroke-width="3" />
+                            <!-- Attacking Penalty Box & Goal (Right) -->
+                            <rect x="610" y="135" width="95" height="230" />
+                            <rect x="705" y="205" width="10" height="90" fill="rgba(255,255,255,0.25)" stroke="#ffffff" stroke-width="3" />
+                        </g>
+
+                        <!-- Subtle Club Crest Watermark -->
+                        <g transform="translate(400, 250)" opacity="0.18">
+                            <circle r="38" fill="#0b3b18" stroke="#d4af37" stroke-width="2" />
+                            <text y="4" text-anchor="middle" fill="#f472b6" font-size="9" font-weight="800" font-family="Inter, sans-serif">FCKM</text>
+                        </g>
+
+                        <g id="matchday-layer"></g>
+                    </svg>
+                </div>
+
+                <!-- Matchday Subs Bench Strip -->
+                <div class="bg-zinc-950 text-white rounded-xl px-3.5 py-2.5 border border-zinc-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span class="font-extrabold uppercase tracking-wider text-pink-400 text-[11px]">Rolling Subs Bench:</span>
+                    <div id="md-subs-strip" class="flex flex-wrap items-center gap-2"></div>
+                </div>
+
+                <p id="md-board-caption" class="text-xs sm:text-sm text-zinc-700 bg-zinc-50 p-3.5 rounded-xl border border-zinc-200/80 leading-relaxed"></p>
+            </div>
+
+            <!-- Right: 7v7 Matchday Lineup Assignments & 3-2-1 Position Roles -->
+            <div class="lg:col-span-5 space-y-4">
+                <!-- 7v7 Starting Lineup & Rolling Subs Selector Card -->
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-zinc-200/80 space-y-3">
+                    <div class="flex items-center justify-between border-b border-zinc-100 pb-2.5">
+                        <h4 class="font-bold text-zinc-950 flex items-center gap-2">
+                            <span class="w-2 h-6 rounded-full bg-pink-500"></span>
+                            Matchday 3-2-1 Lineup &amp; Subs
+                        </h4>
+                        <span id="md-lineup-hint" class="text-[11px] font-semibold text-zinc-500">7 Starting + 3 Subs</span>
+                    </div>
+                    <div id="md-lineup-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-zinc-200/80 space-y-3">
+                    <h4 class="font-bold text-zinc-950 flex items-center gap-2 border-b border-zinc-100 pb-2.5">
+                        <span class="w-2 h-6 rounded-full bg-black"></span>
+                        3-2-1 Player Responsibilities
+                    </h4>
+                    <div class="space-y-2.5 text-xs">
+                        <div class="p-3 rounded-xl bg-zinc-950 text-white border border-pink-500/30">
+                            <span class="font-extrabold text-pink-400 uppercase block">1 &times; Goalkeeper (GK)</span>
+                            <p class="text-zinc-300 mt-0.5">Starts attacks quickly with rolled passes out to the Wide Defenders; communicates clearly when stepping out to sweep.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-pink-50 border border-pink-200/80">
+                            <span class="font-extrabold text-pink-900 uppercase block">1 &times; Central Defender (CB)</span>
+                            <p class="text-zinc-800 mt-0.5">The anchor in the middle—stays central to protect the goal, covers behind both Wide Defenders, and switches play left to right.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-pink-50 border border-pink-200/80">
+                            <span class="font-extrabold text-pink-900 uppercase block">2 &times; Wide Defenders (LWB &amp; RWB)</span>
+                            <p class="text-zinc-800 mt-0.5">Stretch the pitch wide when our GK has the ball, push up the touchline to support attacks, and tuck inside when the ball is on the opposite wing.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-zinc-50 border border-zinc-200">
+                            <span class="font-extrabold text-zinc-900 uppercase block">2 &times; Central Midfielders (LCM &amp; RCM)</span>
+                            <p class="text-zinc-700 mt-0.5">The engine room—one pushes forward to link with the Striker while the other balances behind. Receive on the half-turn and press in pairs.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-zinc-50 border border-zinc-200">
+                            <span class="font-extrabold text-zinc-900 uppercase block">1 &times; Striker (ST)</span>
+                            <p class="text-zinc-700 mt-0.5">Stays high to stretch the opposition defense, holds up passes for midfield runners, and leads the first press on opposition goal kicks.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10-Player Squad Rotation Box -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-zinc-200/80 space-y-2">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-zinc-950">10-Player Matchday Rotation (7 On + 3 Subs)</h4>
+                    <p class="text-xs text-zinc-600 leading-relaxed">
+                        With <strong>1 permanent GK</strong> and <strong>9 outfield players</strong> for <strong>6 outfield spots</strong>, rotate 3 outfield subs every <strong>8–10 minutes</strong> so every player gets equal game time across Wide Defender, Midfield, and Striker roles.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
     <!-- Squad Roster & Individual Player Records View (Max 10 Players) -->
     <main id="squad-view" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
         <!-- Squad Header & Add Player Bar -->
@@ -435,6 +619,56 @@
         </div>
     </div>
 
+    <!-- Matchday Lineup Google Sheet Sync Modal -->
+    <div id="matchday-sheet-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-zinc-200 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-zinc-100 pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold">⚽</span>
+                    <div>
+                        <h3 class="text-base font-extrabold text-zinc-950">Matchday 3-2-1 Lineup Sheet</h3>
+                        <p class="text-[11px] text-zinc-500">Assign player names to GK, CB, LWB, RWB, LCM, RCM, ST &amp; Subs</p>
+                    </div>
+                </div>
+                <button onclick="closeMatchdaySheetModal()" class="text-zinc-400 hover:text-zinc-600 text-lg font-bold px-1">&times;</button>
+            </div>
+
+            <div class="bg-zinc-50 rounded-xl p-4 border border-zinc-200/80 space-y-2.5">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 block">Option 1: Separate Google Sheet Tab ("Matchday")</span>
+                <ol class="text-xs text-zinc-700 list-decimal pl-4 space-y-1 leading-relaxed">
+                    <li>Open your existing Google Sheet and click <strong>+</strong> at the bottom-left to add a new tab named <strong>Matchday</strong>.</li>
+                    <li>In Column A put <strong>Position</strong> (<code>GK</code>, <code>CB</code>, <code>LWB</code>, <code>RWB</code>, <code>LCM</code>, <code>RCM</code>, <code>ST</code>, <code>SUB1</code>, <code>SUB2</code>, <code>SUB3</code>) and in Column B put <strong>Name</strong>.</li>
+                    <li>Click <strong>File &rarr; Share &rarr; Publish to web</strong>, change <em>Entire Document</em> to your <strong>Matchday</strong> tab, pick <strong>Comma-separated values (.csv)</strong>, and paste the link below:</li>
+                </ol>
+                <div class="flex flex-col sm:flex-row gap-2 pt-1">
+                    <input type="url" id="md-sheet-url-input" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?gid=...&single=true&output=csv"
+                        class="flex-1 px-3 py-2 rounded-xl border border-zinc-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <button type="button" onclick="syncMatchdayFromSheetUrl(true)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold whitespace-nowrap transition shadow-sm">
+                        Sync Lineup
+                    </button>
+                </div>
+                <p id="md-sheet-sync-status" class="text-[11px] text-zinc-500"></p>
+            </div>
+
+            <div class="bg-pink-50/60 rounded-xl p-4 border border-pink-200/80 space-y-2.5">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-pink-800 block">Option 2: Copy &amp; Paste Matchday Lineup</span>
+                <p class="text-xs text-zinc-600 leading-relaxed">
+                    Copy your <strong>Position</strong> and <strong>Name</strong> columns from Google Sheets and paste below:
+                </p>
+                <textarea id="md-sheet-paste-input" rows="5" placeholder="GK&#9;Player 1&#10;CB&#9;Player 2&#10;LWB&#9;Player 3&#10;RWB&#9;Player 4&#10;LCM&#9;Player 5&#10;RCM&#9;Player 6&#10;ST&#9;Player 7&#10;SUB1&#9;Player 8"
+                    class="w-full rounded-xl border border-zinc-300 p-2.5 text-xs font-mono text-zinc-800 bg-white focus:outline-none focus:ring-2 focus:ring-pink-500"></textarea>
+                <div class="flex items-center justify-end gap-2">
+                    <button type="button" onclick="closeMatchdaySheetModal()" class="px-3.5 py-2 rounded-xl border border-zinc-300 text-xs font-bold text-zinc-700 hover:bg-zinc-50 transition">
+                        Close
+                    </button>
+                    <button type="button" onclick="importMatchdayFromPaste()" class="px-4 py-2 rounded-xl bg-black hover:bg-zinc-900 text-pink-400 text-xs font-bold transition shadow-sm">
+                        Apply Lineup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Custom Toast Notification -->
     <div id="toast-msg" class="fixed bottom-5 right-5 z-50 hidden bg-black text-pink-300 text-xs font-semibold px-4 py-3 rounded-xl shadow-lg border border-pink-500/40 transition-opacity"></div>
 
@@ -449,6 +683,8 @@
                 week: 1,
                 title: "First Touch & Cushion Control",
                 goal: "Take the pace off the ball with a relaxed ankle and push the first touch into open space away from pressure.",
+                gkFocus: "Set hands in the 'W' basket shape early, cushion low shots into the chest, and roll out cleanly to Wide Defenders.",
+                rainyDay: "If pitch space is tight, shrink the possession square to 12x12 yds and run two 5-player rotation groups.",
                 equipment: ["10x Size 3 Footballs", "16x Flat Cones", "4x Bibs", "Stopwatch / Whistle"],
                 phases: [
                     {
@@ -583,6 +819,8 @@
                 week: 2,
                 title: "Short Passing Weight & Accuracy",
                 goal: "Lock the ankle, plant the non-kicking foot beside the ball, and strike through the middle so passes stay flat.",
+                gkFocus: "Receive back-passes on the half-turn outside the posts and play crisp ground passes to the Central or Wide Defenders.",
+                rainyDay: "Use wall rebounds or narrow 1.5-yard cone gates inside a 15x15 yd indoor/half-pitch grid.",
                 equipment: ["10x Size 3 Footballs", "18x Cones", "5x Bibs", "1x Main Goal"],
                 phases: [
                     {
@@ -715,6 +953,8 @@
                 week: 3,
                 title: "Dribbling & Close Control Under Pressure",
                 goal: "Use small pinky-toe touches at speed, sell a convincing body feint, and burst past defenders into space.",
+                gkFocus: "Stay high on the edge of the penalty box as a sweeper-keeper ready to claim heavy through-balls.",
+                rainyDay: "Run 1v1 channels side-by-side in a 15x15 yd box with 5-second turns to keep all 10 moving.",
                 equipment: ["10x Size 3 Footballs", "16x Cones", "5x Bibs"],
                 phases: [
                     {
@@ -843,6 +1083,8 @@
                 week: 4,
                 title: "1v1 Defending & Body Positioning",
                 goal: "Close down fast, slow down early, stay low and side-on to force the attacker wide, and stay on your feet.",
+                gkFocus: "Communicate loudly ('Force him wide!' / 'Watch the runner!') to guide the Central and Wide Defenders.",
+                rainyDay: "Keep 1v1 jockey channels 10x8 yds and rotate pairs every 45 seconds in tight spaces.",
                 equipment: ["8x Size 3 Footballs", "18x Cones", "5x Bibs"],
                 phases: [
                     {
@@ -970,6 +1212,8 @@
                 week: 5,
                 title: "Receiving on the Half-Turn & Scanning",
                 goal: "Check over your shoulder before the ball arrives, open your hips, and play forward on your second touch.",
+                gkFocus: "Scan before receiving a back-pass so you can switch play from the Left Wide Defender to the Right Wide Defender.",
+                rainyDay: "Run half-turn color scans in pairs 6 yards apart across half the width of the penalty area.",
                 equipment: ["10x Size 3 Footballs", "18x Cones (Multi-Color)", "5x Bibs", "1x Main Goal"],
                 phases: [
                     {
@@ -1098,6 +1342,8 @@
                 week: 6,
                 title: "Shooting Technique & Composure",
                 goal: "Take a clean preparation touch out of your feet, plant beside the ball, keep your knee over the ball, and hit the target.",
+                gkFocus: "Close down the angle fast on 1v1s, hold your set position as the striker plants, and parry shots wide away from rebounds.",
+                rainyDay: "Use the penalty box only—alternate quick shooting stations from left and right cones.",
                 equipment: ["10x Size 3 Footballs", "14x Cones", "5x Bibs", "1x Main Goal + Goalkeeper"],
                 phases: [
                     {
@@ -1223,6 +1469,8 @@
                 week: 7,
                 title: "Combination Play & Give-and-Go (1-2s)",
                 goal: "Pass firmly into a teammate's front foot and immediately sprint into space behind the defender to receive the return pass.",
+                gkFocus: "Offer a safe back-pass angle behind the Central Defender when midfielders are pressed.",
+                rainyDay: "Play 3v3 + 2 outside wall-bounce players in a tight 16x14 yd area.",
                 equipment: ["10x Size 3 Footballs", "16x Cones", "5x Bibs", "1x Main Goal"],
                 phases: [
                     {
@@ -1357,6 +1605,8 @@
                 week: 8,
                 title: "Width & Creating 2v1 Overloads",
                 goal: "Stretch the pitch wide when in possession, recognize a 2v1 overload, and decide whether to pass or dribble.",
+                gkFocus: "Distribute early into the Wide Defenders' path as soon as you catch a cross or shot.",
+                rainyDay: "Set two narrow 2-yard wide channels on the edges of a 20x16 yd box to keep width habits alive.",
                 equipment: ["10x Size 3 Footballs", "18x Cones", "5x Bibs", "1x Main Goal"],
                 phases: [
                     {
@@ -1488,6 +1738,8 @@
                 week: 9,
                 title: "Transition & Quick Counter-Attacks",
                 goal: "React the split-second possession changes: look forward immediately when winning the ball, or sprint back goal-side when losing it.",
+                gkFocus: "Trigger fast counter-attacks within 3 seconds of making a save—look for the Striker or overlapping Wide Defenders.",
+                rainyDay: "Run 3v2 rapid counter waves inside the penalty box + 10 yards.",
                 equipment: ["10x Size 3 Footballs", "18x Cones", "5x Bibs", "1x Main Goal"],
                 phases: [
                     {
@@ -1621,6 +1873,8 @@
                 week: 10,
                 title: "Pressing Together & Winning the Ball High",
                 goal: "Hunt in pairs: one player presses the ball while teammates block passing lanes and trap opponents near the touchline.",
+                gkFocus: "Push up to the penalty spot when our Striker and Midfielders press high so there is no space behind the Central Defender.",
+                rainyDay: "Play 4v2 / 5v3 high-intensity pressing rondo boxes (12x12 yds) with 60-second rounds.",
                 equipment: ["8x Size 3 Footballs", "18x Cones", "5x Bibs", "1x Main Goal"],
                 phases: [
                     {
@@ -1752,6 +2006,8 @@
                 week: 11,
                 title: "Crossing, Cut-Backs & Box Movement",
                 goal: "Look up before crossing, pick out a teammate with a driven pass or cut-back, and time staggered runs into the penalty box.",
+                gkFocus: "Claim low cut-backs aggressively at the near post and command the 6-yard box loudly ('Keeper's!').",
+                rainyDay: "Run cut-back and first-time finishing patterns inside the 18-yard box from both corners.",
                 equipment: ["10x Size 3 Footballs", "16x Cones", "5x Bibs", "1x Main Goal + Goalkeeper"],
                 phases: [
                     {
@@ -1882,6 +2138,8 @@
                 week: 12,
                 title: "Kick-Ins, Set Pieces & Miami Finals",
                 goal: "Take kick-ins quickly with sharp off-ball movement, defend opposition kick-ins compactly, and apply all 12 weeks of skills.",
+                gkFocus: "Organize defenders immediately on opposition kick-ins near our box and watch the near-post driven pass.",
+                rainyDay: "Practice rapid 3-second kick-in routines and quick small-sided mini-matches in half a pitch.",
                 equipment: ["10x Size 3 Footballs", "18x Cones", "5x Bibs", "1x Main Goal + Trophy/Medals"],
                 phases: [
                     {
@@ -2017,73 +2275,216 @@
         let currentWeekIdx = 0;
         let currentPhaseIdx = 0;
         let currentView = "plan";
+        let matchdayBoardMode = "shape";
         let isCoachMode = false;
-        // SHA-256 hash of default Coach PIN ("8592") so the PIN is not visible in plain text
-        let coachPinHash = "5b942e2883c497942562d91746ec16e2462122645a992f3432989166a4183124";
+        // SHA-256 hash of default Coach PIN ("8592")
+        let coachPinHash = "57f01a08456c4a0d547c8e5c0a1813bc34499038c4e82112708660066b64c11c";
         let showMotion = true;
         let completedBlocks = {};
-        let players = [];
-        let selectedPlayerId = null;
-        let googleSheetCsvUrl = "";
+        let selectedPlayerId = "p1";
 
-        // Timer State
-        let timerSeconds = 600;
-        let timerRunning = false;
-        let timerInterval = null;
-
-        // Tactical Animation State
-        let animFrameId = null;
-        let simStartTime = performance.now();
-        let activeSim = null;
-        let simSpeedMultiplier = 1;
-
-        // =========================================================================
-        // GITHUB PAGES LIVE SYNC CONFIG (Paste your Firebase config object below)
-        // =========================================================================
-        const CUSTOM_FIREBASE_CONFIG = {
-            apiKey: "",
-            authDomain: "",
-            projectId: "",
-            storageBucket: "",
-            messagingSenderId: "",
-            appId: ""
-        };
-
-        // Optional: Paste a Published Google Sheet CSV URL here so parents & coaches
-        // always load the latest roster automatically even without Firebase
+        // Google Sheet Sync URL (embedded published CSV link)
         const DEFAULT_GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vS00yhXSLE-0kSzl5yPxcqITSgzu8JOGxRs4wfXM7iFXK3vVr6HujifhNfCy_LkQxlxfdY-tHALfH3a/pub?gid=0&single=true&output=csv";
+        // Embedded published "Matchday" tab CSV URL
+        const DEFAULT_MATCHDAY_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vS00yhXSLE-0kSzl5yPxcqITSgzu8JOGxRs4wfXM7iFXK3vVr6HujifhNfCy_LkQxlxfdY-tHALfH3a/pub?gid=503960207&single=true&output=csv";
+        let googleSheetCsvUrl = DEFAULT_GOOGLE_SHEET_CSV_URL;
+        let matchdaySheetCsvUrl = DEFAULT_MATCHDAY_SHEET_CSV_URL;
+        const MATCHDAY_SLOTS = [
+            { key: "GK", label: "GK (Goalkeeper)", defaultIdx: 0 },
+            { key: "CB", label: "CB (Central Def)", defaultIdx: 1 },
+            { key: "LWB", label: "LWB (Wide Def L)", defaultIdx: 2 },
+            { key: "RWB", label: "RWB (Wide Def R)", defaultIdx: 3 },
+            { key: "LCM", label: "LCM (Central Mid L)", defaultIdx: 4 },
+            { key: "RCM", label: "RCM (Central Mid R)", defaultIdx: 5 },
+            { key: "ST", label: "ST (Striker)", defaultIdx: 6 },
+            { key: "SUB1", label: "Sub 1 (Rolling)", defaultIdx: 7 },
+            { key: "SUB2", label: "Sub 2 (Rolling)", defaultIdx: 8 },
+            { key: "SUB3", label: "Sub 3 (Rolling)", defaultIdx: 9 }
+        ];
 
-        // Firebase References
-        let db = null;
-        let auth = null;
-        let hubDocRef = null;
+        function createDefaultMatchdayLineup() {
+            const lineup = {};
+            MATCHDAY_SLOTS.forEach(s => {
+                lineup[s.key] = `p${s.defaultIdx + 1}`;
+            });
+            return lineup;
+        }
+
+        function createDefaultMatchdayBoards() {
+            return {
+                shape: {
+                    nodes: [
+                        { id: "GK", slot: "GK", x: 120, y: 250, label: "GK", sub: "Keeper", color: "#09090b", border: "#facc15" },
+                        { id: "CB", slot: "CB", x: 245, y: 250, label: "CB", sub: "Central Def", color: "#ec4899", border: "#ffffff" },
+                        { id: "LWB", slot: "LWB", x: 280, y: 105, label: "LWB", sub: "Wide Def", color: "#ec4899", border: "#ffffff" },
+                        { id: "RWB", slot: "RWB", x: 280, y: 395, label: "RWB", sub: "Wide Def", color: "#ec4899", border: "#ffffff" },
+                        { id: "LCM", slot: "LCM", x: 425, y: 180, label: "LCM", sub: "Central Mid", color: "#ec4899", border: "#ffffff" },
+                        { id: "RCM", slot: "RCM", x: 425, y: 320, label: "RCM", sub: "Central Mid", color: "#ec4899", border: "#ffffff" },
+                        { id: "ST", slot: "ST", x: 575, y: 250, label: "ST", sub: "Striker", color: "#ec4899", border: "#ffffff" }
+                    ],
+                    arrows: [
+                        { x1: 138, y1: 238, x2: 264, y2: 115, type: "pass" },
+                        { x1: 298, y1: 105, x2: 408, y2: 172, type: "pass" },
+                        { x1: 442, y1: 185, x2: 558, y2: 242, type: "pass" },
+                        { x1: 295, y1: 395, x2: 415, y2: 395, type: "run" }
+                    ],
+                    ballPos: { x: 136, y: 242 }
+                },
+                kickin_att: {
+                    nodes: [
+                        { id: "GK", slot: "GK", x: 120, y: 250, label: "GK", sub: "Keeper", color: "#09090b", border: "#facc15" },
+                        { id: "CB", slot: "CB", x: 250, y: 240, label: "CB", sub: "Central Def", color: "#ec4899", border: "#ffffff" },
+                        { id: "RWB", slot: "RWB", x: 310, y: 365, label: "RWB", sub: "Cover Wide", color: "#ec4899", border: "#ffffff" },
+                        { id: "LWB", slot: "LWB", x: 420, y: 55, label: "LWB", sub: "Kick-In Taker", color: "#ec4899", border: "#facc15" },
+                        { id: "LCM", slot: "LCM", x: 395, y: 175, label: "LCM", sub: "Checks Short", color: "#ec4899", border: "#ffffff" },
+                        { id: "RCM", slot: "RCM", x: 455, y: 265, label: "RCM", sub: "Central Support", color: "#ec4899", border: "#ffffff" },
+                        { id: "ST", slot: "ST", x: 525, y: 145, label: "ST", sub: "Spins Line", color: "#ec4899", border: "#ffffff" },
+                        { id: "OPP1", slot: null, x: 435, y: 135, label: "OPP", sub: "", color: "#18181b", border: "#71717a" },
+                        { id: "OPP2", slot: null, x: 545, y: 210, label: "OPP", sub: "", color: "#18181b", border: "#71717a" }
+                    ],
+                    arrows: [
+                        { x1: 395, y1: 175, x2: 365, y2: 110, type: "run" },
+                        { x1: 525, y1: 145, x2: 595, y2: 95, type: "run" },
+                        { x1: 420, y1: 68, x2: 585, y2: 95, type: "pass" }
+                    ],
+                    ballPos: { x: 420, y: 66 }
+                },
+                kickin_def: {
+                    nodes: [
+                        { id: "GK", slot: "GK", x: 120, y: 250, label: "GK", sub: "Commands Box", color: "#09090b", border: "#facc15" },
+                        { id: "CB", slot: "CB", x: 225, y: 250, label: "CB", sub: "Protects Middle", color: "#ec4899", border: "#ffffff" },
+                        { id: "LWB", slot: "LWB", x: 245, y: 150, label: "LWB", sub: "Tucked In", color: "#ec4899", border: "#ffffff" },
+                        { id: "RWB", slot: "RWB", x: 280, y: 375, label: "RWB", sub: "Blocks Line (5yd)", color: "#ec4899", border: "#facc15" },
+                        { id: "RCM", slot: "RCM", x: 350, y: 325, label: "RCM", sub: "Marks Short", color: "#ec4899", border: "#ffffff" },
+                        { id: "LCM", slot: "LCM", x: 335, y: 215, label: "LCM", sub: "Screens Pass", color: "#ec4899", border: "#ffffff" },
+                        { id: "ST", slot: "ST", x: 465, y: 240, label: "ST", sub: "Counter Outlet", color: "#ec4899", border: "#ffffff" },
+                        { id: "OPP1", slot: null, x: 310, y: 445, label: "OPP", sub: "Kick-In", color: "#18181b", border: "#f472b6" },
+                        { id: "OPP2", slot: null, x: 225, y: 410, label: "OPP", sub: "", color: "#18181b", border: "#71717a" },
+                        { id: "OPP3", slot: null, x: 380, y: 370, label: "OPP", sub: "", color: "#18181b", border: "#71717a" }
+                    ],
+                    arrows: [
+                        { x1: 280, y1: 375, x2: 245, y2: 395, type: "run" },
+                        { x1: 350, y1: 325, x2: 370, y2: 355, type: "run" },
+                        { x1: 335, y1: 215, x2: 455, y2: 238, type: "pass" }
+                    ],
+                    ballPos: { x: 310, y: 432 }
+                }
+            };
+        }
+
+        let matchdayLineup = createDefaultMatchdayLineup();
+        let matchdayBoards = createDefaultMatchdayBoards();
+        let matchdayActiveTool = "move";
+        let mdDragState = null;
+
+        // Animation Engine State
+        let simAnimId = null;
+        let simState = null;
+        let simStartTime = 0;
+        let simCycleDuration = 3400;
+        let simSpeedMultiplier = 1;
+        let activeSimStepIdx = -1;
+
+        const MAX_PLAYERS = 10;
+        const TOTAL_WEEKS = trainingPlan.length;
 
         function createDefaultWeeksMap() {
             const map = {};
-            for (let i = 1; i <= trainingPlan.length; i++) {
-                map[i] = { attended: false, rating: 0 };
+            for (let w = 1; w <= TOTAL_WEEKS; w++) {
+                map[w] = { attended: false, rating: 0, starAward: false, starReason: "" };
             }
             return map;
         }
 
         function createDefaultPlayers() {
-            const defaultRoster = [
-                { name: "Leo M.", pos: "Midfielder" },
-                { name: "Alfie K.", pos: "Forward" },
-                { name: "Noah T.", pos: "Defender" },
-                { name: "Harry W.", pos: "Goalkeeper" },
-                { name: "Lucas R.", pos: "Midfielder" },
-                { name: "Charlie B.", pos: "Defender" },
-                { name: "Oscar H.", pos: "Forward" },
-                { name: "Jack D.", pos: "All-Rounder" }
+            const defaultRoles = [
+                "Goalkeeper",
+                "Defender",
+                "Defender",
+                "Defender",
+                "Midfielder",
+                "Midfielder",
+                "Forward",
+                "All-Rounder",
+                "All-Rounder",
+                "All-Rounder"
             ];
-            return defaultRoster.map((item, idx) => ({
-                id: "player_" + (idx + 1),
-                name: item.name,
-                pos: item.pos,
+            return Array.from({ length: MAX_PLAYERS }, (_, i) => ({
+                id: `p${i + 1}`,
+                name: `Player ${i + 1}`,
+                position: defaultRoles[i] || "All-Rounder",
                 notes: "",
                 weeks: createDefaultWeeksMap()
             }));
+        }
+
+        let players = createDefaultPlayers();
+
+        // Firebase Setup (Optional Live Cross-Device Sync)
+        const CUSTOM_FIREBASE_CONFIG = null;
+        let db = null;
+        let auth = null;
+        let userId = null;
+        let hubDocRef = null;
+        const appId = typeof __app_id !== "undefined" ? __app_id : "fc-kirkby-miami-u11";
+
+        function initFirebase() {
+            try {
+                const rawConfig = CUSTOM_FIREBASE_CONFIG || (typeof __firebase_config !== "undefined" ? JSON.parse(__firebase_config) : null);
+                if (!rawConfig || !rawConfig.apiKey || rawConfig.apiKey === "YOUR_API_KEY") {
+                    return;
+                }
+                const app = initializeApp(rawConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                hubDocRef = doc(db, "artifacts", appId, "public", "data", "fckirkby_u11_hub", "main");
+
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        userId = user.uid;
+                        onSnapshot(hubDocRef, (snap) => {
+                            if (snap.exists()) {
+                                const data = snap.data();
+                                if (Array.isArray(data.players) && data.players.length > 0) {
+                                    players = data.players.slice(0, MAX_PLAYERS);
+                                    if (!players.some(p => p.id === selectedPlayerId)) {
+                                        selectedPlayerId = players[0].id;
+                                    }
+                                }
+                                if (data.completedBlocks && typeof data.completedBlocks === "object") {
+                                    completedBlocks = data.completedBlocks;
+                                }
+                                if (data.coachPinHash && typeof data.coachPinHash === "string") {
+                                    coachPinHash = data.coachPinHash;
+                                }
+                                if (data.googleSheetCsvUrl && typeof data.googleSheetCsvUrl === "string") {
+                                    googleSheetCsvUrl = data.googleSheetCsvUrl;
+                                }
+                                if (data.matchdaySheetCsvUrl && typeof data.matchdaySheetCsvUrl === "string") {
+                                    matchdaySheetCsvUrl = data.matchdaySheetCsvUrl;
+                                }
+                                if (data.matchdayLineup && typeof data.matchdayLineup === "object") {
+                                    matchdayLineup = { ...createDefaultMatchdayLineup(), ...data.matchdayLineup };
+                                }
+                                if (data.matchdayBoards && typeof data.matchdayBoards === "object") {
+                                    matchdayBoards = { ...createDefaultMatchdayBoards(), ...data.matchdayBoards };
+                                }
+                                renderAll();
+                            }
+                        }, (err) => {
+                            console.warn("Firestore snapshot warning:", err);
+                        });
+                    }
+                });
+
+                if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+                    signInWithCustomToken(auth, __initial_auth_token).catch(() => signInAnonymously(auth));
+                } else {
+                    signInAnonymously(auth).catch((err) => console.warn("Anonymous sign-in warning:", err));
+                }
+            } catch (err) {
+                console.warn("Running in standalone mode:", err);
+            }
         }
 
         function showToast(msg) {
@@ -2091,257 +2492,269 @@
             if (!toast) return;
             toast.textContent = msg;
             toast.classList.remove("hidden");
-            clearTimeout(toast._hideTimer);
-            toast._hideTimer = setTimeout(() => {
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
                 toast.classList.add("hidden");
             }, 3000);
         }
 
         async function hashPin(pinStr) {
-            const encoder = new TextEncoder();
-            const data = encoder.encode(String(pinStr).trim());
-            const hashBuffer = await crypto.subtle.digest("SHA-256", data);
-            return Array.from(new Uint8Array(hashBuffer))
-                .map(b => b.toString(16).padStart(2, "0"))
-                .join("");
+            const clean = String(pinStr).trim();
+            if (window.crypto && window.crypto.subtle) {
+                try {
+                    const encoder = new TextEncoder();
+                    const data = encoder.encode(clean);
+                    const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+                    return Array.from(new Uint8Array(hashBuffer))
+                        .map(b => b.toString(16).padStart(2, "0"))
+                        .join("");
+                } catch (e) {
+                    // Fallback if subtle crypto is unavailable
+                }
+            }
+            let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+            for (let i = 0, ch; i < clean.length; i++) {
+                ch = clean.charCodeAt(i);
+                h1 = Math.imul(h1 ^ ch, 2654435761);
+                h2 = Math.imul(h2 ^ ch, 1597334677);
+            }
+            h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+            h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+            return ("fb_" + (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16)).padEnd(64, "0");
         }
 
         async function saveHubData(toastText = "") {
             if (toastText) showToast(toastText);
-            if (!hubDocRef) return;
+            if (!db || !hubDocRef || !userId) return;
             try {
                 await setDoc(hubDocRef, {
                     players,
                     completedBlocks,
                     coachPinHash,
                     googleSheetCsvUrl,
+                    matchdaySheetCsvUrl,
+                    matchdayLineup,
+                    matchdayBoards,
                     updatedAt: Date.now()
                 }, { merge: true });
             } catch (err) {
-                console.warn("Could not sync to cloud:", err);
+                console.warn("Cloud sync error:", err);
             }
         }
 
-        function initCloudSync() {
-            try {
-                let firebaseConfig = null;
-                if (typeof __firebase_config !== "undefined" && __firebase_config) {
-                    firebaseConfig = JSON.parse(__firebase_config);
-                } else if (CUSTOM_FIREBASE_CONFIG && CUSTOM_FIREBASE_CONFIG.apiKey) {
-                    firebaseConfig = CUSTOM_FIREBASE_CONFIG;
+        // Coach Mode / Parent View Lock Handlers
+        window.toggleCoachMode = function () {
+            if (isCoachMode) {
+                isCoachMode = false;
+                updateModeUI();
+                renderAll();
+                showToast("Locked to Read-Only Parent View");
+            } else {
+                const modal = document.getElementById("coach-modal");
+                const input = document.getElementById("coach-pin-input");
+                const errEl = document.getElementById("coach-pin-error");
+                if (errEl) errEl.classList.add("hidden");
+                if (input) input.value = "";
+                if (modal) modal.classList.remove("hidden");
+                setTimeout(() => input && input.focus(), 50);
+            }
+        };
+
+        window.closeCoachModal = function () {
+            const modal = document.getElementById("coach-modal");
+            if (modal) modal.classList.add("hidden");
+        };
+
+        document.getElementById("coach-pin-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const input = document.getElementById("coach-pin-input");
+            const errEl = document.getElementById("coach-pin-error");
+            const entered = input ? input.value.trim() : "";
+            const enteredHash = await hashPin(entered);
+
+            if (entered === "8592" || enteredHash === coachPinHash) {
+                isCoachMode = true;
+                closeCoachModal();
+                updateModeUI();
+                renderAll();
+                showToast("Coach Mode Unlocked!");
+            } else {
+                if (errEl) errEl.classList.remove("hidden");
+                if (input) {
+                    input.value = "";
+                    input.focus();
                 }
+            }
+        });
 
-                if (!firebaseConfig) return;
+        function updateModeUI() {
+            const pill = document.getElementById("role-status-pill");
+            const lockIcon = document.getElementById("mode-lock-icon");
+            const switchLabel = document.getElementById("mode-switch-label");
+            const parentBanner = document.getElementById("parent-readonly-banner");
+            const addForm = document.getElementById("add-player-form");
+            const mdSheetBtn = document.getElementById("md-sheet-sync-btn");
+            const mdEditorBar = document.getElementById("md-coach-editor-bar");
 
-                const app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
-                db = getFirestore(app);
-                const appId = typeof __app_id !== "undefined" ? __app_id : "fc-kirkby-miami-u11";
-                hubDocRef = doc(db, "artifacts", appId, "public", "data", "fckirkby_u11_hub", "main");
-
-                onAuthStateChanged(auth, (user) => {
-                    if (!user) return;
-                    onSnapshot(hubDocRef, (snap) => {
-                        if (snap.exists()) {
-                            const data = snap.data();
-                            if (Array.isArray(data.players) && data.players.length > 0) {
-                                players = data.players;
-                                if (!players.some(p => p.id === selectedPlayerId)) {
-                                    selectedPlayerId = players[0]?.id || null;
-                                }
-                            }
-                            if (data.completedBlocks && typeof data.completedBlocks === "object") {
-                                completedBlocks = data.completedBlocks;
-                            }
-                            if (typeof data.coachPinHash === "string" && data.coachPinHash.length === 64) {
-                                coachPinHash = data.coachPinHash;
-                            }
-                            if (typeof data.googleSheetCsvUrl === "string" && data.googleSheetCsvUrl.trim()) {
-                                googleSheetCsvUrl = data.googleSheetCsvUrl.trim();
-                                syncFromGoogleSheetUrl(false);
-                            }
-                            renderAll();
-                        }
-                    }, (error) => {
-                        console.error("Firestore sync error:", error);
-                    });
-                });
-
-                if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-                    signInWithCustomToken(auth, __initial_auth_token).catch(() => signInAnonymously(auth));
-                } else {
-                    signInAnonymously(auth).catch(console.error);
+            if (isCoachMode) {
+                if (pill) {
+                    pill.textContent = "Coach Mode";
+                    pill.className = "px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/30";
                 }
-            } catch (err) {
-                console.warn("Running in standalone mode:", err);
+                if (lockIcon) lockIcon.textContent = "🔓";
+                if (switchLabel) switchLabel.textContent = "Coach Mode (Lock)";
+                if (parentBanner) parentBanner.classList.add("hidden");
+                if (addForm) {
+                    addForm.classList.remove("hidden");
+                    addForm.classList.add("flex");
+                }
+                if (mdSheetBtn) mdSheetBtn.classList.remove("hidden");
+                if (mdEditorBar) mdEditorBar.classList.remove("hidden");
+            } else {
+                if (pill) {
+                    pill.textContent = "Parent View";
+                    pill.className = "px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-pink-500/20 text-pink-300 border border-pink-400/30";
+                }
+                if (lockIcon) lockIcon.textContent = "🔒";
+                if (switchLabel) switchLabel.textContent = "Parent View (Unlock Coach)";
+                if (parentBanner) parentBanner.classList.remove("hidden");
+                if (addForm) {
+                    addForm.classList.add("hidden");
+                    addForm.classList.remove("flex");
+                }
+                if (mdSheetBtn) mdSheetBtn.classList.add("hidden");
+                if (mdEditorBar) mdEditorBar.classList.add("hidden");
             }
         }
 
-        function escapeHtml(str) {
-            return String(str ?? "")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#39;");
-        }
-
-        function ensurePlayerWeeks(player) {
-            if (!player.weeks) player.weeks = {};
-            for (let i = 1; i <= trainingPlan.length; i++) {
-                if (!player.weeks[i]) {
-                    player.weeks[i] = { attended: false, rating: 0 };
-                }
+        // Google Sheet Sync Functions
+        window.openSheetSyncModal = function () {
+            if (!isCoachMode) return;
+            const modal = document.getElementById("sheet-sync-modal");
+            const input = document.getElementById("google-sheet-url-input");
+            const statusEl = document.getElementById("sheet-sync-status");
+            if (input) input.value = googleSheetCsvUrl || "";
+            if (statusEl) {
+                statusEl.textContent = "";
+                statusEl.className = "text-[11px] text-zinc-500";
             }
+            if (modal) modal.classList.remove("hidden");
+        };
+
+        window.closeSheetSyncModal = function () {
+            const modal = document.getElementById("sheet-sync-modal");
+            if (modal) modal.classList.add("hidden");
+        };
+
+        function normalizeGoogleSheetUrl(rawUrl) {
+            let url = rawUrl.trim();
+            if (!url) return "";
+            if (url.includes("/pubhtml")) {
+                url = url.replace("/pubhtml", "/pub?output=csv");
+            } else if (url.includes("/edit")) {
+                const match = url.match(/\/d\/([a-zA-Z0-9-_]+)/);
+                if (match && match[1]) {
+                    url = `https://docs.google.com/spreadsheets/d/${match[1]}/export?format=csv`;
+                }
+            } else if (url.includes("/pub") && !url.includes("output=csv")) {
+                url += (url.includes("?") ? "&" : "?") + "output=csv";
+            }
+            return url;
         }
 
-        // =========================================================================
-        // GOOGLE SHEETS ROSTER SYNC (CSV URL & DIRECT PASTE)
-        // =========================================================================
-        const VALID_POSITIONS = ["All-Rounder", "Goalkeeper", "Defender", "Midfielder", "Forward"];
-
-        function normalizePosition(rawPos) {
-            const val = String(rawPos || "").trim().toLowerCase();
+        function mapPositionLabel(rawPos) {
+            const val = (rawPos || "").trim().toLowerCase();
             if (!val) return "All-Rounder";
-            if (val.includes("goal") || val === "gk") return "Goalkeeper";
-            if (val.includes("def") || val === "cb" || val === "lb" || val === "rb" || val === "fullback") return "Defender";
-            if (val.includes("mid") || val === "cm" || val === "cam" || val === "cdm" || val === "wing" || val === "lw" || val === "rw") return "Midfielder";
-            if (val.includes("forw") || val.includes("strik") || val === "st" || val === "cf") return "Forward";
-            const exact = VALID_POSITIONS.find(p => p.toLowerCase() === val);
-            return exact || "All-Rounder";
+            if (val.includes("goal") || val === "gk" || val === "keeper") return "Goalkeeper";
+            if (val.includes("def") || ["cb", "lb", "rb", "lwb", "rwb", "fb"].includes(val)) return "Defender";
+            if (val.includes("mid") || ["cm", "cdm", "cam", "lm", "rm", "lw", "rw"].includes(val)) return "Midfielder";
+            if (val.includes("forw") || val.includes("strik") || ["st", "cf", "wf"].includes(val)) return "Forward";
+            return "All-Rounder";
         }
 
-        function parseCsvLine(line, delimiter = ",") {
-            const cells = [];
-            let cur = "";
+        function parseCsvLine(line, delimiter) {
+            const result = [];
+            let current = "";
             let inQuotes = false;
             for (let i = 0; i < line.length; i++) {
                 const ch = line[i];
                 if (ch === '"') {
                     if (inQuotes && line[i + 1] === '"') {
-                        cur += '"';
+                        current += '"';
                         i++;
                     } else {
                         inQuotes = !inQuotes;
                     }
                 } else if (ch === delimiter && !inQuotes) {
-                    cells.push(cur.trim());
-                    cur = "";
+                    result.push(current.trim());
+                    current = "";
                 } else {
-                    cur += ch;
+                    current += ch;
                 }
             }
-            cells.push(cur.trim());
-            return cells;
+            result.push(current.trim());
+            return result;
         }
 
         function parseRosterRows(rawText) {
-            const lines = String(rawText || "")
+            const lines = rawText
                 .split(/\r?\n/)
                 .map(l => l.trim())
                 .filter(Boolean);
             if (lines.length === 0) return [];
 
-            // Detect tab-separated (direct copy from Google Sheets) vs CSV
             const delimiter = lines[0].includes("\t") ? "\t" : ",";
-            const parsedRows = lines.map(line => parseCsvLine(line, delimiter));
+            const rows = lines.map(l => parseCsvLine(l, delimiter));
 
-            // Check if first row is a header row (e.g. "Name", "Position")
-            let startIdx = 0;
             let nameCol = 0;
             let posCol = 1;
             let notesCol = 2;
+            let startRow = 0;
 
-            const firstRowLower = parsedRows[0].map(c => c.toLowerCase());
-            const hasHeader = firstRowLower.some(c => c === "name" || c === "player" || c === "player name" || c === "position" || c === "role");
-            if (hasHeader) {
-                startIdx = 1;
-                const foundName = firstRowLower.findIndex(c => c.includes("name") || c.includes("player"));
-                const foundPos = firstRowLower.findIndex(c => c.includes("pos") || c.includes("role"));
-                const foundNotes = firstRowLower.findIndex(c => c.includes("note"));
-                if (foundName !== -1) nameCol = foundName;
-                if (foundPos !== -1) posCol = foundPos;
-                if (foundNotes !== -1) notesCol = foundNotes;
+            const firstRowLower = rows[0].map(c => c.toLowerCase());
+            const foundNameIdx = firstRowLower.findIndex(c => c.includes("name") || c === "player");
+            const foundPosIdx = firstRowLower.findIndex(c => c.includes("pos") || c.includes("role"));
+            const foundNotesIdx = firstRowLower.findIndex(c => c.includes("note") || c.includes("comment"));
+
+            if (foundNameIdx !== -1 || foundPosIdx !== -1) {
+                nameCol = foundNameIdx !== -1 ? foundNameIdx : 0;
+                posCol = foundPosIdx !== -1 ? foundPosIdx : 1;
+                notesCol = foundNotesIdx !== -1 ? foundNotesIdx : 2;
+                startRow = 1;
             }
 
-            const entries = [];
-            for (let i = startIdx; i < parsedRows.length && entries.length < 10; i++) {
-                const row = parsedRows[i];
-                const rawName = (row[nameCol] || "").trim().slice(0, 24);
-                if (!rawName) continue;
-                entries.push({
-                    name: rawName,
-                    pos: normalizePosition(row[posCol]),
-                    notes: row[notesCol] ? row[notesCol].trim() : null
-                });
+            const parsed = [];
+            for (let i = startRow; i < rows.length && parsed.length < MAX_PLAYERS; i++) {
+                const cols = rows[i];
+                const name = (cols[nameCol] || "").trim().slice(0, 24);
+                if (!name) continue;
+                const position = mapPositionLabel(cols[posCol] || "");
+                const notes = (cols[notesCol] || "").trim();
+                parsed.push({ name, position, notes });
             }
-            return entries;
+            return parsed;
         }
 
-        function applySheetRoster(entries, saveToCloud = true) {
-            if (!entries || entries.length === 0) return false;
-
-            const updatedPlayers = entries.map((entry, idx) => {
-                // Match existing player by index or name so attendance & ratings are preserved
-                const existing = players[idx] || players.find(p => p.name.toLowerCase() === entry.name.toLowerCase());
-                const base = existing
-                    ? { ...existing }
-                    : {
-                        id: "player_" + (idx + 1) + "_" + Date.now(),
-                        notes: "",
-                        weeks: createDefaultWeeksMap()
-                    };
-                ensurePlayerWeeks(base);
-                base.name = entry.name;
-                base.pos = entry.pos;
-                if (entry.notes !== null && entry.notes !== "") {
-                    base.notes = entry.notes;
-                }
-                return base;
+        function applySheetRoster(entries, notify = true) {
+            if (!entries || entries.length === 0) return;
+            const updatedPlayers = entries.slice(0, MAX_PLAYERS).map((entry, idx) => {
+                const existing = players[idx];
+                return {
+                    id: existing ? existing.id : `p${idx + 1}`,
+                    name: entry.name,
+                    position: entry.position,
+                    notes: entry.notes || (existing ? existing.notes : ""),
+                    weeks: existing && existing.weeks ? existing.weeks : createDefaultWeeksMap()
+                };
             });
 
             players = updatedPlayers;
-            if (!players.some(p => p.id === selectedPlayerId)) {
-                selectedPlayerId = players[0]?.id || null;
+            if (!players.some(p => p.id === selectedPlayerId) && players.length > 0) {
+                selectedPlayerId = players[0].id;
             }
             renderAll();
-            if (saveToCloud && isCoachMode) {
-                saveHubData(`Synced ${players.length} players from Google Sheet!`);
-            }
-            return true;
+            saveHubData(notify ? `Synced ${players.length} players from Google Sheet!` : "");
         }
-
-        function normalizeGoogleSheetUrl(url) {
-            const trimmed = String(url || "").trim();
-            if (!trimmed) return "";
-            // Convert standard edit/view Google Sheet URL into CSV export URL if possible
-            const match = trimmed.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
-            if (match && !trimmed.includes("/d/e/") && !trimmed.includes("output=csv") && !trimmed.includes("format=csv")) {
-                const gidMatch = trimmed.match(/gid=([0-9]+)/);
-                const gidParam = gidMatch ? `&gid=${gidMatch[1]}` : "";
-                return `https://docs.google.com/spreadsheets/d/${match[1]}/export?format=csv${gidParam}`;
-            }
-            return trimmed;
-        }
-
-        window.openSheetSyncModal = function () {
-            if (!isCoachMode) {
-                showToast("Unlock Coach Mode to sync from Google Sheets");
-                return;
-            }
-            const modal = document.getElementById("sheet-sync-modal");
-            const urlInput = document.getElementById("google-sheet-url-input");
-            const statusEl = document.getElementById("sheet-sync-status");
-            urlInput.value = googleSheetCsvUrl || "";
-            statusEl.textContent = googleSheetCsvUrl
-                ? "Connected to Google Sheet link. Click 'Sync Link' anytime to refresh."
-                : "Tip: Use columns 'Name' and 'Position' in Row 1.";
-            modal.classList.remove("hidden");
-        };
-
-        window.closeSheetSyncModal = function () {
-            document.getElementById("sheet-sync-modal").classList.add("hidden");
-        };
 
         window.syncFromGoogleSheetUrl = async function (manualTrigger = true) {
             const urlInput = document.getElementById("google-sheet-url-input");
@@ -2361,11 +2774,33 @@
                 statusEl.className = "text-[11px] text-zinc-600";
             }
 
+            const cacheBuster = (fetchUrl.includes("?") ? "&" : "?") + "_cb=" + Date.now();
+            const targetWithCb = fetchUrl + cacheBuster;
+            const candidateUrls = [
+                targetWithCb,
+                `https://api.allorigins.win/raw?url=${encodeURIComponent(targetWithCb)}`,
+                `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetWithCb)}`
+            ];
+
+            let csvText = "";
+            for (const candidate of candidateUrls) {
+                try {
+                    const res = await fetch(candidate);
+                    if (!res.ok) continue;
+                    const text = await res.text();
+                    if (text && !text.trim().startsWith("<!DOCTYPE") && !text.trim().startsWith("<html")) {
+                        csvText = text;
+                        break;
+                    }
+                } catch (err) {
+                    // Try next fallback URL
+                }
+            }
+
             try {
-                const cacheBuster = (fetchUrl.includes("?") ? "&" : "?") + "_cb=" + Date.now();
-                const res = await fetch(fetchUrl + cacheBuster);
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                const csvText = await res.text();
+                if (!csvText) {
+                    throw new Error("Could not fetch CSV from Google Sheets.");
+                }
                 const entries = parseRosterRows(csvText);
                 if (entries.length === 0) {
                     throw new Error("No player rows found in sheet.");
@@ -2390,241 +2825,223 @@
 
         window.importFromPastedSheet = function () {
             if (!isCoachMode) return;
-            const pasteBox = document.getElementById("google-sheet-paste-input");
-            const entries = parseRosterRows(pasteBox.value);
+            const pasteEl = document.getElementById("google-sheet-paste-input");
+            const rawText = pasteEl ? pasteEl.value : "";
+            const entries = parseRosterRows(rawText);
             if (entries.length === 0) {
-                showToast("Paste at least 1 row with Player Name & Position");
+                showToast("Paste at least one player row (Name & Position)");
                 return;
             }
             applySheetRoster(entries, true);
-            pasteBox.value = "";
+            if (pasteEl) pasteEl.value = "";
             closeSheetSyncModal();
         };
 
-        // Coach Mode & Parent Read-Only Controls
-        window.toggleCoachMode = function () {
-            if (isCoachMode) {
-                isCoachMode = false;
-                renderAll();
-                showToast("Locked into Parent Read-Only View");
-            } else {
-                const modal = document.getElementById("coach-modal");
-                const input = document.getElementById("coach-pin-input");
-                const err = document.getElementById("coach-pin-error");
-                err.classList.add("hidden");
-                input.value = "";
-                modal.classList.remove("hidden");
-                setTimeout(() => input.focus(), 50);
-            }
-        };
-
-        window.closeCoachModal = function () {
-            document.getElementById("coach-modal").classList.add("hidden");
-        };
-
-        function updateRoleUI() {
-            const pill = document.getElementById("role-status-pill");
-            const btn = document.getElementById("mode-switch-btn");
-            const icon = document.getElementById("mode-lock-icon");
-            const label = document.getElementById("mode-switch-label");
-            const banner = document.getElementById("parent-readonly-banner");
-            const addForm = document.getElementById("add-player-form");
-
-            if (isCoachMode) {
-                pill.textContent = "Coach Mode (Editing)";
-                pill.className = "px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/30";
-                icon.textContent = "🔓";
-                label.textContent = "Coach Mode (Lock)";
-                btn.className = "px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 bg-pink-600 hover:bg-pink-500 text-white border-pink-400";
-                banner.classList.add("hidden");
-                if (players.length < 10) {
-                    addForm.classList.remove("hidden");
-                    addForm.classList.add("flex");
-                } else {
-                    addForm.classList.add("hidden");
-                    addForm.classList.remove("flex");
-                }
-            } else {
-                pill.textContent = "Parent View";
-                pill.className = "px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-pink-500/20 text-pink-300 border border-pink-400/30";
-                icon.textContent = "🔒";
-                label.textContent = "Parent View (Unlock Coach)";
-                btn.className = "px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 bg-zinc-900 hover:bg-zinc-800 text-pink-300 border-pink-500/40";
-                banner.classList.remove("hidden");
-                addForm.classList.add("hidden");
-                addForm.classList.remove("flex");
-            }
-        }
-
         // View Navigation
-        window.switchView = function (view) {
-            currentView = view;
+        window.switchView = function (viewName) {
+            currentView = viewName;
             const planView = document.getElementById("plan-view");
+            const matchdayView = document.getElementById("matchday-view");
             const squadView = document.getElementById("squad-view");
-            const weekBar = document.getElementById("week-tabs-bar");
             const planBtn = document.getElementById("view-plan-btn");
+            const matchdayBtn = document.getElementById("view-matchday-btn");
             const squadBtn = document.getElementById("view-squad-btn");
+            const weekBar = document.getElementById("week-tabs-bar");
 
-            if (view === "plan") {
-                planView.classList.remove("hidden");
-                squadView.classList.add("hidden");
-                weekBar.classList.remove("hidden");
-                planBtn.className = "px-3 py-1 rounded-lg text-xs font-bold bg-pink-500 text-white transition";
-                squadBtn.className = "px-3 py-1 rounded-lg text-xs font-bold text-zinc-300 hover:text-white transition flex items-center gap-1.5";
-            } else {
-                planView.classList.add("hidden");
-                squadView.classList.remove("hidden");
-                weekBar.classList.add("hidden");
-                squadBtn.className = "px-3 py-1 rounded-lg text-xs font-bold bg-pink-500 text-white transition flex items-center gap-1.5";
-                planBtn.className = "px-3 py-1 rounded-lg text-xs font-bold text-zinc-300 hover:text-white transition";
+            const inactiveBtnClass = "px-3 py-1 rounded-lg text-xs font-bold text-zinc-300 hover:text-white transition";
+            if (planView) planView.classList.add("hidden");
+            if (matchdayView) matchdayView.classList.add("hidden");
+            if (squadView) squadView.classList.add("hidden");
+            if (weekBar) weekBar.classList.add("hidden");
+            if (planBtn) planBtn.className = inactiveBtnClass;
+            if (matchdayBtn) matchdayBtn.className = inactiveBtnClass;
+            if (squadBtn) squadBtn.className = inactiveBtnClass + " flex items-center gap-1.5";
+
+            if (viewName === "squad") {
+                if (squadView) squadView.classList.remove("hidden");
+                if (squadBtn) squadBtn.className = "px-3 py-1 rounded-lg text-xs font-bold bg-pink-500 text-white transition flex items-center gap-1.5";
                 renderSquadView();
+            } else if (viewName === "matchday") {
+                if (matchdayView) matchdayView.classList.remove("hidden");
+                if (matchdayBtn) matchdayBtn.className = "px-3 py-1 rounded-lg text-xs font-bold bg-pink-500 text-white transition";
+                renderMatchdayView();
+            } else {
+                if (planView) planView.classList.remove("hidden");
+                if (weekBar) weekBar.classList.remove("hidden");
+                if (planBtn) planBtn.className = "px-3 py-1 rounded-lg text-xs font-bold bg-pink-500 text-white transition";
+                renderPlanView();
             }
         };
+
+        // Week & Phase Rendering
+        function renderWeekTabs() {
+            const container = document.getElementById("week-tabs");
+            if (!container) return;
+            container.innerHTML = trainingPlan.map((w, idx) => {
+                const active = idx === currentWeekIdx;
+                const doneCount = w.phases.filter(p => completedBlocks[p.id]).length;
+                return `
+                    <button onclick="selectWeek(${idx})" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 border ${
+                        active
+                            ? "bg-pink-500 text-white border-pink-400 shadow-sm"
+                            : "bg-zinc-900 text-zinc-300 hover:text-white hover:bg-zinc-800 border-zinc-800"
+                    }">
+                        <span>Week ${w.week}</span>
+                        <span class="text-[10px] px-1.5 py-0.2 rounded-full ${active ? "bg-black/30 text-white" : "bg-zinc-800 text-zinc-400"}">
+                            ${doneCount}/4
+                        </span>
+                    </button>
+                `;
+            }).join("");
+        }
 
         window.selectWeek = function (idx) {
             currentWeekIdx = idx;
             currentPhaseIdx = 0;
-            resetTimerToCurrentPhase();
+            resetTimerForCurrentPhase();
             renderAll();
         };
 
         window.selectPhase = function (idx) {
             currentPhaseIdx = idx;
-            resetTimerToCurrentPhase();
-            renderAll();
+            resetTimerForCurrentPhase();
+            renderPlanView();
         };
 
-        function renderWeekTabs() {
-            const container = document.getElementById("week-tabs");
-            container.innerHTML = trainingPlan.map((w, idx) => {
-                const active = idx === currentWeekIdx;
-                const doneCount = w.phases.filter(p => completedBlocks[p.id]).length;
-                const allDone = doneCount === w.phases.length;
-                return `
-                    <button onclick="selectWeek(${idx})"
-                        class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-2 border ${
-                            active
-                                ? "bg-pink-500 text-white border-pink-400 shadow-sm"
-                                : "bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border-zinc-800"
-                        }">
-                        <span>Week ${w.week}</span>
-                        ${allDone ? '<span class="text-[10px] bg-black/40 px-1.5 py-0.2 rounded-full text-emerald-300">✓</span>' : ""}
-                    </button>
-                `;
-            }).join("");
-        }
-
         function renderPlanView() {
-            const week = trainingPlan[currentWeekIdx];
-            const phase = week.phases[currentPhaseIdx];
+            const weekObj = trainingPlan[currentWeekIdx];
+            const phaseObj = weekObj.phases[currentPhaseIdx];
 
-            document.getElementById("week-badge").textContent = `WEEK ${week.week}`;
-            document.getElementById("week-title").textContent = week.title;
-            document.getElementById("week-goal").textContent = week.goal;
+            document.getElementById("week-badge").textContent = `WEEK ${weekObj.week}`;
+            document.getElementById("week-title").textContent = weekObj.title;
+            document.getElementById("week-goal").textContent = weekObj.goal;
+            if (weekObj.gkFocus) document.getElementById("week-gk-focus").textContent = weekObj.gkFocus;
+            if (weekObj.rainyDay) document.getElementById("week-rainy-day").textContent = weekObj.rainyDay;
 
-            document.getElementById("equipment-list").innerHTML = week.equipment.map(item => `
+            document.getElementById("equipment-list").innerHTML = weekObj.equipment.map(item => `
                 <li class="flex items-center gap-2">
-                    <span class="w-1.5 h-1.5 rounded-full bg-pink-500"></span>
-                    <span>${escapeHtml(item)}</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-pink-500 shrink-0"></span>
+                    <span>${item}</span>
                 </li>
             `).join("");
 
             // Render 4 Phase Cards
             let startMin = 0;
-            document.getElementById("phase-cards").innerHTML = week.phases.map((p, idx) => {
+            document.getElementById("phase-cards").innerHTML = weekObj.phases.map((p, idx) => {
                 const endMin = startMin + p.duration;
-                const timeRange = `${startMin}–${endMin} Mins`;
+                const timeLabel = `${startMin}–${endMin} Mins`;
                 startMin = endMin;
                 const active = idx === currentPhaseIdx;
                 const isDone = !!completedBlocks[p.id];
+
                 return `
-                    <button onclick="selectPhase(${idx})"
-                        class="text-left p-3.5 rounded-2xl border transition relative ${
-                            active
-                                ? "bg-black text-white border-pink-500 shadow-md"
-                                : "bg-white text-zinc-900 border-zinc-200/80 hover:border-pink-300"
-                        }">
-                        <div class="flex items-center justify-between gap-1 mb-1">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider ${active ? "text-pink-400" : "text-pink-600"}">
-                                ${escapeHtml(p.type)}
-                            </span>
-                            <span class="text-[10px] font-semibold ${active ? "text-zinc-400" : "text-zinc-500"}">
-                                ${timeRange}
-                            </span>
+                    <button onclick="selectPhase(${idx})" class="text-left p-3.5 rounded-2xl border transition flex flex-col justify-between gap-2 ${
+                        active
+                            ? "bg-black text-white border-pink-500 shadow-md ring-2 ring-pink-500/30"
+                            : "bg-white text-zinc-900 border-zinc-200/80 hover:border-pink-300"
+                    }">
+                        <div class="flex items-center justify-between w-full">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full ${
+                                active ? "bg-pink-500 text-white" : "bg-zinc-100 text-zinc-600"
+                            }">${p.type}</span>
+                            ${isDone ? `<span class="text-xs font-bold text-emerald-500">✓ Done</span>` : `<span class="text-[11px] ${active ? "text-zinc-400" : "text-zinc-500"}">${timeLabel}</span>`}
                         </div>
-                        <p class="text-xs sm:text-sm font-bold line-clamp-1">${escapeHtml(p.name)}</p>
-                        ${isDone ? '<span class="mt-1.5 inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-500">✓ Done</span>' : ""}
+                        <p class="text-xs sm:text-sm font-bold leading-snug line-clamp-2">${p.name}</p>
                     </button>
                 `;
             }).join("");
 
-            // Update Drill Details
+            // Phase Details
             let phaseStart = 0;
-            for (let i = 0; i < currentPhaseIdx; i++) phaseStart += week.phases[i].duration;
-            document.getElementById("diagram-phase-tag").textContent = `Phase ${currentPhaseIdx + 1} • ${phaseStart}–${phaseStart + phase.duration} Mins`;
-            document.getElementById("diagram-drill-name").textContent = phase.name;
-            document.getElementById("area-size-badge").textContent = phase.area;
-            document.getElementById("drill-description").textContent = phase.desc;
-            document.getElementById("coaching-cues").innerHTML = phase.cues.map(c => `<li>${escapeHtml(c)}</li>`).join("");
-            document.getElementById("step-down").textContent = phase.stepDown;
-            document.getElementById("step-up").textContent = phase.stepUp;
+            for (let i = 0; i < currentPhaseIdx; i++) phaseStart += weekObj.phases[i].duration;
+            document.getElementById("diagram-phase-tag").textContent = `Phase ${currentPhaseIdx + 1} • ${phaseStart}–${phaseStart + phaseObj.duration} Mins`;
+            document.getElementById("diagram-drill-name").textContent = phaseObj.name;
+            document.getElementById("area-size-badge").textContent = phaseObj.area;
+            document.getElementById("drill-description").textContent = phaseObj.desc;
+            document.getElementById("coaching-cues").innerHTML = phaseObj.cues.map(c => `<li>${c}</li>`).join("");
+            document.getElementById("step-down").textContent = phaseObj.stepDown;
+            document.getElementById("step-up").textContent = phaseObj.stepUp;
 
-            // Progress Tracker
-            const totalBlocks = trainingPlan.reduce((sum, w) => sum + w.phases.length, 0);
-            const doneTotal = Object.values(completedBlocks).filter(Boolean).length;
-            document.getElementById("progress-summary").textContent = `${doneTotal} of ${totalBlocks} session blocks completed`;
+            // Progress Summary
+            const totalBlocks = TOTAL_WEEKS * 4;
+            const totalDone = Object.values(completedBlocks).filter(Boolean).length;
+            document.getElementById("progress-summary").textContent = `${totalDone} of ${totalBlocks} session blocks completed`;
 
             const markBtn = document.getElementById("mark-complete-btn");
-            const isPhaseDone = !!completedBlocks[phase.id];
-            if (isPhaseDone) {
-                markBtn.textContent = "✓ Block Completed";
-                markBtn.className = "px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm bg-emerald-600 text-white hover:bg-emerald-500";
+            const isPhaseDone = !!completedBlocks[phaseObj.id];
+            if (isCoachMode) {
+                markBtn.disabled = false;
+                markBtn.className = isPhaseDone
+                    ? "px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm bg-emerald-600 text-white hover:bg-emerald-500"
+                    : "px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm bg-black text-pink-400 hover:bg-zinc-900";
+                markBtn.textContent = isPhaseDone ? "✓ Block Completed" : "Mark Block Done";
+                markBtn.onclick = () => {
+                    completedBlocks[phaseObj.id] = !completedBlocks[phaseObj.id];
+                    renderAll();
+                    saveHubData(completedBlocks[phaseObj.id] ? "Block marked complete!" : "Block unmarked");
+                };
             } else {
-                markBtn.textContent = isCoachMode ? "Mark Block Done" : "Not Completed Yet";
-                markBtn.className = isCoachMode
-                    ? "px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm bg-black text-pink-400 hover:bg-zinc-900"
-                    : "px-4 py-2 rounded-xl text-xs font-bold bg-zinc-200 text-zinc-500 cursor-not-allowed";
+                markBtn.disabled = true;
+                markBtn.className = "px-4 py-2 rounded-xl text-xs font-bold bg-zinc-100 text-zinc-400 cursor-not-allowed";
+                markBtn.textContent = isPhaseDone ? "✓ Completed by Coach" : "Coach Only";
             }
 
-            // Quick Weekly Attendance Strip
-            document.getElementById("quick-checkin-title").textContent = `Week ${week.week} Squad Attendance`;
+            renderQuickAttendanceStrip();
+            startDrillSimulation(phaseObj.diagram);
+        }
+
+        function renderQuickAttendanceStrip() {
+            const weekNum = trainingPlan[currentWeekIdx].week;
+            document.getElementById("quick-checkin-title").textContent = `Week ${weekNum} Squad Attendance & Session Star`;
             document.getElementById("quick-checkin-subtitle").textContent = isCoachMode
-                ? "Click a player to toggle attendance or click their name to rename."
-                : "View who trained this week and click any player to open their progress card.";
+                ? "Tap 'In' for attendance, ⭐ to award Session Star, or click a name to edit."
+                : "View who trained this week and see this week's Session Star award winners.";
 
             const strip = document.getElementById("quick-player-strip");
             strip.innerHTML = players.map(p => {
-                ensurePlayerWeeks(p);
-                const att = p.weeks[week.week].attended;
+                if (!p.weeks) p.weeks = createDefaultWeeksMap();
+                if (!p.weeks[weekNum]) p.weeks[weekNum] = { attended: false, rating: 0, starAward: false, starReason: "" };
+                const present = !!p.weeks[weekNum].attended;
+                const isStar = !!p.weeks[weekNum].starAward;
+
                 return `
-                    <div class="p-2.5 rounded-xl border transition flex items-center justify-between gap-2 ${
-                        att ? "bg-pink-50 border-pink-300" : "bg-zinc-50 border-zinc-200"
+                    <div class="p-2.5 rounded-xl border transition flex items-center justify-between gap-1.5 ${
+                        isStar
+                            ? "bg-amber-50/90 border-amber-400 shadow-xs"
+                            : present ? "bg-pink-50 border-pink-300" : "bg-zinc-50 border-zinc-200/80"
                     }">
                         <div class="min-w-0 flex-1">
-                            ${
-                                isCoachMode
-                                    ? `<input type="text" value="${escapeHtml(p.name)}" maxlength="24"
-                                        onchange="renamePlayer('${p.id}', this.value)"
-                                        class="w-full text-xs font-bold text-zinc-900 bg-transparent border-b border-transparent focus:border-pink-500 focus:outline-none truncate">`
-                                    : `<button onclick="openPlayerFromPlan('${p.id}')" class="text-left w-full text-xs font-bold text-zinc-900 hover:text-pink-600 truncate">${escapeHtml(p.name)}</button>`
+                            ${isCoachMode
+                                ? `<input type="text" value="${escapeHtml(p.name)}" maxlength="24" onchange="renamePlayer('${p.id}', this.value)"
+                                    class="w-full text-xs font-bold text-zinc-900 bg-transparent border-b border-transparent focus:border-pink-500 focus:outline-none truncate">`
+                                : `<button onclick="openPlayerFromPlan('${p.id}')" class="text-left w-full text-xs font-bold text-zinc-900 hover:text-pink-600 truncate">${isStar ? "⭐ " : ""}${escapeHtml(p.name)}</button>`
                             }
-                            <span class="block text-[10px] text-zinc-500 truncate">${escapeHtml(p.pos)}</span>
+                            <span class="block text-[10px] text-zinc-500 truncate">${isStar ? "Session Star!" : escapeHtml(p.position)}</span>
                         </div>
-                        <button onclick="togglePlayerAttendance('${p.id}', ${week.week})"
-                            class="w-7 h-7 rounded-lg text-xs font-extrabold flex items-center justify-center shrink-0 transition ${
-                                att
-                                    ? "bg-pink-600 text-white shadow-xs"
-                                    : "bg-white text-zinc-400 border border-zinc-300"
-                            } ${!isCoachMode ? "cursor-default" : "hover:scale-105"}"
-                            title="${att ? "Attended" : "Absent"}">
-                            ${att ? "✓" : "–"}
-                        </button>
+                        <div class="flex items-center gap-1 shrink-0">
+                            ${isCoachMode || isStar ? `
+                                <button ${isCoachMode ? `onclick="toggleSessionStar('${p.id}', ${weekNum})"` : "disabled"}
+                                    title="${isStar ? "Session Star of the Week" : "Award Session Star"}"
+                                    class="px-1.5 py-1 rounded-lg text-[11px] font-bold transition ${
+                                        isStar
+                                            ? "bg-amber-400 text-zinc-950 shadow-2xs"
+                                            : "bg-zinc-200/80 text-zinc-500 hover:bg-amber-100 hover:text-amber-700"
+                                    }">
+                                    ⭐
+                                </button>
+                            ` : ""}
+                            <button ${isCoachMode ? `onclick="toggleAttendance('${p.id}', ${weekNum})"` : "disabled"}
+                                class="px-2 py-1 rounded-lg text-[10px] font-bold transition ${
+                                    present
+                                        ? "bg-pink-600 text-white"
+                                        : isCoachMode ? "bg-zinc-200 text-zinc-700 hover:bg-zinc-300" : "bg-zinc-200/70 text-zinc-400"
+                                }">
+                                ${present ? "✓ In" : "Absent"}
+                            </button>
+                        </div>
                     </div>
                 `;
             }).join("");
-
-            // Build Drill Simulation
-            buildDrillSimulation(phase.diagram);
         }
 
         window.openPlayerFromPlan = function (playerId) {
@@ -2633,71 +3050,124 @@
         };
 
         // Squad Management & Individual Player Records
+        document.getElementById("add-player-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            if (!isCoachMode) return;
+            if (players.length >= MAX_PLAYERS) {
+                showToast("Squad is full (Max 10 U11 players).");
+                return;
+            }
+            const nameInput = document.getElementById("new-player-name");
+            const posInput = document.getElementById("new-player-pos");
+            const name = nameInput.value.trim();
+            if (!name) return;
+
+            const newPlayer = {
+                id: "p_" + Date.now(),
+                name: name.slice(0, 24),
+                position: posInput.value || "All-Rounder",
+                notes: "",
+                weeks: createDefaultWeeksMap()
+            };
+            players.push(newPlayer);
+            selectedPlayerId = newPlayer.id;
+            nameInput.value = "";
+            renderAll();
+            saveHubData(`Added ${newPlayer.name} to FC Kirkby Miami!`);
+        });
+
         window.renamePlayer = function (playerId, newName) {
             if (!isCoachMode) return;
-            const trimmed = newName.trim();
+            const trimmed = String(newName).trim().slice(0, 24);
             if (!trimmed) return;
             const p = players.find(item => item.id === playerId);
-            if (!p || p.name === trimmed) return;
-            p.name = trimmed;
-            renderAll();
-            saveHubData(`Renamed player to ${trimmed}`);
-        };
-
-        window.togglePlayerAttendance = function (playerId, weekNum) {
-            if (!isCoachMode) {
-                showToast("Unlock Coach Mode to update attendance");
-                return;
+            if (p && p.name !== trimmed) {
+                p.name = trimmed;
+                renderAll();
+                saveHubData(`Updated name to ${trimmed}`);
             }
-            const p = players.find(item => item.id === playerId);
-            if (!p) return;
-            ensurePlayerWeeks(p);
-            p.weeks[weekNum].attended = !p.weeks[weekNum].attended;
-            renderAll();
-            saveHubData(`${p.name}: Week ${weekNum} ${p.weeks[weekNum].attended ? "Attended" : "Absent"}`);
-        };
-
-        window.setPlayerWeekRating = function (playerId, weekNum, rating) {
-            if (!isCoachMode) {
-                showToast("Unlock Coach Mode to rate players");
-                return;
-            }
-            const p = players.find(item => item.id === playerId);
-            if (!p) return;
-            ensurePlayerWeeks(p);
-            p.weeks[weekNum].rating = p.weeks[weekNum].rating === rating ? 0 : rating;
-            renderAll();
-            saveHubData(`Updated ${p.name}'s Week ${weekNum} rating`);
         };
 
         window.updatePlayerPosition = function (playerId, newPos) {
             if (!isCoachMode) return;
             const p = players.find(item => item.id === playerId);
-            if (!p) return;
-            p.pos = newPos;
-            renderAll();
-            saveHubData(`Updated ${p.name}'s role to ${newPos}`);
+            if (p) {
+                p.position = newPos;
+                renderAll();
+                saveHubData(`Updated ${p.name}'s position`);
+            }
         };
 
         window.updatePlayerNotes = function (playerId, notesText) {
             if (!isCoachMode) return;
             const p = players.find(item => item.id === playerId);
+            if (p) {
+                p.notes = notesText;
+                saveHubData(`Saved coach notes for ${p.name}`);
+            }
+        };
+
+        window.toggleAttendance = function (playerId, weekNum) {
+            if (!isCoachMode) return;
+            const p = players.find(item => item.id === playerId);
             if (!p) return;
-            p.notes = notesText;
-            saveHubData(`Saved coach notes for ${p.name}`);
+            if (!p.weeks) p.weeks = createDefaultWeeksMap();
+            if (!p.weeks[weekNum]) p.weeks[weekNum] = { attended: false, rating: 0 };
+            p.weeks[weekNum].attended = !p.weeks[weekNum].attended;
+            renderAll();
+            saveHubData(`${p.name}: Week ${weekNum} ${p.weeks[weekNum].attended ? "Present" : "Absent"}`);
+        };
+
+        window.setWeekRating = function (playerId, weekNum, stars) {
+            if (!isCoachMode) return;
+            const p = players.find(item => item.id === playerId);
+            if (!p) return;
+            if (!p.weeks) p.weeks = createDefaultWeeksMap();
+            if (!p.weeks[weekNum]) p.weeks[weekNum] = { attended: true, rating: 0, starAward: false, starReason: "" };
+            p.weeks[weekNum].rating = p.weeks[weekNum].rating === stars ? 0 : stars;
+            if (p.weeks[weekNum].rating > 0) p.weeks[weekNum].attended = true;
+            renderAll();
+            saveHubData(`Updated Week ${weekNum} rating for ${p.name}`);
+        };
+
+        window.toggleSessionStar = function (playerId, weekNum) {
+            if (!isCoachMode) return;
+            const p = players.find(item => item.id === playerId);
+            if (!p) return;
+            if (!p.weeks) p.weeks = createDefaultWeeksMap();
+            if (!p.weeks[weekNum]) p.weeks[weekNum] = { attended: true, rating: 0, starAward: false, starReason: "" };
+            p.weeks[weekNum].starAward = !p.weeks[weekNum].starAward;
+            if (p.weeks[weekNum].starAward) {
+                p.weeks[weekNum].attended = true;
+                if (!p.weeks[weekNum].starReason) {
+                    p.weeks[weekNum].starReason = "Great effort & attitude!";
+                }
+            }
+            renderAll();
+            saveHubData(p.weeks[weekNum].starAward ? `⭐ Awarded Session Star to ${p.name}!` : `Removed Session Star for ${p.name}`);
+        };
+
+        window.updateStarReason = function (playerId, weekNum, reasonText) {
+            if (!isCoachMode) return;
+            const p = players.find(item => item.id === playerId);
+            if (!p || !p.weeks || !p.weeks[weekNum]) return;
+            p.weeks[weekNum].starReason = reasonText;
+            saveHubData(`Updated Session Star note for ${p.name}`);
         };
 
         window.removePlayer = function (playerId) {
             if (!isCoachMode) return;
-            const idx = players.findIndex(item => item.id === playerId);
-            if (idx === -1) return;
-            const removed = players[idx];
-            players.splice(idx, 1);
+            if (players.length <= 1) {
+                showToast("Keep at least one player on the squad.");
+                return;
+            }
+            const target = players.find(p => p.id === playerId);
+            players = players.filter(p => p.id !== playerId);
             if (selectedPlayerId === playerId) {
-                selectedPlayerId = players[0]?.id || null;
+                selectedPlayerId = players[0].id;
             }
             renderAll();
-            saveHubData(`Removed ${removed.name} from squad`);
+            saveHubData(target ? `Removed ${target.name}` : "Removed player");
         };
 
         window.selectPlayer = function (playerId) {
@@ -2705,766 +3175,979 @@
             renderSquadView();
         };
 
-        function renderSquadView() {
-            document.getElementById("roster-capacity-label").textContent = `${players.length} of 10 Squad Spots Used`;
-            document.getElementById("squad-count-badge").textContent = `${players.length}/10`;
-
-            const grid = document.getElementById("squad-cards-grid");
-            if (players.length === 0) {
-                grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center border border-zinc-200 text-sm text-zinc-500">No players added yet. Unlock Coach Mode to add up to 10 U11 players.</div>`;
-                document.getElementById("player-detail-panel").innerHTML = "";
-                return;
-            }
-
-            if (!players.some(p => p.id === selectedPlayerId)) {
-                selectedPlayerId = players[0].id;
-            }
-
-            grid.innerHTML = players.map((p, idx) => {
-                ensurePlayerWeeks(p);
-                const selected = p.id === selectedPlayerId;
-                const attendedCount = Object.values(p.weeks).filter(w => w.attended).length;
-                const ratedWeeks = Object.values(p.weeks).filter(w => w.rating > 0);
-                const avgRating = ratedWeeks.length
-                    ? (ratedWeeks.reduce((s, w) => s + w.rating, 0) / ratedWeeks.length).toFixed(1)
-                    : "–";
-
-                return `
-                    <div onclick="selectPlayer('${p.id}')"
-                        class="cursor-pointer rounded-2xl p-4 border transition space-y-3 ${
-                            selected
-                                ? "bg-black text-white border-pink-500 shadow-md"
-                                : "bg-white text-zinc-900 border-zinc-200/80 hover:border-pink-300"
-                        }">
-                        <div class="flex items-start justify-between gap-2">
-                            <div class="flex items-center gap-2.5 min-w-0">
-                                <span class="w-8 h-8 rounded-xl font-extrabold text-xs flex items-center justify-center shrink-0 ${
-                                    selected ? "bg-pink-500 text-white" : "bg-pink-100 text-pink-700"
-                                }">#${idx + 1}</span>
-                                <div class="min-w-0">
-                                    ${
-                                        isCoachMode
-                                            ? `<input type="text" value="${escapeHtml(p.name)}" maxlength="24"
-                                                onclick="event.stopPropagation()"
-                                                onchange="renamePlayer('${p.id}', this.value)"
-                                                class="w-full font-bold text-sm bg-transparent border-b border-transparent focus:border-pink-500 focus:outline-none truncate">`
-                                            : `<h4 class="font-bold text-sm truncate">${escapeHtml(p.name)}</h4>`
-                                    }
-                                    <span class="text-[11px] ${selected ? "text-zinc-400" : "text-zinc-500"}">${escapeHtml(p.pos)}</span>
-                                </div>
-                            </div>
-                            <span class="text-xs font-bold px-2 py-0.5 rounded-lg ${
-                                selected ? "bg-zinc-900 text-pink-400" : "bg-zinc-100 text-zinc-700"
-                            }">★ ${avgRating}</span>
-                        </div>
-
-                        <div class="flex items-center justify-between text-[11px] pt-1 border-t ${selected ? "border-zinc-800 text-zinc-400" : "border-zinc-100 text-zinc-500"}">
-                            <span>Sessions Attended: <strong class="${selected ? "text-white" : "text-zinc-900"}">${attendedCount}/12</strong></span>
-                            <span class="text-pink-500 font-semibold">View Record &rarr;</span>
-                        </div>
-                    </div>
-                `;
-            }).join("");
-
-            // Render Selected Player Individual Detail Panel
-            const player = players.find(p => p.id === selectedPlayerId);
-            if (!player) return;
-            ensurePlayerWeeks(player);
-
-            const panel = document.getElementById("player-detail-panel");
-            panel.innerHTML = `
-                <div class="flex items-start justify-between gap-3 border-b border-zinc-100 pb-4">
-                    <div class="space-y-1 flex-1">
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-pink-600">Individual Player Record</span>
-                        ${
-                            isCoachMode
-                                ? `<input type="text" value="${escapeHtml(player.name)}" maxlength="24"
-                                    onchange="renamePlayer('${player.id}', this.value)"
-                                    class="block w-full text-xl font-extrabold text-zinc-950 bg-zinc-50 px-2.5 py-1 rounded-xl border border-zinc-300 focus:outline-none focus:ring-2 focus:ring-pink-500">`
-                                : `<h3 class="text-xl font-extrabold text-zinc-950">${escapeHtml(player.name)}</h3>`
-                        }
-                        ${
-                            isCoachMode
-                                ? `<select onchange="updatePlayerPosition('${player.id}', this.value)"
-                                    class="mt-1 text-xs font-semibold text-zinc-700 bg-zinc-50 border border-zinc-200 rounded-lg px-2 py-1">
-                                    ${["All-Rounder", "Goalkeeper", "Defender", "Midfielder", "Forward"].map(role =>
-                                        `<option value="${role}" ${player.pos === role ? "selected" : ""}>${role}</option>`
-                                    ).join("")}
-                                   </select>`
-                                : `<p class="text-xs font-semibold text-zinc-500">${escapeHtml(player.pos)}</p>`
-                        }
-                    </div>
-                    ${
-                        isCoachMode
-                            ? `<button onclick="removePlayer('${player.id}')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold text-red-600 hover:bg-red-50 border border-red-200 transition">Remove</button>`
-                            : ""
-                    }
-                </div>
-
-                <!-- 12-Week Attendance & Skill Star Ratings -->
-                <div class="space-y-2">
-                    <div class="flex items-center justify-between">
-                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-zinc-700">12-Week Attendance & Skill Focus</h4>
-                        <span class="text-[11px] text-zinc-400">1–5 Stars</span>
-                    </div>
-                    <div class="max-h-72 overflow-y-auto space-y-2 pr-1">
-                        ${trainingPlan.map(w => {
-                            const rec = player.weeks[w.week];
-                            return `
-                                <div class="p-2.5 rounded-xl bg-zinc-50 border border-zinc-200/80 flex items-center justify-between gap-2">
-                                    <div class="min-w-0 flex-1">
-                                        <span class="text-xs font-bold text-zinc-900 block">Week ${w.week}: ${escapeHtml(w.title)}</span>
-                                    </div>
-                                    <div class="flex items-center gap-2 shrink-0">
-                                        <button onclick="togglePlayerAttendance('${player.id}', ${w.week})"
-                                            class="px-2 py-0.5 rounded-md text-[10px] font-bold transition ${
-                                                rec.attended
-                                                    ? "bg-emerald-600 text-white"
-                                                    : "bg-zinc-200 text-zinc-600"
-                                            }">
-                                            ${rec.attended ? "Present" : "Absent"}
-                                        </button>
-                                        <div class="flex items-center gap-0.5">
-                                            ${[1, 2, 3, 4, 5].map(star => `
-                                                <button onclick="setPlayerWeekRating('${player.id}', ${w.week}, ${star})"
-                                                    class="text-sm leading-none transition ${
-                                                        star <= rec.rating ? "text-amber-400" : "text-zinc-300"
-                                                    } ${isCoachMode ? "hover:scale-110" : "cursor-default"}">★</button>
-                                            `).join("")}
-                                        </div>
-                                    </div>
-                                </div>
-                            `;
-                        }).join("")}
-                    </div>
-                </div>
-
-                <!-- Coach Notes -->
-                <div class="space-y-1.5">
-                    <label class="text-xs font-extrabold uppercase tracking-wider text-zinc-700 block">Coach Development Notes</label>
-                    ${
-                        isCoachMode
-                            ? `<textarea rows="3" placeholder="Add individual feedback, strengths, and next targets..."
-                                onchange="updatePlayerNotes('${player.id}', this.value)"
-                                class="w-full rounded-xl border border-zinc-300 p-3 text-xs text-zinc-800 focus:outline-none focus:ring-2 focus:ring-pink-500">${escapeHtml(player.notes || "")}</textarea>`
-                            : `<div class="rounded-xl bg-pink-50/60 border border-pink-200/70 p-3 text-xs text-zinc-700 min-h-[60px]">
-                                ${player.notes ? escapeHtml(player.notes) : "<span class='text-zinc-400 italic'>No individual coach notes added yet.</span>"}
-                               </div>`
-                    }
-                </div>
-
-                ${
-                    isCoachMode
-                        ? `<div class="pt-2 border-t border-zinc-100 flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-zinc-500">Coach Access: <strong class="text-emerald-600">Unlocked</strong></span>
-                            <button onclick="promptChangePin()" class="text-xs font-bold text-pink-600 hover:text-pink-800 underline">Change PIN</button>
-                           </div>`
-                        : ""
-                }
-            `;
-        }
-
-        window.promptChangePin = function () {
-            if (!isCoachMode) return;
-            const input = document.getElementById("coach-pin-input");
-            const modal = document.getElementById("coach-modal");
-            document.getElementById("coach-pin-error").classList.add("hidden");
-            input.value = "";
-            input.placeholder = "New 4+ digit PIN";
-            modal.dataset.mode = "change";
-            modal.classList.remove("hidden");
-            setTimeout(() => input.focus(), 50);
-        };
-
-        // =========================================================================
-        // TACTICAL DRILL ANIMATION ENGINE (U11 Kid-Friendly Sequential Motion)
-        // =========================================================================
-        const SVG_NS = "http://www.w3.org/2000/svg";
-
-        function svgEl(tag, attrs = {}) {
-            const el = document.createElementNS(SVG_NS, tag);
-            for (const [k, v] of Object.entries(attrs)) {
-                el.setAttribute(k, v);
-            }
-            return el;
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
         }
 
         function dist(x1, y1, x2, y2) {
             return Math.hypot(x2 - x1, y2 - y1);
         }
 
+        function renderSquadView() {
+            const capLabel = document.getElementById("roster-capacity-label");
+            const descEl = document.getElementById("squad-header-desc");
+            const grid = document.getElementById("squad-cards-grid");
+            const detailPanel = document.getElementById("player-detail-panel");
+            if (!grid || !detailPanel) return;
+
+            if (capLabel) capLabel.textContent = `${players.length} of ${MAX_PLAYERS} Squad Spots Used`;
+            if (descEl) {
+                descEl.textContent = isCoachMode
+                    ? "Click any player card to log their 12-week attendance, skill stars, Session Star awards, and notes."
+                    : "Select any player card to view their 12-week attendance, skill ratings, and coach feedback.";
+            }
+
+            grid.innerHTML = players.map(p => {
+                if (!p.weeks) p.weeks = createDefaultWeeksMap();
+                let attendedCount = 0;
+                let ratingSum = 0;
+                let ratingCount = 0;
+                let starAwards = 0;
+                for (let w = 1; w <= TOTAL_WEEKS; w++) {
+                    const wk = p.weeks[w];
+                    if (wk) {
+                        if (wk.attended) attendedCount++;
+                        if (wk.rating > 0) {
+                            ratingSum += wk.rating;
+                            ratingCount++;
+                        }
+                        if (wk.starAward) starAwards++;
+                    }
+                }
+                const avgStars = ratingCount > 0 ? (ratingSum / ratingCount).toFixed(1) : "—";
+                const isSelected = p.id === selectedPlayerId;
+
+                return `
+                    <div onclick="selectPlayer('${p.id}')" class="cursor-pointer rounded-2xl p-4 border transition flex flex-col justify-between gap-3 ${
+                        isSelected
+                            ? "bg-black text-white border-pink-500 shadow-md ring-2 ring-pink-500/30"
+                            : "bg-white text-zinc-900 border-zinc-200/80 hover:border-pink-300 shadow-xs"
+                    }">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <h3 class="text-sm font-extrabold truncate">${escapeHtml(p.name)}</h3>
+                                    ${starAwards > 0 ? `<span class="px-1.5 py-0.5 rounded-full bg-amber-400 text-zinc-950 text-[10px] font-extrabold shrink-0">⭐ ${starAwards}</span>` : ""}
+                                </div>
+                                <span class="text-xs ${isSelected ? "text-pink-300" : "text-zinc-500"}">${escapeHtml(p.position)}</span>
+                            </div>
+                            <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold ${
+                                isSelected ? "bg-zinc-900 text-pink-400 border border-pink-500/30" : "bg-pink-50 text-pink-700"
+                            }">
+                                ${attendedCount}/${TOTAL_WEEKS} wks
+                            </span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs pt-2 border-t ${isSelected ? "border-zinc-800 text-zinc-300" : "border-zinc-100 text-zinc-600"}">
+                            <span>Avg Skill: <strong>${avgStars} ★</strong></span>
+                            <span class="${isSelected ? "text-pink-400 font-bold" : "text-pink-600 font-semibold"}">View Record &rarr;</span>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            const selected = players.find(p => p.id === selectedPlayerId) || players[0];
+            if (!selected) {
+                detailPanel.innerHTML = `<p class="text-xs text-zinc-500">No players added yet.</p>`;
+                return;
+            }
+            if (!selected.weeks) selected.weeks = createDefaultWeeksMap();
+
+            const weekRowsHtml = trainingPlan.map(w => {
+                const wk = selected.weeks[w.week] || { attended: false, rating: 0, starAward: false, starReason: "" };
+                const starsHtml = [1, 2, 3, 4, 5].map(num => {
+                    const active = wk.rating >= num;
+                    return `<button ${isCoachMode ? `onclick="setWeekRating('${selected.id}', ${w.week}, ${num})"` : "disabled"}
+                        class="text-sm leading-none ${active ? "text-amber-400" : "text-zinc-300"} ${isCoachMode ? "hover:scale-110 transition" : "cursor-default"}">★</button>`;
+                }).join("");
+
+                return `
+                    <div class="p-2.5 rounded-xl border ${wk.starAward ? "bg-amber-50/70 border-amber-300" : "bg-zinc-50 border-zinc-200/70"} space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <span class="text-xs font-bold text-zinc-900 block truncate">Wk ${w.week}: ${escapeHtml(w.title)}</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <div class="flex items-center gap-0.5">${starsHtml}</div>
+                                <button ${isCoachMode ? `onclick="toggleSessionStar('${selected.id}', ${w.week})"` : "disabled"}
+                                    title="Session Star Award"
+                                    class="px-1.5 py-0.5 rounded-md text-[10px] font-bold ${wk.starAward ? "bg-amber-400 text-zinc-950" : "bg-zinc-200 text-zinc-500"}">
+                                    ⭐
+                                </button>
+                                <button ${isCoachMode ? `onclick="toggleAttendance('${selected.id}', ${w.week})"` : "disabled"}
+                                    class="px-2 py-0.5 rounded-md text-[10px] font-bold ${wk.attended ? "bg-pink-600 text-white" : "bg-zinc-200 text-zinc-600"}">
+                                    ${wk.attended ? "In" : "Out"}
+                                </button>
+                            </div>
+                        </div>
+                        ${wk.starAward ? `
+                            <div class="flex items-center gap-1.5 text-[11px]">
+                                <span class="font-bold text-amber-800 shrink-0">⭐ Star Note:</span>
+                                ${isCoachMode
+                                    ? `<input type="text" value="${escapeHtml(wk.starReason || "")}" onchange="updateStarReason('${selected.id}', ${w.week}, this.value)"
+                                        class="flex-1 bg-white border border-amber-300 rounded-md px-2 py-0.5 text-zinc-800 focus:outline-none">`
+                                    : `<span class="text-amber-900 font-medium">${escapeHtml(wk.starReason || "Session Star!")}</span>`
+                                }
+                            </div>
+                        ` : ""}
+                    </div>
+                `;
+            }).join("");
+
+            detailPanel.innerHTML = `
+                <div class="flex items-start justify-between gap-2 border-b border-zinc-100 pb-3">
+                    <div class="space-y-1 flex-1 min-w-0">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-pink-600">Individual Player Record</span>
+                        ${isCoachMode
+                            ? `<input type="text" value="${escapeHtml(selected.name)}" maxlength="24" onchange="renamePlayer('${selected.id}', this.value)"
+                                class="w-full text-lg font-extrabold text-zinc-950 bg-zinc-50 border border-zinc-300 rounded-xl px-2.5 py-1 focus:outline-none focus:ring-2 focus:ring-pink-500">`
+                            : `<h3 class="text-lg font-extrabold text-zinc-950 truncate">${escapeHtml(selected.name)}</h3>`
+                        }
+                    </div>
+                    ${isCoachMode ? `
+                        <button onclick="removePlayer('${selected.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold transition">
+                            Remove
+                        </button>
+                    ` : ""}
+                </div>
+
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-zinc-600">Primary Role:</span>
+                    ${isCoachMode
+                        ? `<select onchange="updatePlayerPosition('${selected.id}', this.value)" class="px-3 py-1.5 rounded-xl border border-zinc-300 text-xs font-bold bg-white">
+                            ${["All-Rounder", "Goalkeeper", "Defender", "Midfielder", "Forward"].map(role =>
+                                `<option value="${role}" ${selected.position === role ? "selected" : ""}>${role}</option>`
+                            ).join("")}
+                           </select>`
+                        : `<span class="px-3 py-1 rounded-xl bg-zinc-100 text-zinc-800 text-xs font-bold">${escapeHtml(selected.position)}</span>`
+                    }
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-xs font-extrabold uppercase tracking-wider text-zinc-700 block">Coach Development Notes</label>
+                    ${isCoachMode
+                        ? `<textarea rows="2" onchange="updatePlayerNotes('${selected.id}', this.value)" placeholder="Add feedback on first touch, confidence, effort..."
+                            class="w-full rounded-xl border border-zinc-300 p-2.5 text-xs text-zinc-800 focus:outline-none focus:ring-2 focus:ring-pink-500">${escapeHtml(selected.notes || "")}</textarea>`
+                        : `<p class="text-xs text-zinc-600 bg-zinc-50 p-3 rounded-xl border border-zinc-200/80">${escapeHtml(selected.notes || "No individual coach notes added yet.")}</p>`
+                    }
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-zinc-700">12-Week Attendance &amp; Skill Log</h4>
+                    <div class="space-y-2 max-h-[340px] overflow-y-auto pr-1">
+                        ${weekRowsHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Drill Animation Builder & Step Caption Updater
+        function updateSimStepBanner(stepIdx) {
+            if (!simState || !simState.steps || simState.steps.length === 0) return;
+            if (stepIdx === activeSimStepIdx) return;
+            activeSimStepIdx = stepIdx;
+
+            const step = simState.steps[stepIdx] || simState.steps[0];
+            const badge = document.getElementById("sim-step-badge");
+            const caption = document.getElementById("sim-step-caption");
+            const dots = document.getElementById("sim-step-dots");
+
+            if (badge) badge.textContent = `Step ${stepIdx + 1} of ${simState.steps.length}`;
+            if (caption) caption.textContent = step.caption;
+            if (dots) {
+                dots.innerHTML = simState.steps.map((_, i) => `
+                    <span class="w-2 h-2 rounded-full transition ${i === stepIdx ? "bg-pink-400 scale-125" : "bg-zinc-700"}"></span>
+                `).join("");
+            }
+        }
+
+        function evalPlayerPos(playerSim, normT) {
+            const moves = playerSim.moves || [];
+            let x = playerSim.startX;
+            let y = playerSim.startY;
+            let active = false;
+
+            for (const m of moves) {
+                if (normT >= m.t1) {
+                    x = m.x2;
+                    y = m.y2;
+                } else if (normT >= m.t0) {
+                    const localT = (normT - m.t0) / Math.max(0.0001, m.t1 - m.t0);
+                    x = m.x1 + (m.x2 - m.x1) * localT;
+                    y = m.y1 + (m.y2 - m.y1) * localT;
+                    active = true;
+                    break;
+                }
+            }
+            return { x, y, active };
+        }
+
         function buildDrillSimulation(diagram) {
             const layer = document.getElementById("drill-layer");
-            if (!layer) return;
-            layer.innerHTML = "";
+            if (!layer) return { players: [], steps: [], isMultiBall: false, initialBallPlayers: [] };
 
-            // 1. Draw Training Grid Boxes
-            (diagram.boxes || []).forEach(([x, y, w, h], i) => {
-                layer.appendChild(svgEl("rect", {
-                    x, y, width: w, height: h, rx: 8,
-                    fill: i === 0 ? "rgba(255,255,255,0.04)" : "rgba(244,114,182,0.12)",
-                    stroke: i === 0 ? "rgba(255,255,255,0.65)" : "#f472b6",
-                    "stroke-width": 2.5,
-                    "stroke-dasharray": i === 0 ? "none" : "8 6"
-                }));
-            });
+            const boxes = diagram.boxes || [];
+            const gates = diagram.gates || [];
+            const goals = diagram.goals || [];
+            const rawPlayers = diagram.players || [];
+            const rawArrows = diagram.arrows || [];
 
-            // 2. Draw Mini-Goals / Big Goals
-            (diagram.goals || []).forEach(([x1, y1, x2, y2]) => {
-                const isVertical = Math.abs(x1 - x2) < 5;
-                if (isVertical) {
-                    const top = Math.min(y1, y2);
-                    const h = Math.abs(y2 - y1);
-                    const gx = x1 < 400 ? x1 - 14 : x1;
-                    layer.appendChild(svgEl("rect", {
-                        x: gx, y: top, width: 14, height: h, rx: 3,
-                        fill: "rgba(255,255,255,0.28)",
-                        stroke: "#ffffff",
-                        "stroke-width": 3
-                    }));
-                } else {
-                    layer.appendChild(svgEl("line", {
-                        x1, y1, x2, y2,
-                        stroke: "#ffffff",
-                        "stroke-width": 6,
-                        "stroke-linecap": "round"
-                    }));
-                }
-            });
+            const boxesHtml = boxes.map(([x, y, w, h]) =>
+                `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.55)" stroke-width="2.5" stroke-dasharray="8 6" />`
+            ).join("");
 
-            // 3. Draw Cones & Cone Gates
-            (diagram.gates || []).forEach(([x1, y1, x2, y2]) => {
-                const drawCone = (cx, cy) => {
-                    const g = svgEl("g", { transform: `translate(${cx}, ${cy})` });
-                    g.appendChild(svgEl("polygon", {
-                        points: "0,-7 7,5 -7,5",
-                        fill: "#facc15",
-                        stroke: "#854d0e",
-                        "stroke-width": 1.8
-                    }));
-                    layer.appendChild(g);
-                };
-                drawCone(x1, y1);
-                if (dist(x1, y1, x2, y2) > 4) {
-                    drawCone(x2, y2);
-                    layer.appendChild(svgEl("line", {
-                        x1, y1, x2, y2,
-                        stroke: "rgba(250, 204, 21, 0.45)",
-                        "stroke-width": 2,
-                        "stroke-dasharray": "4 4"
-                    }));
-                }
-            });
+            const goalsHtml = goals.map(([x1, y1, x2, y2]) => {
+                const minX = Math.min(x1, x2);
+                const minY = Math.min(y1, y2);
+                const h = Math.max(12, Math.abs(y2 - y1));
+                return `<g>
+                    <rect x="${minX}" y="${minY}" width="16" height="${h}" fill="rgba(255,255,255,0.28)" stroke="#ffffff" stroke-width="3" />
+                    <line x1="${minX}" y1="${minY}" x2="${minX}" y2="${minY + h}" stroke="#facc15" stroke-width="4.5" />
+                </g>`;
+            }).join("");
 
-            // 4. Build Sequential Action Timeline from Arrows
-            const rawPlayers = (diagram.players || []).map((p, idx) => ({
-                ...p,
-                idx,
+            const gatesHtml = gates.map(([x1, y1, x2, y2]) => {
+                const c1 = `<polygon points="${x1},${y1 - 7} ${x1 + 7},${y1} ${x1},${y1 + 7} ${x1 - 7},${y1}" fill="#facc15" stroke="#78350f" stroke-width="1.5" />`;
+                const c2 = (x1 === x2 && y1 === y2)
+                    ? ""
+                    : `<polygon points="${x2},${y2 - 7} ${x2 + 7},${y2} ${x2},${y2 + 7} ${x2 - 7},${y2}" fill="#facc15" stroke="#78350f" stroke-width="1.5" />`;
+                const gateLine = (x1 === x2 && y1 === y2)
+                    ? ""
+                    : `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fde047" stroke-width="2" stroke-dasharray="4 4" opacity="0.75" />`;
+                return gateLine + c1 + c2;
+            }).join("");
+
+            const simPlayers = rawPlayers.map((p, idx) => ({
+                id: `p_${idx}`,
+                label: p.label,
+                team: p.team,
+                ball: !!p.ball,
+                startX: p.x,
+                startY: p.y,
                 curX: p.x,
-                curY: p.y
+                curY: p.y,
+                moves: []
             }));
-            const arrows = diagram.arrows || [];
 
-            // Detect if multiple players start with their own ball (e.g. dribbling warm-up)
-            const initialBallHolders = rawPlayers.filter(p => p.ball);
-            const isMultiBall = initialBallHolders.length > 1 && arrows.every(a => a.type === "dribble");
+            const ballPlayers = simPlayers.filter(p => p.ball);
+            const isMultiBall = ballPlayers.length > 1;
+            const stepCount = Math.max(1, rawArrows.length);
+            const stepSpan = 1 / stepCount;
 
-            const steps = [];
-            const playerSteps = rawPlayers.map(() => []);
+            const steps = rawArrows.map((a, idx) => {
+                const t0 = idx * stepSpan;
+                const t1 = (idx + 1) * stepSpan;
 
-            arrows.forEach((arrow, stepIdx) => {
-                // Find closest player to arrow start (using current simulated positions)
-                let bestPlayer = rawPlayers[0];
-                let bestD = Infinity;
-                rawPlayers.forEach(p => {
-                    const d = dist(p.curX, p.curY, arrow.x1, arrow.y1);
-                    if (d < bestD) {
-                        bestD = d;
-                        bestPlayer = p;
+                // Match nearest player to arrow start
+                let bestPlayer = null;
+                let bestDist = Infinity;
+                for (const sp of simPlayers) {
+                    const d = dist(sp.curX, sp.curY, a.x1, a.y1);
+                    if (d < bestDist) {
+                        bestDist = d;
+                        bestPlayer = sp;
                     }
-                });
-
-                // Find target player near arrow end (for passes)
-                let receiver = null;
-                let recD = 55;
-                rawPlayers.forEach(p => {
-                    if (p.idx === bestPlayer.idx) return;
-                    const d = dist(p.curX, p.curY, arrow.x2, arrow.y2);
-                    if (d < recD) {
-                        recD = d;
-                        receiver = p;
-                    }
-                });
-
-                const tStart = isMultiBall ? 0 : stepIdx / Math.max(1, arrows.length);
-                const tEnd = isMultiBall ? 1 : (stepIdx + 1) / Math.max(1, arrows.length);
-
-                let caption = "";
-                if (arrow.type === "pass") {
-                    caption = receiver
-                        ? `${bestPlayer.label} passes cleanly to ${receiver.label}`
-                        : `${bestPlayer.label} strikes / passes into target zone`;
-                } else if (arrow.type === "dribble") {
-                    caption = `${bestPlayer.label} dribbles with close control into space`;
-                } else {
-                    caption = `${bestPlayer.label} sprints off the ball into support space`;
                 }
 
-                steps.push({
-                    stepIdx,
-                    arrow,
-                    actorIdx: bestPlayer.idx,
-                    receiverIdx: receiver ? receiver.idx : null,
-                    tStart,
-                    tEnd,
-                    caption
-                });
-
-                if (arrow.type === "dribble" || arrow.type === "run") {
-                    playerSteps[bestPlayer.idx].push({
-                        tStart,
-                        tEnd,
-                        x1: arrow.x1,
-                        y1: arrow.y1,
-                        x2: arrow.x2,
-                        y2: arrow.y2,
-                        type: arrow.type
-                    });
-                    bestPlayer.curX = arrow.x2;
-                    bestPlayer.curY = arrow.y2;
+                if (bestPlayer && bestDist <= 65 && (a.type === "dribble" || a.type === "run")) {
+                    bestPlayer.moves.push({ t0, t1, x1: a.x1, y1: a.y1, x2: a.x2, y2: a.y2 });
+                    bestPlayer.curX = a.x2;
+                    bestPlayer.curY = a.y2;
                 }
+
+                const actorName = bestPlayer ? bestPlayer.label : "Player";
+                const actionVerb = a.type === "pass"
+                    ? `${actorName} plays a crisp pass to the target`
+                    : a.type === "dribble"
+                        ? `${actorName} dribbles under close control`
+                        : `${actorName} makes an off-ball movement into space`;
+
+                return {
+                    ...a,
+                    t0,
+                    t1,
+                    actorId: bestPlayer ? bestPlayer.id : null,
+                    caption: actionVerb
+                };
             });
 
-            // 5. Render Arrows + Numbered Step Badges
-            steps.forEach((st, idx) => {
-                const a = st.arrow;
-                const strokeColor = a.type === "pass" ? "#ffffff" : a.type === "dribble" ? "#facc15" : "#f472b6";
-                const dash = a.type === "pass" ? "7 5" : a.type === "dribble" ? "3 5" : "none";
-                const marker = a.type === "pass" ? "url(#arrow-pass)" : a.type === "dribble" ? "url(#arrow-dribble)" : "url(#arrow-run)";
-
-                layer.appendChild(svgEl("line", {
-                    x1: a.x1, y1: a.y1, x2: a.x2, y2: a.y2,
-                    stroke: strokeColor,
-                    "stroke-width": 3,
-                    "stroke-dasharray": dash,
-                    "stroke-opacity": "0.85",
-                    "marker-end": marker
-                }));
-
-                // Numbered step badge at midpoint
+            const arrowsHtml = steps.map((a, idx) => {
+                const stroke = a.type === "pass" ? "#ffffff" : a.type === "dribble" ? "#facc15" : "#f472b6";
+                const dash = a.type === "pass" ? 'stroke-dasharray="8 6"' : a.type === "dribble" ? 'stroke-dasharray="4 5"' : "";
+                const marker = a.type === "pass" ? "arrow-pass" : a.type === "dribble" ? "arrow-dribble" : "arrow-run";
                 const mx = (a.x1 + a.x2) / 2;
                 const my = (a.y1 + a.y2) / 2;
-                const badge = svgEl("g", { transform: `translate(${mx}, ${my})` });
-                badge.appendChild(svgEl("circle", {
-                    r: 9,
-                    fill: "#09090b",
-                    stroke: strokeColor,
-                    "stroke-width": 1.8
-                }));
-                const txt = svgEl("text", {
-                    y: 3.5,
-                    "text-anchor": "middle",
-                    fill: "#ffffff",
-                    "font-size": "9.5",
-                    "font-weight": "800",
-                    "font-family": "Inter, sans-serif"
-                });
-                txt.textContent = String(idx + 1);
-                badge.appendChild(txt);
-                layer.appendChild(badge);
-            });
 
-            // 6. Create Player Tokens (Clean R=15 size)
-            const playerNodes = rawPlayers.map((p, idx) => {
-                const g = svgEl("g", { transform: `translate(${p.x}, ${p.y})` });
-                const isPink = p.team === "blue" || p.team === "pink";
+                return `<g>
+                    <line x1="${a.x1}" y1="${a.y1}" x2="${a.x2}" y2="${a.y2}" stroke="${stroke}" stroke-width="3" ${dash} marker-end="url(#${marker})" opacity="0.92" />
+                    <circle cx="${mx}" cy="${my}" r="9.5" fill="#09090b" stroke="${stroke}" stroke-width="1.8" />
+                    <text x="${mx}" y="${my + 3.2}" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="800" font-family="Inter, sans-serif">${idx + 1}</text>
+                </g>`;
+            }).join("");
 
-                // Active Highlight Ring
-                const ring = svgEl("circle", {
-                    r: 20,
-                    fill: "none",
-                    stroke: "#facc15",
-                    "stroke-width": 2.5,
-                    "stroke-dasharray": "5 3",
-                    opacity: "0"
-                });
-                g.appendChild(ring);
+            const playersHtml = simPlayers.map(p => {
+                const fill = p.team === "red" ? "#09090b" : p.team === "pink" ? "#f472b6" : "#ec4899";
+                const stroke = p.team === "red" ? "#f472b6" : "#ffffff";
+                return `<g id="sim-player-${p.id}" transform="translate(${p.startX}, ${p.startY})">
+                    <circle id="sim-ring-${p.id}" r="21" fill="none" stroke="#facc15" stroke-width="2.5" stroke-dasharray="4 3" opacity="0" />
+                    <circle r="15" fill="${fill}" stroke="${stroke}" stroke-width="2.5" />
+                    <text y="3.8" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800" font-family="Inter, sans-serif">${escapeHtml(p.label)}</text>
+                </g>`;
+            }).join("");
 
-                // Player Jersey Circle
-                g.appendChild(svgEl("circle", {
-                    r: 15,
-                    fill: isPink ? "#ec4899" : "#09090b",
-                    stroke: isPink ? "#ffffff" : "#f472b6",
-                    "stroke-width": 2.5
-                }));
+            const ballsCount = isMultiBall ? ballPlayers.length : 1;
+            const startBallX = steps.length > 0 ? steps[0].x1 : (simPlayers[0] ? simPlayers[0].startX : 400);
+            const startBallY = steps.length > 0 ? steps[0].y1 : (simPlayers[0] ? simPlayers[0].startY : 250);
 
-                // Player Label
-                const label = svgEl("text", {
-                    y: 4,
-                    "text-anchor": "middle",
-                    fill: "#ffffff",
-                    "font-size": "10",
-                    "font-weight": "800",
-                    "font-family": "Inter, sans-serif"
-                });
-                label.textContent = p.label;
-                g.appendChild(label);
+            const ballsHtml = Array.from({ length: ballsCount }, (_, idx) => {
+                const bx = isMultiBall ? ballPlayers[idx].startX + 12 : startBallX + 10;
+                const by = isMultiBall ? ballPlayers[idx].startY + 10 : startBallY + 8;
+                return `<g id="sim-ball-${idx}" transform="translate(${bx}, ${by})">
+                    <circle r="6.5" fill="#ffffff" stroke="#09090b" stroke-width="2" />
+                    <circle r="2" fill="#09090b" />
+                </g>`;
+            }).join("");
 
-                layer.appendChild(g);
-                return { g, ring, base: p, moves: playerSteps[idx] };
-            });
+            layer.innerHTML = boxesHtml + goalsHtml + gatesHtml + arrowsHtml + playersHtml + ballsHtml;
 
-            // 7. Create Football Token(s)
-            const ballNodes = [];
-            if (isMultiBall) {
-                rawPlayers.forEach((p, idx) => {
-                    if (!p.ball) return;
-                    const bg = svgEl("g", { transform: `translate(${p.x + 11}, ${p.y + 8})` });
-                    bg.appendChild(svgEl("circle", { r: 6.5, fill: "#ffffff", stroke: "#09090b", "stroke-width": 2 }));
-                    bg.appendChild(svgEl("circle", { r: 2, fill: "#09090b" }));
-                    layer.appendChild(bg);
-                    ballNodes.push({ g: bg, ownerIdx: idx });
-                });
-            } else {
-                const starter = rawPlayers.find(p => p.ball) || rawPlayers[0];
-                if (starter) {
-                    const bg = svgEl("g", { transform: `translate(${starter.x + 11}, ${starter.y + 8})` });
-                    bg.appendChild(svgEl("circle", { r: 7, fill: "#ffffff", stroke: "#09090b", "stroke-width": 2.2 }));
-                    bg.appendChild(svgEl("circle", { r: 2.2, fill: "#09090b" }));
-                    layer.appendChild(bg);
-                    ballNodes.push({ g: bg, ownerIdx: starter.idx });
-                }
-            }
-
-            // Render Step Progress Dots
-            const dotsEl = document.getElementById("sim-step-dots");
-            if (dotsEl) {
-                dotsEl.innerHTML = steps.map((_, idx) =>
-                    `<span id="sim-dot-${idx}" class="w-2 h-2 rounded-full bg-zinc-700 transition"></span>`
-                ).join("");
-            }
-
-            activeSim = {
+            return {
+                players: simPlayers,
                 steps,
-                playerNodes,
-                ballNodes,
                 isMultiBall,
-                cycleMs: Math.max(2400, steps.length * 1400)
+                initialBallPlayers: ballPlayers
             };
-            simStartTime = performance.now();
-            updateAnimationFrame(simStartTime);
         }
 
-        function evalPlayerPos(pNode, normT) {
-            let x = pNode.base.x;
-            let y = pNode.base.y;
-            let moving = false;
+        // 7v7 Matchday Formation (3-2-1) & Kick-In Visual Board + Interactive Editor
+        window.setMatchdayBoard = function (mode) {
+            matchdayBoardMode = mode;
+            renderMatchdayView();
+        };
 
-            for (const mv of pNode.moves) {
-                if (normT >= mv.tStart && normT <= mv.tEnd) {
-                    const span = Math.max(0.0001, mv.tEnd - mv.tStart);
-                    const localT = Math.min(1, Math.max(0, (normT - mv.tStart) / span));
-                    x = mv.x1 + (mv.x2 - mv.x1) * localT;
-                    y = mv.y1 + (mv.y2 - mv.y1) * localT;
-                    moving = true;
-                    break;
-                } else if (normT > mv.tEnd) {
-                    x = mv.x2;
-                    y = mv.y2;
-                }
+        window.setMatchdayTool = function (tool) {
+            matchdayActiveTool = tool;
+            renderMatchdayView();
+        };
+
+        window.assignMatchdaySlot = function (slotKey, playerId) {
+            if (!isCoachMode) return;
+            matchdayLineup[slotKey] = playerId;
+            renderMatchdayView();
+            saveHubData(`Assigned player to ${slotKey}`);
+        };
+
+        window.undoLastMatchdayArrow = function () {
+            if (!isCoachMode) return;
+            const board = matchdayBoards[matchdayBoardMode];
+            if (board && board.arrows && board.arrows.length > 0) {
+                board.arrows.pop();
+                renderMatchdayView();
+                saveHubData("Removed last arrow");
             }
-            return { x, y, moving };
+        };
+
+        window.clearMatchdayArrows = function () {
+            if (!isCoachMode) return;
+            const board = matchdayBoards[matchdayBoardMode];
+            if (board) {
+                board.arrows = [];
+                renderMatchdayView();
+                saveHubData("Cleared arrows on board");
+            }
+        };
+
+        window.resetMatchdayBoardLayout = function () {
+            if (!isCoachMode) return;
+            const defaults = createDefaultMatchdayBoards();
+            matchdayBoards[matchdayBoardMode] = defaults[matchdayBoardMode];
+            renderMatchdayView();
+            saveHubData("Reset board positions & arrows");
+        };
+
+        function getPlayerNameForSlot(slotKey) {
+            if (!slotKey) return "";
+            const pid = matchdayLineup[slotKey];
+            const found = players.find(p => p.id === pid);
+            return found ? found.name : "";
         }
 
-        function updateAnimationFrame(now) {
-            if (!activeSim) return;
-            const elapsed = Math.max(0, (now - simStartTime) * simSpeedMultiplier);
-            const normT = showMotion ? ((elapsed % activeSim.cycleMs) / activeSim.cycleMs) : 0;
+        function getSvgCoords(svgEl, clientX, clientY) {
+            const pt = svgEl.createSVGPoint();
+            pt.x = clientX;
+            pt.y = clientY;
+            const ctm = svgEl.getScreenCTM();
+            if (!ctm) return { x: 400, y: 250 };
+            const transformed = pt.matrixTransform(ctm.inverse());
+            return {
+                x: Math.max(95, Math.min(705, Math.round(transformed.x))),
+                y: Math.max(48, Math.min(452, Math.round(transformed.y)))
+            };
+        }
 
-            // Find current active step
-            let activeStep = activeSim.steps[0] || null;
-            for (const st of activeSim.steps) {
-                if (normT >= st.tStart && normT <= st.tEnd) {
-                    activeStep = st;
-                    break;
+        function initMatchdayBoardInteractions() {
+            const svgEl = document.getElementById("matchday-svg");
+            if (!svgEl || svgEl.dataset.bound === "1") return;
+            svgEl.dataset.bound = "1";
+
+            svgEl.addEventListener("pointerdown", (e) => {
+                if (!isCoachMode || currentView !== "matchday") return;
+                const pos = getSvgCoords(svgEl, e.clientX, e.clientY);
+                const board = matchdayBoards[matchdayBoardMode];
+                if (!board) return;
+
+                if (matchdayActiveTool === "run" || matchdayActiveTool === "pass") {
+                    const newArrow = { x1: pos.x, y1: pos.y, x2: pos.x + 1, y2: pos.y + 1, type: matchdayActiveTool };
+                    board.arrows.push(newArrow);
+                    mdDragState = { kind: "newArrow", arrowIdx: board.arrows.length - 1 };
+                    svgEl.setPointerCapture(e.pointerId);
+                    renderMatchdayView();
+                    return;
                 }
-            }
 
-            // Update Live Step Banner & Dots
-            if (activeStep) {
-                const badge = document.getElementById("sim-step-badge");
-                const cap = document.getElementById("sim-step-caption");
-                if (badge) badge.textContent = `Step ${activeStep.stepIdx + 1} of ${activeSim.steps.length}`;
-                if (cap) cap.textContent = activeStep.caption;
-
-                activeSim.steps.forEach((_, idx) => {
-                    const dot = document.getElementById(`sim-dot-${idx}`);
-                    if (dot) {
-                        dot.className = idx === activeStep.stepIdx
-                            ? "w-2.5 h-2.5 rounded-full bg-pink-500 scale-110 transition"
-                            : "w-2 h-2 rounded-full bg-zinc-700 transition";
+                // Move tool: check arrow tips first, then arrow tails, then player nodes
+                for (let i = board.arrows.length - 1; i >= 0; i--) {
+                    const a = board.arrows[i];
+                    if (dist(pos.x, pos.y, a.x2, a.y2) <= 16) {
+                        mdDragState = { kind: "arrowEnd", arrowIdx: i };
+                        svgEl.setPointerCapture(e.pointerId);
+                        return;
                     }
-                });
+                    if (dist(pos.x, pos.y, a.x1, a.y1) <= 14) {
+                        mdDragState = { kind: "arrowStart", arrowIdx: i };
+                        svgEl.setPointerCapture(e.pointerId);
+                        return;
+                    }
+                }
+
+                for (let i = board.nodes.length - 1; i >= 0; i--) {
+                    const n = board.nodes[i];
+                    if (dist(pos.x, pos.y, n.x, n.y) <= 22) {
+                        mdDragState = { kind: "node", nodeIdx: i };
+                        svgEl.setPointerCapture(e.pointerId);
+                        return;
+                    }
+                }
+            });
+
+            svgEl.addEventListener("pointermove", (e) => {
+                if (!mdDragState || !isCoachMode) return;
+                const pos = getSvgCoords(svgEl, e.clientX, e.clientY);
+                const board = matchdayBoards[matchdayBoardMode];
+                if (!board) return;
+
+                if (mdDragState.kind === "node") {
+                    const node = board.nodes[mdDragState.nodeIdx];
+                    if (node) {
+                        node.x = pos.x;
+                        node.y = pos.y;
+                    }
+                } else if (mdDragState.kind === "newArrow" || mdDragState.kind === "arrowEnd") {
+                    const arrow = board.arrows[mdDragState.arrowIdx];
+                    if (arrow) {
+                        arrow.x2 = pos.x;
+                        arrow.y2 = pos.y;
+                    }
+                } else if (mdDragState.kind === "arrowStart") {
+                    const arrow = board.arrows[mdDragState.arrowIdx];
+                    if (arrow) {
+                        arrow.x1 = pos.x;
+                        arrow.y1 = pos.y;
+                    }
+                }
+                renderMatchdayView();
+            });
+
+            const finishDrag = (e) => {
+                if (!mdDragState) return;
+                const board = matchdayBoards[matchdayBoardMode];
+                if (mdDragState.kind === "newArrow" && board) {
+                    const arrow = board.arrows[mdDragState.arrowIdx];
+                    if (arrow && dist(arrow.x1, arrow.y1, arrow.x2, arrow.y2) < 12) {
+                        board.arrows.pop();
+                    }
+                }
+                mdDragState = null;
+                renderMatchdayView();
+                saveHubData("Saved matchday board");
+            };
+
+            svgEl.addEventListener("pointerup", finishDrag);
+            svgEl.addEventListener("pointercancel", finishDrag);
+        }
+
+        // Matchday Lineup Google Sheet Sync
+        window.openMatchdaySheetModal = function () {
+            if (!isCoachMode) return;
+            const modal = document.getElementById("matchday-sheet-modal");
+            const input = document.getElementById("md-sheet-url-input");
+            const statusEl = document.getElementById("md-sheet-sync-status");
+            if (input) input.value = matchdaySheetCsvUrl || "";
+            if (statusEl) {
+                statusEl.textContent = "";
+                statusEl.className = "text-[11px] text-zinc-500";
             }
+            if (modal) modal.classList.remove("hidden");
+        };
+
+        window.closeMatchdaySheetModal = function () {
+            const modal = document.getElementById("matchday-sheet-modal");
+            if (modal) modal.classList.add("hidden");
+        };
+
+        function mapSlotKeyFromSheet(rawSlot) {
+            const clean = (rawSlot || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+            if (!clean) return null;
+            if (clean === "GK" || clean.includes("GOAL") || clean.includes("KEEP")) return "GK";
+            if (clean === "CB" || clean.includes("CENTRALDEF") || clean === "CD") return "CB";
+            if (clean === "LWB" || clean === "LB" || clean.includes("LEFT")) return "LWB";
+            if (clean === "RWB" || clean === "RB" || clean.includes("RIGHT")) return "RWB";
+            if (clean === "LCM" || clean === "LM" || clean === "CM1" || clean === "MID1") return "LCM";
+            if (clean === "RCM" || clean === "RM" || clean === "CM2" || clean === "MID2") return "RCM";
+            if (clean === "ST" || clean === "CF" || clean.includes("STRIK") || clean.includes("FORW")) return "ST";
+            if (clean === "SUB1" || clean === "S1") return "SUB1";
+            if (clean === "SUB2" || clean === "S2") return "SUB2";
+            if (clean === "SUB3" || clean === "S3") return "SUB3";
+            return null;
+        }
+
+        function applyMatchdaySheetRows(rawText) {
+            const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            if (lines.length === 0) return 0;
+
+            const delimiter = lines[0].includes("\t") ? "\t" : ",";
+            const rows = lines.map(l => parseCsvLine(l, delimiter));
+
+            let slotCol = 0;
+            let nameCol = 1;
+            let startRow = 0;
+
+            const headerLower = rows[0].map(c => c.toLowerCase());
+            const foundSlot = headerLower.findIndex(c => c.includes("pos") || c.includes("slot") || c.includes("role"));
+            const foundName = headerLower.findIndex(c => c.includes("name") || c.includes("player"));
+            if (foundSlot !== -1 || foundName !== -1) {
+                slotCol = foundSlot !== -1 ? foundSlot : 0;
+                nameCol = foundName !== -1 ? foundName : 1;
+                startRow = 1;
+            }
+
+            let appliedCount = 0;
+            let fallbackSubNum = 1;
+
+            for (let i = startRow; i < rows.length; i++) {
+                const cols = rows[i];
+                let slotKey = mapSlotKeyFromSheet(cols[slotCol] || "");
+                const playerName = (cols[nameCol] || "").trim();
+                if (!playerName) continue;
+
+                if (!slotKey && (cols[slotCol] || "").toLowerCase().includes("sub") && fallbackSubNum <= 3) {
+                    slotKey = `SUB${fallbackSubNum++}`;
+                }
+                if (!slotKey) continue;
+
+                // Match existing squad player by name (case-insensitive) or create/update slot
+                let matchedPlayer = players.find(p => p.name.trim().toLowerCase() === playerName.toLowerCase());
+                if (!matchedPlayer && players.length < MAX_PLAYERS) {
+                    matchedPlayer = {
+                        id: "p_" + Date.now() + "_" + i,
+                        name: playerName.slice(0, 24),
+                        position: slotKey === "GK" ? "Goalkeeper" : ["CB", "LWB", "RWB"].includes(slotKey) ? "Defender" : ["LCM", "RCM"].includes(slotKey) ? "Midfielder" : slotKey === "ST" ? "Forward" : "All-Rounder",
+                        notes: "",
+                        weeks: createDefaultWeeksMap()
+                    };
+                    players.push(matchedPlayer);
+                }
+
+                if (matchedPlayer) {
+                    matchdayLineup[slotKey] = matchedPlayer.id;
+                    appliedCount++;
+                }
+            }
+            return appliedCount;
+        }
+
+        window.syncMatchdayFromSheetUrl = async function (manualTrigger = true) {
+            const urlInput = document.getElementById("md-sheet-url-input");
+            const statusEl = document.getElementById("md-sheet-sync-status");
+            const rawUrl = manualTrigger && urlInput ? urlInput.value.trim() : matchdaySheetCsvUrl;
+            if (!rawUrl) {
+                if (manualTrigger && statusEl) {
+                    statusEl.textContent = "Please paste a published Google Sheet CSV link first.";
+                    statusEl.className = "text-[11px] font-semibold text-pink-600";
+                }
+                return;
+            }
+
+            const fetchUrl = normalizeGoogleSheetUrl(rawUrl);
+            if (manualTrigger && statusEl) {
+                statusEl.textContent = "Fetching matchday lineup from Google Sheets...";
+                statusEl.className = "text-[11px] text-zinc-600";
+            }
+
+            const targetWithCb = fetchUrl + (fetchUrl.includes("?") ? "&" : "?") + "_cb=" + Date.now();
+            const candidates = [
+                targetWithCb,
+                `https://api.allorigins.win/raw?url=${encodeURIComponent(targetWithCb)}`,
+                `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetWithCb)}`
+            ];
+
+            let csvText = "";
+            for (const c of candidates) {
+                try {
+                    const res = await fetch(c);
+                    if (!res.ok) continue;
+                    const txt = await res.text();
+                    if (txt && !txt.trim().startsWith("<!DOCTYPE") && !txt.trim().startsWith("<html")) {
+                        csvText = txt;
+                        break;
+                    }
+                } catch (e) {}
+            }
+
+            if (!csvText) {
+                if (manualTrigger && statusEl) {
+                    statusEl.textContent = "Could not load CSV link. Ensure the sheet tab is published as CSV.";
+                    statusEl.className = "text-[11px] font-semibold text-pink-600";
+                }
+                return;
+            }
+
+            const count = applyMatchdaySheetRows(csvText);
+            if (count > 0) {
+                matchdaySheetCsvUrl = fetchUrl;
+                renderAll();
+                saveHubData(`Synced ${count} matchday positions from sheet!`);
+                if (manualTrigger) closeMatchdaySheetModal();
+            } else if (manualTrigger && statusEl) {
+                statusEl.textContent = "No matching positions found (use GK, CB, LWB, RWB, LCM, RCM, ST, SUB1-3).";
+                statusEl.className = "text-[11px] font-semibold text-pink-600";
+            }
+        };
+
+        window.importMatchdayFromPaste = function () {
+            if (!isCoachMode) return;
+            const pasteEl = document.getElementById("md-sheet-paste-input");
+            const count = applyMatchdaySheetRows(pasteEl ? pasteEl.value : "");
+            if (count === 0) {
+                showToast("Paste rows with Position (GK, CB, LWB, RWB, LCM, RCM, ST, SUB1) and Name.");
+                return;
+            }
+            if (pasteEl) pasteEl.value = "";
+            renderAll();
+            saveHubData(`Updated ${count} matchday positions!`);
+            closeMatchdaySheetModal();
+        };
+
+        function renderMatchdayView() {
+            initMatchdayBoardInteractions();
+
+            const btnShape = document.getElementById("md-mode-shape");
+            const btnAtt = document.getElementById("md-mode-kickin-att");
+            const btnDef = document.getElementById("md-mode-kickin-def");
+
+            const activeCls = "px-3.5 py-2 rounded-xl text-xs font-bold bg-pink-600 text-white shadow-sm transition";
+            const idleCls = "px-3.5 py-2 rounded-xl text-xs font-bold bg-zinc-100 text-zinc-800 hover:bg-zinc-200 transition";
+            if (btnShape) btnShape.className = matchdayBoardMode === "shape" ? activeCls : idleCls;
+            if (btnAtt) btnAtt.className = matchdayBoardMode === "kickin_att" ? activeCls : idleCls;
+            if (btnDef) btnDef.className = matchdayBoardMode === "kickin_def" ? activeCls : idleCls;
+
+            // Tool button highlights
+            const toolMove = document.getElementById("md-tool-move");
+            const toolRun = document.getElementById("md-tool-run");
+            const toolPass = document.getElementById("md-tool-pass");
+            const tActive = "px-2.5 py-1 rounded-lg font-bold bg-pink-600 text-white transition";
+            const tIdle = "px-2.5 py-1 rounded-lg font-bold bg-zinc-800 text-zinc-300 hover:text-white transition";
+            if (toolMove) toolMove.className = matchdayActiveTool === "move" ? tActive : tIdle;
+            if (toolRun) toolRun.className = matchdayActiveTool === "run" ? tActive : tIdle;
+            if (toolPass) toolPass.className = matchdayActiveTool === "pass" ? tActive : tIdle;
+
+            const tagEl = document.getElementById("md-board-tag");
+            const titleEl = document.getElementById("md-board-title");
+            const captionEl = document.getElementById("md-board-caption");
+            const layer = document.getElementById("matchday-layer");
+            if (!layer) return;
+
+            if (matchdayBoardMode === "shape") {
+                if (tagEl) tagEl.textContent = "7v7 Base Formation";
+                if (titleEl) titleEl.textContent = "3-2-1 Shape (GK + 3 Defenders + 2 Midfielders + 1 Striker)";
+                if (captionEl) captionEl.innerHTML = "<strong>How FC Kirkby Miami sets up (3-2-1):</strong> Our <strong>Central Defender (CB)</strong> anchors the middle while our <strong>Left &amp; Right Wide Defenders (LWB &amp; RWB)</strong> stretch wide on goal kicks and push forward in attack. The <strong>2 Central Midfielders (LCM &amp; RCM)</strong> create passing triangles around the <strong>Striker (ST)</strong>.";
+            } else if (matchdayBoardMode === "kickin_att") {
+                if (tagEl) tagEl.textContent = "7v7 Attacking Set Piece";
+                if (titleEl) titleEl.textContent = "Rapid Attacking Kick-In (3-Second Rule & Opposite Movements)";
+                if (captionEl) captionEl.innerHTML = "<strong>Attacking Kick-In Plan:</strong> Nearest Wide Defender (<strong>LWB</strong>) places the ball stationary within 3 seconds. <strong>LCM</strong> checks short to feet while <strong>ST</strong> spins into space down the line. <strong>RCM</strong> balances centrally and <strong>CB + RWB</strong> protect against any counter-attack.";
+            } else {
+                if (tagEl) tagEl.textContent = "7v7 Defensive Organization";
+                if (titleEl) titleEl.textContent = "Defending Kick-Ins (5-Yard Block & Compact Triangle)";
+                if (captionEl) captionEl.innerHTML = "<strong>Defending Kick-In Plan:</strong> Nearest player (<strong>RWB</strong>) gets 5 yards back immediately to block the down-the-line pass. <strong>RCM</strong> marks the short option tightly, while <strong>CB + LWB + LCM</strong> tuck in centrally to protect our goal and counter-attack fast on any interception!";
+            }
+
+            const board = matchdayBoards[matchdayBoardMode] || createDefaultMatchdayBoards()[matchdayBoardMode];
+            const nodes = board.nodes || [];
+            const arrows = board.arrows || [];
+            const ballPos = board.ballPos || null;
+
+            const arrowsHtml = arrows.map(a => {
+                const isPass = a.type === "pass";
+                const handles = isCoachMode ? `
+                    <circle cx="${a.x1}" cy="${a.y1}" r="5" fill="#ffffff" stroke="#09090b" stroke-width="1.5" style="cursor:grab" />
+                    <circle cx="${a.x2}" cy="${a.y2}" r="6" fill="#facc15" stroke="#09090b" stroke-width="1.5" style="cursor:grab" />
+                ` : "";
+                return `<line x1="${a.x1}" y1="${a.y1}" x2="${a.x2}" y2="${a.y2}"
+                    stroke="${isPass ? "#ffffff" : "#f472b6"}" stroke-width="3.2"
+                    ${isPass ? 'stroke-dasharray="8 6"' : ""}
+                    marker-end="url(#${isPass ? "md-arrow-pass" : "md-arrow-run"})" />${handles}`;
+            }).join("");
+
+            const nodesHtml = nodes.map(n => {
+                const assignedName = n.slot ? getPlayerNameForSlot(n.slot) : "";
+                const badgeText = assignedName || n.sub;
+                const cursorStyle = isCoachMode && matchdayActiveTool === "move" ? "cursor:grab" : "cursor:default";
+                return `
+                    <g transform="translate(${n.x}, ${n.y})" style="${cursorStyle}">
+                        <circle r="17" fill="${n.color}" stroke="${n.border}" stroke-width="2.5" />
+                        <text y="4" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800" font-family="Inter, sans-serif">${n.label}</text>
+                        ${badgeText ? `<rect x="-38" y="20" width="76" height="15" rx="4" fill="rgba(9,9,11,0.88)" stroke="rgba(244,114,182,0.45)" stroke-width="1" />
+                        <text y="30.5" text-anchor="middle" fill="#fbcfe8" font-size="8.2" font-weight="800" font-family="Inter, sans-serif">${escapeHtml(badgeText.slice(0, 14))}</text>` : ""}
+                    </g>
+                `;
+            }).join("");
+
+            const ballHtml = ballPos ? `
+                <g transform="translate(${ballPos.x}, ${ballPos.y})">
+                    <circle r="6.5" fill="#ffffff" stroke="#09090b" stroke-width="2" />
+                    <circle r="2" fill="#09090b" />
+                </g>
+            ` : "";
+
+            layer.innerHTML = arrowsHtml + nodesHtml + ballHtml;
+
+            // Render Rolling Subs Bench Strip
+            const subsStrip = document.getElementById("md-subs-strip");
+            if (subsStrip) {
+                const subKeys = ["SUB1", "SUB2", "SUB3"];
+                subsStrip.innerHTML = subKeys.map((sk, idx) => {
+                    const pName = getPlayerNameForSlot(sk) || "Unassigned";
+                    return `<span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-pink-500/30 text-zinc-200 font-semibold">
+                        <strong class="text-pink-400">Sub ${idx + 1}:</strong> ${escapeHtml(pName)}
+                    </span>`;
+                }).join("");
+            }
+
+            // Render 7v7 Lineup & Subs Assignment Grid
+            const lineupGrid = document.getElementById("md-lineup-grid");
+            const lineupHint = document.getElementById("md-lineup-hint");
+            if (lineupHint) {
+                lineupHint.textContent = isCoachMode ? "Edit or Sync from Sheet" : "Matchday Squad Lineup";
+            }
+            if (lineupGrid) {
+                lineupGrid.innerHTML = MATCHDAY_SLOTS.map(slot => {
+                    const selectedPid = matchdayLineup[slot.key] || "";
+                    const playerObj = players.find(p => p.id === selectedPid);
+                    const isSub = slot.key.startsWith("SUB");
+                    return `
+                        <div class="p-2 rounded-xl border ${isSub ? "bg-zinc-50 border-zinc-200" : "bg-pink-50/70 border-pink-200"} flex items-center justify-between gap-2">
+                            <span class="font-extrabold text-[11px] ${isSub ? "text-zinc-600" : "text-pink-900"} shrink-0">${slot.key}</span>
+                            ${isCoachMode
+                                ? `<select onchange="assignMatchdaySlot('${slot.key}', this.value)" class="flex-1 min-w-0 text-xs font-bold text-zinc-900 bg-white border border-zinc-300 rounded-lg px-2 py-1 focus:outline-none focus:ring-1 focus:ring-pink-500">
+                                    <option value="">-- Unassigned --</option>
+                                    ${players.map(p => `<option value="${p.id}" ${p.id === selectedPid ? "selected" : ""}>${escapeHtml(p.name)}</option>`).join("")}
+                                   </select>`
+                                : `<span class="text-xs font-bold text-zinc-900 truncate">${escapeHtml(playerObj ? playerObj.name : "Unassigned")}</span>`
+                            }
+                        </div>
+                    `;
+                }).join("");
+            }
+        }
+
+        function animateDrillFrame(now) {
+            if (!simState) return;
+            const duration = simCycleDuration / simSpeedMultiplier;
+            const rawElapsed = showMotion ? Math.max(0, now - simStartTime) : 0;
+            const normT = showMotion ? (rawElapsed % duration) / duration : 0;
+
+            let currentStepIdx = 0;
+            for (let i = 0; i < simState.steps.length; i++) {
+                if (normT >= simState.steps[i].t0) currentStepIdx = i;
+            }
+            updateSimStepBanner(currentStepIdx);
+
+            const activeStep = simState.steps[currentStepIdx];
 
             // Update Players
-            const currentPositions = activeSim.playerNodes.map((pNode, idx) => {
-                const pos = evalPlayerPos(pNode, normT);
-                pNode.g.setAttribute("transform", `translate(${pos.x.toFixed(1)}, ${pos.y.toFixed(1)})`);
-                const isHighlighted = showMotion && activeStep && (activeStep.actorIdx === idx || pos.moving);
-                pNode.ring.setAttribute("opacity", isHighlighted ? "0.95" : "0");
-                return pos;
+            simState.players.forEach(p => {
+                const pos = evalPlayerPos(p, normT);
+                const el = document.getElementById(`sim-player-${p.id}`);
+                const ring = document.getElementById(`sim-ring-${p.id}`);
+                if (el) el.setAttribute("transform", `translate(${pos.x.toFixed(1)}, ${pos.y.toFixed(1)})`);
+                if (ring) {
+                    const isActor = activeStep && activeStep.actorId === p.id && showMotion;
+                    ring.setAttribute("opacity", isActor || pos.active ? "0.95" : "0");
+                }
             });
 
-            // Update Footballs
-            if (activeSim.isMultiBall) {
-                activeSim.ballNodes.forEach(b => {
-                    const pos = currentPositions[b.ownerIdx];
-                    if (pos) {
-                        const wobble = showMotion ? Math.sin(elapsed / 90) * 2.5 : 0;
-                        b.g.setAttribute("transform", `translate(${(pos.x + 11 + wobble).toFixed(1)}, ${(pos.y + 8).toFixed(1)})`);
-                    }
+            // Update Ball(s)
+            if (simState.isMultiBall) {
+                simState.initialBallPlayers.forEach((bp, idx) => {
+                    const pos = evalPlayerPos(bp, normT);
+                    const bEl = document.getElementById(`sim-ball-${idx}`);
+                    if (bEl) bEl.setAttribute("transform", `translate(${(pos.x + 12).toFixed(1)}, ${(pos.y + 10).toFixed(1)})`);
                 });
-            } else if (activeSim.ballNodes.length > 0) {
-                const ball = activeSim.ballNodes[0];
-                let bx = currentPositions[ball.ownerIdx]?.x + 11 || 400;
-                let by = currentPositions[ball.ownerIdx]?.y + 8 || 250;
+            } else {
+                const bEl = document.getElementById("sim-ball-0");
+                if (bEl && simState.steps.length > 0) {
+                    let bx = simState.steps[0].x1;
+                    let by = simState.steps[0].y1;
 
-                for (const st of activeSim.steps) {
-                    if (normT >= st.tStart && normT <= st.tEnd) {
-                        const span = Math.max(0.0001, st.tEnd - st.tStart);
-                        const localT = Math.min(1, Math.max(0, (normT - st.tStart) / span));
-                        if (st.arrow.type === "pass") {
-                            bx = st.arrow.x1 + (st.arrow.x2 - st.arrow.x1) * localT;
-                            by = st.arrow.y1 + (st.arrow.y2 - st.arrow.y1) * localT;
-                        } else if (st.arrow.type === "dribble") {
-                            const pPos = currentPositions[st.actorIdx];
-                            bx = pPos.x + 11;
-                            by = pPos.y + 8;
-                        } else {
-                            const holder = currentPositions[ball.ownerIdx];
-                            if (holder) {
-                                bx = holder.x + 11;
-                                by = holder.y + 8;
-                            }
-                        }
-                        break;
-                    } else if (normT > st.tEnd) {
-                        if (st.arrow.type === "pass" || st.arrow.type === "dribble") {
-                            if (st.receiverIdx !== null && currentPositions[st.receiverIdx]) {
-                                ball.ownerIdx = st.receiverIdx;
-                                bx = currentPositions[st.receiverIdx].x + 11;
-                                by = currentPositions[st.receiverIdx].y + 8;
-                            } else {
-                                bx = st.arrow.x2;
-                                by = st.arrow.y2;
-                            }
+                    for (const s of simState.steps) {
+                        if (s.type === "run") continue;
+                        if (normT >= s.t1) {
+                            bx = s.x2;
+                            by = s.y2;
+                        } else if (normT >= s.t0) {
+                            const localT = (normT - s.t0) / Math.max(0.0001, s.t1 - s.t0);
+                            bx = s.x1 + (s.x2 - s.x1) * localT;
+                            by = s.y1 + (s.y2 - s.y1) * localT;
+                            break;
                         }
                     }
+                    bEl.setAttribute("transform", `translate(${(bx + 10).toFixed(1)}, ${(by + 8).toFixed(1)})`);
                 }
-                ball.g.setAttribute("transform", `translate(${bx.toFixed(1)}, ${by.toFixed(1)})`);
             }
 
             if (showMotion) {
-                animFrameId = requestAnimationFrame(updateAnimationFrame);
+                simAnimId = requestAnimationFrame(animateDrillFrame);
             }
+        }
+
+        function startDrillSimulation(diagram) {
+            if (simAnimId) cancelAnimationFrame(simAnimId);
+            activeSimStepIdx = -1;
+            simState = buildDrillSimulation(diagram);
+            simStartTime = performance.now();
+            animateDrillFrame(simStartTime);
         }
 
         window.restartDrillSimulation = function () {
+            activeSimStepIdx = -1;
             simStartTime = performance.now();
             if (!showMotion) {
                 showMotion = true;
-                updateMotionButton();
+                updateMotionButtonUI();
             }
-            cancelAnimationFrame(animFrameId);
-            animFrameId = requestAnimationFrame(updateAnimationFrame);
+            if (simAnimId) cancelAnimationFrame(simAnimId);
+            simAnimId = requestAnimationFrame(animateDrillFrame);
         };
 
         window.toggleSimSpeed = function () {
+            const btn = document.getElementById("speed-anim-btn");
             if (simSpeedMultiplier === 1) {
                 simSpeedMultiplier = 1.6;
-                document.getElementById("speed-anim-btn").textContent = "Speed: Turbo";
+                if (btn) btn.textContent = "Speed: Fast";
             } else if (simSpeedMultiplier === 1.6) {
                 simSpeedMultiplier = 0.65;
-                document.getElementById("speed-anim-btn").textContent = "Speed: Slow";
+                if (btn) btn.textContent = "Speed: Slow";
             } else {
                 simSpeedMultiplier = 1;
-                document.getElementById("speed-anim-btn").textContent = "Speed: 1x";
+                if (btn) btn.textContent = "Speed: 1x";
             }
             simStartTime = performance.now();
         };
 
-        function updateMotionButton() {
+        function updateMotionButtonUI() {
             const dot = document.getElementById("anim-dot");
             const label = document.getElementById("anim-label");
-            if (showMotion) {
-                dot.className = "w-2 h-2 rounded-full bg-pink-500 animate-ping";
-                label.textContent = "Motion: ON";
-            } else {
-                dot.className = "w-2 h-2 rounded-full bg-zinc-400";
-                label.textContent = "Motion: OFF";
+            if (label) label.textContent = showMotion ? "Motion: ON" : "Motion: OFF";
+            if (dot) {
+                dot.className = showMotion
+                    ? "w-2 h-2 rounded-full bg-pink-500 animate-ping"
+                    : "w-2 h-2 rounded-full bg-zinc-400";
             }
         }
 
-        // =========================================================================
-        // SESSION BLOCK TIMER
-        // =========================================================================
-        function formatTimer(secs) {
-            const m = Math.floor(secs / 60);
-            const s = secs % 60;
-            return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+        document.getElementById("toggle-anim-btn").addEventListener("click", () => {
+            showMotion = !showMotion;
+            updateMotionButtonUI();
+            if (showMotion) {
+                simStartTime = performance.now();
+                simAnimId = requestAnimationFrame(animateDrillFrame);
+            } else if (simAnimId) {
+                cancelAnimationFrame(simAnimId);
+            }
+        });
+
+        // Pitch-Side Block Countdown Timer
+        let timerSeconds = 10 * 60;
+        let timerInterval = null;
+
+        function formatSeconds(sec) {
+            const m = Math.floor(sec / 60).toString().padStart(2, "0");
+            const s = (sec % 60).toString().padStart(2, "0");
+            return `${m}:${s}`;
         }
 
-        function resetTimerToCurrentPhase() {
+        function resetTimerForCurrentPhase() {
             clearInterval(timerInterval);
-            timerRunning = false;
+            timerInterval = null;
             const phase = trainingPlan[currentWeekIdx].phases[currentPhaseIdx];
             timerSeconds = phase.duration * 60;
-            document.getElementById("timer-display").textContent = formatTimer(timerSeconds);
-            document.getElementById("timer-toggle").textContent = "Start";
+            const display = document.getElementById("timer-display");
+            const toggleBtn = document.getElementById("timer-toggle");
+            if (display) display.textContent = formatSeconds(timerSeconds);
+            if (toggleBtn) toggleBtn.textContent = "Start";
         }
 
-        function setupEventListeners() {
-            // Coach PIN Form
-            document.getElementById("coach-pin-form").addEventListener("submit", async (e) => {
-                e.preventDefault();
-                const modal = document.getElementById("coach-modal");
-                const input = document.getElementById("coach-pin-input");
-                const err = document.getElementById("coach-pin-error");
-                const val = input.value.trim();
-
-                if (modal.dataset.mode === "change") {
-                    if (val.length < 4) {
-                        err.textContent = "PIN must be at least 4 digits.";
-                        err.classList.remove("hidden");
-                        return;
-                    }
-                    coachPinHash = await hashPin(val);
-                    delete modal.dataset.mode;
-                    input.placeholder = "Enter Coach PIN";
-                    closeCoachModal();
-                    renderSquadView();
-                    saveHubData("Coach PIN updated!");
-                    return;
-                }
-
-                const enteredHash = await hashPin(val);
-                if (enteredHash === coachPinHash) {
-                    isCoachMode = true;
-                    closeCoachModal();
-                    renderAll();
-                    showToast("Coach Mode Unlocked!");
-                } else {
-                    err.textContent = "Incorrect Coach PIN. Try again.";
-                    err.classList.remove("hidden");
-                }
-            });
-
-            // Add Player Form
-            document.getElementById("add-player-form").addEventListener("submit", (e) => {
-                e.preventDefault();
-                if (!isCoachMode) return;
-                if (players.length >= 10) {
-                    showToast("Maximum 10 players reached");
-                    return;
-                }
-                const nameInput = document.getElementById("new-player-name");
-                const posInput = document.getElementById("new-player-pos");
-                const name = nameInput.value.trim();
-                if (!name) return;
-
-                const newPlayer = {
-                    id: "player_" + Date.now(),
-                    name,
-                    pos: posInput.value,
-                    notes: "",
-                    weeks: createDefaultWeeksMap()
-                };
-                players.push(newPlayer);
-                selectedPlayerId = newPlayer.id;
-                nameInput.value = "";
-                renderAll();
-                saveHubData(`Added ${name} to FC Kirkby Miami U11`);
-            });
-
-            // Mark Block Complete Button
-            document.getElementById("mark-complete-btn").addEventListener("click", () => {
-                if (!isCoachMode) {
-                    showToast("Unlock Coach Mode to mark blocks complete");
-                    return;
-                }
-                const phase = trainingPlan[currentWeekIdx].phases[currentPhaseIdx];
-                completedBlocks[phase.id] = !completedBlocks[phase.id];
-                renderAll();
-                saveHubData(completedBlocks[phase.id] ? `Completed: ${phase.name}` : `Unmarked: ${phase.name}`);
-            });
-
-            // Motion Toggle Button
-            document.getElementById("toggle-anim-btn").addEventListener("click", () => {
-                showMotion = !showMotion;
-                updateMotionButton();
-                cancelAnimationFrame(animFrameId);
-                if (showMotion) {
-                    simStartTime = performance.now();
-                    animFrameId = requestAnimationFrame(updateAnimationFrame);
-                } else {
-                    updateAnimationFrame(performance.now());
-                }
-            });
-
-            // Timer Controls
-            document.getElementById("timer-toggle").addEventListener("click", () => {
-                const btn = document.getElementById("timer-toggle");
-                if (timerRunning) {
-                    clearInterval(timerInterval);
-                    timerRunning = false;
-                    btn.textContent = "Start";
-                } else {
-                    timerRunning = true;
-                    btn.textContent = "Pause";
-                    timerInterval = setInterval(() => {
-                        if (timerSeconds > 0) {
-                            timerSeconds--;
-                            document.getElementById("timer-display").textContent = formatTimer(timerSeconds);
-                        } else {
-                            clearInterval(timerInterval);
-                            timerRunning = false;
-                            btn.textContent = "Start";
-                            showToast("Time's up! Rotate or move to the next phase.");
-                        }
-                    }, 1000);
-                }
-            });
-
-            document.getElementById("timer-reset").addEventListener("click", () => {
-                resetTimerToCurrentPhase();
-            });
-        }
-
-        function renderAll() {
-            updateRoleUI();
-            renderWeekTabs();
-            document.getElementById("squad-count-badge").textContent = `${players.length}/10`;
-            if (currentView === "plan") {
-                renderPlanView();
+        document.getElementById("timer-toggle").addEventListener("click", () => {
+            const toggleBtn = document.getElementById("timer-toggle");
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                toggleBtn.textContent = "Start";
             } else {
+                toggleBtn.textContent = "Pause";
+                timerInterval = setInterval(() => {
+                    if (timerSeconds > 0) {
+                        timerSeconds--;
+                        document.getElementById("timer-display").textContent = formatSeconds(timerSeconds);
+                    } else {
+                        clearInterval(timerInterval);
+                        timerInterval = null;
+                        toggleBtn.textContent = "Start";
+                        showToast("Block time is up! Ready for the next phase.");
+                    }
+                }, 1000);
+            }
+        });
+
+        document.getElementById("timer-reset").addEventListener("click", resetTimerForCurrentPhase);
+
+        // Master Render & Initialization
+        function renderAll() {
+            const badge = document.getElementById("squad-count-badge");
+            if (badge) badge.textContent = `${players.length}/${MAX_PLAYERS}`;
+            renderWeekTabs();
+            if (currentView === "squad") {
                 renderSquadView();
+            } else if (currentView === "matchday") {
+                renderMatchdayView();
+            } else {
+                renderPlanView();
             }
         }
 
         function init() {
-            players = createDefaultPlayers();
-            selectedPlayerId = players[0]?.id || null;
-            if (DEFAULT_GOOGLE_SHEET_CSV_URL && DEFAULT_GOOGLE_SHEET_CSV_URL.trim()) {
-                googleSheetCsvUrl = DEFAULT_GOOGLE_SHEET_CSV_URL.trim();
-            }
-            setupEventListeners();
-            resetTimerToCurrentPhase();
+            updateModeUI();
+            resetTimerForCurrentPhase();
             renderAll();
+            initFirebase();
             if (googleSheetCsvUrl) {
                 syncFromGoogleSheetUrl(false);
             }
-            initCloudSync();
+            if (matchdaySheetCsvUrl) {
+                syncMatchdayFromSheetUrl(false);
+            }
         }
 
         init();
