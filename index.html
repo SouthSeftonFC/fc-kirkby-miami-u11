@@ -124,7 +124,7 @@
                     </div>
 
                     <!-- Phase / Matchday 10m Quarter Countdown Timer -->
-                    <div class="flex items-center bg-zinc-900 rounded-xl px-2.5 sm:px-3 py-1.5 border border-zinc-800 flex-1 sm:flex-initial justify-between sm:justify-start gap-2">
+                    <div id="header-timer-box" class="flex items-center bg-zinc-900 rounded-xl px-2.5 sm:px-3 py-1.5 border border-zinc-800 flex-1 sm:flex-initial justify-between sm:justify-start gap-2">
                         <div class="flex items-center gap-1.5">
                             <button id="timer-mode-btn" onclick="toggleTimerMode()" class="px-2 py-0.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-[11px] font-bold text-zinc-300 border border-zinc-700 transition" title="Switch between Session Phase Timer and 10-Min Match Quarter Timer">
                                 Phase
@@ -160,7 +160,7 @@
     <!-- Parent View Info Banner -->
     <div id="parent-readonly-banner" class="bg-pink-50 border-b border-pink-200/80 text-zinc-800 text-xs py-2 px-3 sm:px-6 no-print">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-            <span><strong>FC Kirkby Miami Parent View:</strong> Viewing training sessions, 7v7 matchday setup, and player progress (read-only).</span>
+            <span><strong>FC Kirkby Miami Parent View:</strong> Viewing weekly training summary, awards, 7v7 matchday positions, and squad progress.</span>
             <button onclick="toggleCoachMode()" class="font-bold text-pink-700 hover:text-pink-800 underline">Coach? Unlock editing &rarr;</button>
         </div>
     </div>
@@ -168,18 +168,43 @@
     <!-- Main Content Container: Session Plan View -->
     <main id="plan-view" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6">
 
+        <!-- Trainer / Star of the Week Spotlight Banner -->
+        <section id="trainer-potw-banner" class="bg-gradient-to-r from-zinc-950 via-zinc-900 to-black text-white rounded-2xl p-4 sm:p-5 shadow-md border-2 border-amber-400/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-amber-400 text-zinc-950 flex items-center justify-center text-2xl shrink-0 shadow">
+                    🏆
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span id="trainer-award-tag" class="text-[11px] font-extrabold uppercase tracking-wider text-amber-400">Week 1 Trainer of the Week</span>
+                        <span class="px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 text-[10px] font-bold border border-amber-400/30">Session Star Award</span>
+                    </div>
+                    <h3 id="trainer-award-name" class="text-lg sm:text-xl font-extrabold text-white mt-0.5">To Be Announced</h3>
+                    <p id="trainer-award-reason" class="text-xs text-zinc-300 mt-0.5">Tap ⭐ next to any player in Coach Mode to crown this week's Trainer of the Week!</p>
+                </div>
+            </div>
+
+            <!-- Coach Quick Award Selector -->
+            <div id="trainer-award-coach-controls" class="hidden flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-zinc-900/90 p-2.5 rounded-xl border border-zinc-700 no-print">
+                <select id="trainer-award-select" onchange="selectWeeklyStarPlayer(this.value)" class="px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-700 text-xs font-bold text-white focus:outline-none focus:border-amber-400">
+                    <option value="">-- Select Star Winner --</option>
+                </select>
+                <input id="trainer-award-note-input" type="text" maxlength="80" placeholder="Award praise note..." onchange="updateActiveWeekStarReason(this.value)" class="px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-700 text-xs text-zinc-200 focus:outline-none focus:border-amber-400">
+            </div>
+        </section>
+
         <!-- Week Overview Card -->
         <section class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-zinc-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div class="space-y-1.5">
                 <div class="flex items-center gap-2 flex-wrap">
                     <span id="week-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-black text-pink-400">WEEK 1</span>
-                    <span class="text-xs font-semibold text-zinc-500 uppercase tracking-wider">60-Minute Session Structure &bull; Single Goal Setup</span>
+                    <span class="text-xs font-semibold text-zinc-500 uppercase tracking-wider">60-Minute Session Overview</span>
                 </div>
                 <h2 id="week-title" class="text-xl sm:text-2xl font-extrabold text-zinc-950">First Touch &amp; Cushion Control</h2>
                 <p id="week-goal" class="text-sm text-zinc-600 max-w-3xl">Take the pace off the ball with a relaxed ankle and push the first touch into open space away from pressure.</p>
 
-                <!-- Dedicated GK Focus & Rainy Day Small-Space Cues -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-2">
+                <!-- Coach-Only GK Focus & Rainy Day Small-Space Cues -->
+                <div id="coach-week-notes-grid" class="hidden grid-cols-1 md:grid-cols-2 gap-2.5 pt-2">
                     <div class="bg-zinc-950 text-white rounded-xl p-3 border border-pink-500/30 flex items-start gap-2.5">
                         <span class="text-base leading-none mt-0.5">🧤</span>
                         <div class="text-xs">
@@ -197,8 +222,8 @@
                 </div>
             </div>
 
-            <!-- Equipment Box -->
-            <div class="bg-zinc-50 rounded-xl p-3.5 border border-zinc-200/80 lg:min-w-[260px]">
+            <!-- Coach-Only Equipment Box -->
+            <div id="coach-equipment-box" class="hidden bg-zinc-50 rounded-xl p-3.5 border border-zinc-200/80 lg:min-w-[260px]">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-2 flex items-center gap-1.5">
                     <svg class="w-4 h-4 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
                     Kit &amp; Setup Checklist
@@ -207,11 +232,20 @@
             </div>
         </section>
 
-        <!-- 4 Session Phase Tabs -->
-        <section class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3" id="phase-cards"></section>
+        <!-- Parent-Only Simple 4-Part Session Summary -->
+        <section id="parent-session-summary" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-zinc-200/80 space-y-3">
+            <div class="flex items-center justify-between">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-zinc-500">What We Are Working On This Week</h3>
+                <span class="text-[11px] font-semibold text-pink-600">4 Session Blocks</span>
+            </div>
+            <div id="parent-phase-summary-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+        </section>
 
-        <!-- Active Drill Workspace: Interactive Tactical Pitch + Coaching Notes -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
+        <!-- Coach-Only 4 Session Phase Tabs -->
+        <section class="hidden grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3" id="phase-cards"></section>
+
+        <!-- Coach-Only Active Drill Workspace: Interactive Tactical Pitch + Coaching Notes -->
+        <section id="coach-drill-workspace" class="hidden grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
 
             <!-- Left Column: Tactical Pitch Diagram -->
             <div class="lg:col-span-7 bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-zinc-200/80 print-shadow-none">
@@ -234,7 +268,7 @@
                     </div>
                 </div>
 
-                <!-- Live Step-by-Step Action Callout Bar for U11 Players -->
+                <!-- Live Step-by-Step Action Callout Bar -->
                 <div id="sim-callout-bar" class="mb-3 bg-zinc-950 text-white rounded-xl px-3.5 py-2.5 border border-zinc-800 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-2.5 min-w-0">
                         <span id="sim-step-badge" class="px-2 py-0.5 rounded-md bg-pink-500 text-white text-[11px] font-extrabold uppercase tracking-wider shrink-0">
@@ -345,8 +379,35 @@
         </section>
     </main>
 
-    <!-- 7v7 Matchday Formation & Kick-In Visual Guide View -->
+    <!-- 7v7 Matchday Formation & Positions View -->
     <main id="matchday-view" class="hidden flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6">
+
+        <!-- Matchday Player of the Week Spotlight Banner -->
+        <section id="matchday-potw-banner" class="bg-gradient-to-r from-zinc-950 via-zinc-900 to-black text-white rounded-2xl p-4 sm:p-5 shadow-md border-2 border-pink-500/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-pink-500 text-white flex items-center justify-center text-2xl shrink-0 shadow">
+                    🏅
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-pink-400">Matchday Player of the Week</span>
+                        <span class="px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300 text-[10px] font-bold border border-pink-500/40">7v7 Match Star</span>
+                    </div>
+                    <h3 id="matchday-potw-name" class="text-lg sm:text-xl font-extrabold text-white mt-0.5">To Be Announced</h3>
+                    <p id="matchday-potw-reason" class="text-xs text-zinc-300 mt-0.5">Awarded after Sunday's 7v7 fixture for standout effort, teamwork &amp; attitude!</p>
+                </div>
+            </div>
+
+            <!-- Coach Quick Matchday Player of the Week Selector -->
+            <div id="matchday-potw-coach-controls" class="hidden flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-zinc-900/90 p-2.5 rounded-xl border border-zinc-700 no-print">
+                <select id="matchday-potw-select" onchange="updateMatchdayPotw('name', this.value)" class="px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-700 text-xs font-bold text-white focus:outline-none focus:border-pink-500">
+                    <option value="">-- Select Matchday POTW --</option>
+                </select>
+                <input id="matchday-potw-note-input" type="text" maxlength="80" placeholder="Matchday praise note..." onchange="updateMatchdayPotw('reason', this.value)" class="px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-700 text-xs text-zinc-200 focus:outline-none focus:border-pink-500">
+            </div>
+        </section>
+
+        <!-- Matchday Header Card -->
         <section class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-zinc-200/80 flex flex-col gap-4">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
                 <div class="space-y-1">
@@ -354,11 +415,13 @@
                         <span id="md-formation-pill" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-black text-pink-400">7v7 MATCHDAY &bull; 3-2-1</span>
                         <span class="text-xs font-semibold text-zinc-500">FC Kirkby Miami U11 &bull; 7 On Pitch + 3 Rolling Subs</span>
                     </div>
-                    <h2 id="md-main-heading" class="text-xl sm:text-2xl font-extrabold text-zinc-950">3-2-1 Formation, Goal Kick &amp; Kick-In Setup</h2>
+                    <h2 id="md-main-heading" class="text-xl sm:text-2xl font-extrabold text-zinc-950">7v7 Matchday Positions</h2>
                     <p id="md-main-sub" class="text-xs sm:text-sm text-zinc-600 max-w-2xl">1 Goalkeeper &bull; 1 Central Defender &bull; 2 Wide Defenders &bull; 2 Central Midfielders &bull; 1 Striker</p>
                 </div>
-                <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 no-print">
-                    <button id="md-sheet-sync-btn" onclick="openMatchdaySheetModal()" class="hidden col-span-2 sm:col-span-1 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition flex items-center justify-center gap-1.5">
+
+                <!-- Coach-Only Tactical View Buttons -->
+                <div id="md-coach-view-controls" class="hidden grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 no-print">
+                    <button id="md-sheet-sync-btn" onclick="openMatchdaySheetModal()" class="col-span-2 sm:col-span-1 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition flex items-center justify-center gap-1.5">
                         <span>📊</span>
                         <span>Matchday Lineup Sheet</span>
                     </button>
@@ -380,8 +443,8 @@
                 </div>
             </div>
 
-            <!-- 7v7 Formation Switcher Tabs -->
-            <div class="bg-zinc-950 rounded-xl p-2 border border-zinc-800 flex flex-wrap items-center justify-between gap-2 no-print">
+            <!-- Coach-Only 7v7 Formation Switcher Tabs -->
+            <div id="md-formation-bar" class="hidden bg-zinc-950 rounded-xl p-2 border border-zinc-800 flex-wrap items-center justify-between gap-2 no-print">
                 <div class="flex items-center gap-2 px-2">
                     <span class="text-[11px] font-extrabold uppercase tracking-wider text-pink-400">7v7 Formation:</span>
                     <span class="text-[11px] text-zinc-400 hidden sm:inline">Switch shape anytime</span>
@@ -403,19 +466,19 @@
             </div>
         </section>
 
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
-            <!-- Left: 7v7 Tactical Pitch -->
-            <div class="lg:col-span-7 bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-zinc-200/80 space-y-3">
+        <section id="md-main-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
+            <!-- Left: 7v7 Pitch -->
+            <div id="md-pitch-column" class="lg:col-span-7 bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-zinc-200/80 space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <span id="md-board-tag" class="text-xs font-bold uppercase tracking-wider text-pink-600">Attacking Shape &bull; 3-2-1</span>
-                        <h3 id="md-board-title" class="text-base sm:text-lg font-extrabold text-zinc-950">In Possession: Stretch Wide &amp; Build Through Midfield</h3>
+                        <span id="md-board-tag" class="text-xs font-bold uppercase tracking-wider text-pink-600">7v7 Lineup &bull; 3-2-1</span>
+                        <h3 id="md-board-title" class="text-base sm:text-lg font-extrabold text-zinc-950">Starting Positions on the Pitch</h3>
                     </div>
                     <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-zinc-100 text-zinc-700">Size 3 Match Ball</span>
                 </div>
 
                 <!-- Coach Mode Interactive Board Toolbar -->
-                <div id="md-coach-toolbar" class="hidden bg-zinc-950 text-white rounded-xl p-2.5 border border-pink-500/40 flex flex-wrap items-center justify-between gap-2 no-print">
+                <div id="md-coach-toolbar" class="hidden bg-zinc-950 text-white rounded-xl p-2.5 border border-pink-500/40 flex-wrap items-center justify-between gap-2 no-print">
                     <div class="flex flex-wrap items-center gap-1.5">
                         <span class="text-[10px] font-extrabold uppercase tracking-wider text-pink-400 mr-1">Coach Edit:</span>
                         <button id="md-tool-drag" onclick="setMatchdayTool('drag')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-pink-600 text-white transition">
@@ -444,7 +507,7 @@
                     </div>
                 </div>
                 <p id="md-coach-hint" class="hidden text-[11px] text-pink-700 font-semibold no-print">
-                    Tip: Drag player circles to adjust their covering zone, drag arrow handles to re-aim, or choose an arrow tool above to draw as many extra arrows as needed.
+                    Tip: Drag player circles to adjust their covering zone, drag arrow handles to re-aim, or choose an arrow tool above to draw extra arrows.
                 </p>
 
                 <div class="relative w-full rounded-xl overflow-hidden border-2 border-emerald-950 shadow-inner pitch-turf">
@@ -479,11 +542,11 @@
                 <!-- Legend -->
                 <div class="pt-2 border-t border-zinc-100 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-600">
                     <div class="flex flex-wrap items-center gap-3">
-                        <span class="inline-flex items-center gap-1.5 font-medium"><span class="w-3 h-3 rounded-full bg-amber-400 border border-zinc-900 inline-block"></span> GK</span>
-                        <span class="inline-flex items-center gap-1.5 font-medium"><span class="w-3 h-3 rounded-full bg-pink-500 border border-black inline-block"></span> Outfield</span>
-                        <span class="inline-flex items-center gap-1.5 font-medium"><span class="w-3 h-3 rounded-full bg-zinc-900 border border-pink-400 inline-block"></span> Opponent</span>
+                        <span class="inline-flex items-center gap-1.5 font-medium"><span class="w-3 h-3 rounded-full bg-amber-400 border border-zinc-900 inline-block"></span> Goalkeeper</span>
+                        <span class="inline-flex items-center gap-1.5 font-medium"><span class="w-3 h-3 rounded-full bg-pink-500 border border-black inline-block"></span> Outfield Players</span>
+                        <span id="md-legend-opp" class="hidden items-center gap-1.5 font-medium"><span class="w-3 h-3 rounded-full bg-zinc-900 border border-pink-400 inline-block"></span> Opponent</span>
                     </div>
-                    <div class="flex flex-wrap items-center gap-3 font-medium">
+                    <div id="md-legend-arrows" class="hidden flex-wrap items-center gap-3 font-medium">
                         <span class="inline-flex items-center gap-1"><span class="w-4 h-0.5 bg-zinc-800 inline-block"></span> Pass</span>
                         <span class="inline-flex items-center gap-1"><span class="w-4 h-0.5 border-b-2 border-dashed border-amber-500 inline-block"></span> Dribble / Press</span>
                         <span class="inline-flex items-center gap-1"><span class="w-4 h-0.5 border-b-2 border-dotted border-pink-600 inline-block"></span> Cover / Run</span>
@@ -495,7 +558,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <h4 class="text-xs font-extrabold uppercase tracking-wider text-zinc-800">Matchday Starting 7 &amp; 3 Rolling Subs</h4>
-                            <p class="text-[11px] text-zinc-500">Synced with your Matchday Google Sheet tab or editable in Coach Mode.</p>
+                            <p id="md-lineup-sub" class="text-[11px] text-zinc-500">Matchday squad positions.</p>
                         </div>
                         <button id="md-inline-sheet-btn" onclick="openMatchdaySheetModal()" class="hidden text-xs font-bold text-emerald-700 hover:text-emerald-800 bg-emerald-50 px-2.5 py-1.5 rounded-lg border border-emerald-200 transition no-print">
                             📊 Sync Matchday Sheet
@@ -505,8 +568,8 @@
                 </div>
             </div>
 
-            <!-- Right: Role Cards & Rolling Sub Plan -->
-            <div class="lg:col-span-5 space-y-4">
+            <!-- Coach-Only Right Column: Role Cards & Rolling Sub Plan -->
+            <div id="md-coach-sidebar" class="hidden lg:col-span-5 space-y-4">
                 <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-zinc-200/80 space-y-3.5">
                     <h4 id="md-roles-heading" class="text-xs font-extrabold uppercase tracking-wider text-pink-600">3-2-1 Player Responsibilities</h4>
                     <div id="md-role-cards" class="space-y-2.5"></div>
@@ -589,7 +652,7 @@
             <!-- Login Form View -->
             <div id="coach-login-form" class="space-y-3">
                 <p class="text-xs sm:text-sm text-zinc-600">
-                    Parents have full read-only access to all 12 training weeks and player records. Enter the Coach PIN to unlock editing.
+                    Parents have read-only access to the training overview, awards, 7v7 positions, and player progress. Enter the Coach PIN to unlock editing.
                 </p>
                 <div>
                     <label class="block text-xs font-bold uppercase tracking-wider text-zinc-500 mb-1">Coach PIN</label>
@@ -605,7 +668,7 @@
             <!-- Logged-In Coach Controls View -->
             <div id="coach-active-panel" class="hidden space-y-4">
                 <div class="bg-pink-50 border border-pink-200 rounded-xl p-3 text-xs text-zinc-800">
-                    <strong>Coach Mode is Active:</strong> You can edit player names, award Session Stars, edit the 7v7 Matchday board, and log weekly ratings.
+                    <strong>Coach Mode is Active:</strong> You can edit player names, toggle attendance, award Trainer &amp; Matchday POTW, and edit the 7v7 Matchday board.
                 </div>
 
                 <div class="space-y-2 border-t border-zinc-100 pt-3">
@@ -2523,10 +2586,11 @@
             { id: "p10", name: "Player 10", position: "Forward" }
         ];
 
+        // Default every player to NOT attended (false) and EMPTY stars (0)
         function createDefaultWeeksMap() {
             const weeks = {};
             for (let w = 1; w <= 12; w++) {
-                weeks[w] = { attended: true, rating: 3, star: false, starReason: "", note: "" };
+                weeks[w] = { attended: false, rating: 0, star: false, starReason: "", note: "" };
             }
             return weeks;
         }
@@ -2550,7 +2614,7 @@
         let matchdayFormation = "3-2-1";
         let matchdayTool = "drag";
         let customMatchdayLayouts = {};
-        let timerMode = "phase"; // "phase" or "quarter" (10:00 match quarter)
+        let timerMode = "phase"; // "phase" or "quarter"
         let timerSeconds = 10 * 60;
         let timerInterval = null;
         let isTimerRunning = false;
@@ -2574,6 +2638,7 @@
             sheetCsvUrl: DEFAULT_GOOGLE_SHEET_CSV_URL,
             matchdaySheetCsvUrl: DEFAULT_MATCHDAY_SHEET_CSV_URL,
             matchdayLineup: createDefaultMatchdayLineup(DEFAULT_PLAYERS),
+            matchdayPotw: { name: "", reason: "" },
             players: DEFAULT_PLAYERS.map(p => ({
                 ...p,
                 weeks: createDefaultWeeksMap()
@@ -2723,6 +2788,7 @@
                 if (ok) {
                     hubData.sheetCsvUrl = url;
                     if (statusEl) statusEl.textContent = `Synced ${roster.length} players from Google Sheet.`;
+                    renderTrainerAwardBanner();
                     renderSquadView();
                     renderQuickPlayerStrip();
                     if (isCoachAuthenticated) await saveHubData(true);
@@ -2765,6 +2831,7 @@
             const raw = document.getElementById("sheet-paste-input").value;
             const roster = parseSheetRosterText(raw);
             if (applyImportedRoster(roster, false)) {
+                renderTrainerAwardBanner();
                 renderSquadView();
                 renderQuickPlayerStrip();
                 await saveHubData();
@@ -2910,6 +2977,17 @@
             await saveHubData();
         };
 
+        window.updateMatchdayPotw = async function (field, value) {
+            if (!isCoachAuthenticated) return;
+            if (!hubData.matchdayPotw) hubData.matchdayPotw = { name: "", reason: "" };
+            hubData.matchdayPotw[field] = value;
+            renderMatchdayView();
+            await saveHubData();
+            if (field === "name" && value) {
+                showToast(`🏅 ${value} named Matchday Player of the Week!`);
+            }
+        };
+
         // Initialize Firestore Sync (supports both Canvas environment & GitHub Pages CUSTOM_FIREBASE_CONFIG)
         async function initCloudSync() {
             try {
@@ -2948,12 +3026,14 @@
                             if (data.sheetCsvUrl) hubData.sheetCsvUrl = data.sheetCsvUrl;
                             if (data.matchdaySheetCsvUrl) hubData.matchdaySheetCsvUrl = data.matchdaySheetCsvUrl;
                             if (data.matchdayLineup) hubData.matchdayLineup = data.matchdayLineup;
+                            if (data.matchdayPotw) hubData.matchdayPotw = data.matchdayPotw;
                             if (Array.isArray(data.players) && data.players.length > 0) {
                                 hubData.players = data.players.slice(0, MAX_SQUAD_SIZE);
                                 if (!hubData.players.some(p => p.id === selectedPlayerId)) {
                                     selectedPlayerId = hubData.players[0].id;
                                 }
                             }
+                            renderTrainerAwardBanner();
                             renderSquadView();
                             renderQuickPlayerStrip();
                             if (currentView === "matchday") renderMatchdayView();
@@ -2992,6 +3072,7 @@
                     sheetCsvUrl: hubData.sheetCsvUrl || "",
                     matchdaySheetCsvUrl: hubData.matchdaySheetCsvUrl || "",
                     matchdayLineup: hubData.matchdayLineup || {},
+                    matchdayPotw: hubData.matchdayPotw || { name: "", reason: "" },
                     players: hubData.players.slice(0, MAX_SQUAD_SIZE),
                     updatedAt: Date.now()
                 });
@@ -3002,7 +3083,7 @@
             }
         }
 
-        // Coach Authentication & Mode Controls
+        // Coach Authentication & Mode Controls (Controls visibility of Parent View vs Coach Mode)
         function updateAuthUI() {
             const roleBadge = document.getElementById("role-badge");
             const authBtn = document.getElementById("coach-auth-btn");
@@ -3014,10 +3095,26 @@
             const parentBanner = document.getElementById("parent-readonly-banner");
             const addPlayerBox = document.getElementById("coach-add-player-box");
             const squadSubtitle = document.getElementById("squad-subtitle");
-            const mdSheetBtn = document.getElementById("md-sheet-sync-btn");
-            const mdInlineSheetBtn = document.getElementById("md-inline-sheet-btn");
+
+            // Session Plan View Parent vs Coach blocks
+            const trainerCoachCtrl = document.getElementById("trainer-award-coach-controls");
+            const coachWeekNotes = document.getElementById("coach-week-notes-grid");
+            const coachEquipBox = document.getElementById("coach-equipment-box");
+            const parentSessionSummary = document.getElementById("parent-session-summary");
+            const phaseCards = document.getElementById("phase-cards");
+            const coachDrillWorkspace = document.getElementById("coach-drill-workspace");
+
+            // Matchday View Parent vs Coach blocks
+            const mdPotwCoachCtrl = document.getElementById("matchday-potw-coach-controls");
+            const mdCoachViewCtrl = document.getElementById("md-coach-view-controls");
+            const mdFormationBar = document.getElementById("md-formation-bar");
             const mdCoachToolbar = document.getElementById("md-coach-toolbar");
             const mdCoachHint = document.getElementById("md-coach-hint");
+            const mdInlineSheetBtn = document.getElementById("md-inline-sheet-btn");
+            const mdLegendOpp = document.getElementById("md-legend-opp");
+            const mdLegendArrows = document.getElementById("md-legend-arrows");
+            const mdCoachSidebar = document.getElementById("md-coach-sidebar");
+            const mdPitchColumn = document.getElementById("md-pitch-column");
 
             if (isCoachAuthenticated) {
                 roleBadge.textContent = "COACH MODE";
@@ -3033,11 +3130,28 @@
                 parentBanner.classList.add("hidden");
                 addPlayerBox.classList.remove("hidden");
                 addPlayerBox.classList.add("flex");
-                if (mdSheetBtn) mdSheetBtn.classList.remove("hidden");
-                if (mdInlineSheetBtn) mdInlineSheetBtn.classList.remove("hidden");
-                if (mdCoachToolbar) mdCoachToolbar.classList.remove("hidden");
+
+                // Show full Coach Session Plan tools
+                if (trainerCoachCtrl) { trainerCoachCtrl.classList.remove("hidden"); trainerCoachCtrl.classList.add("flex"); }
+                if (coachWeekNotes) { coachWeekNotes.classList.remove("hidden"); coachWeekNotes.classList.add("grid"); }
+                if (coachEquipBox) coachEquipBox.classList.remove("hidden");
+                if (parentSessionSummary) parentSessionSummary.classList.add("hidden");
+                if (phaseCards) { phaseCards.classList.remove("hidden"); phaseCards.classList.add("grid"); }
+                if (coachDrillWorkspace) { coachDrillWorkspace.classList.remove("hidden"); coachDrillWorkspace.classList.add("grid"); }
+
+                // Show full Coach Matchday tools
+                if (mdPotwCoachCtrl) { mdPotwCoachCtrl.classList.remove("hidden"); mdPotwCoachCtrl.classList.add("flex"); }
+                if (mdCoachViewCtrl) { mdCoachViewCtrl.classList.remove("hidden"); mdCoachViewCtrl.classList.add("grid"); }
+                if (mdFormationBar) { mdFormationBar.classList.remove("hidden"); mdFormationBar.classList.add("flex"); }
+                if (mdCoachToolbar) { mdCoachToolbar.classList.remove("hidden"); mdCoachToolbar.classList.add("flex"); }
                 if (mdCoachHint) mdCoachHint.classList.remove("hidden");
-                squadSubtitle.textContent = "Coach Mode: Manage up to 10 players, award Session Stars, and log weekly skill ratings.";
+                if (mdInlineSheetBtn) mdInlineSheetBtn.classList.remove("hidden");
+                if (mdLegendOpp) { mdLegendOpp.classList.remove("hidden"); mdLegendOpp.classList.add("inline-flex"); }
+                if (mdLegendArrows) { mdLegendArrows.classList.remove("hidden"); mdLegendArrows.classList.add("flex"); }
+                if (mdCoachSidebar) mdCoachSidebar.classList.remove("hidden");
+                if (mdPitchColumn) mdPitchColumn.className = "lg:col-span-7 bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-zinc-200/80 space-y-3";
+
+                squadSubtitle.textContent = "Coach Mode: Toggle player attendance, award Session Stars, and log weekly skill ratings.";
             } else {
                 roleBadge.textContent = "PARENT VIEW";
                 roleBadge.className = "inline-flex items-center px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-bold bg-pink-500/20 text-pink-300 border border-pink-500/40";
@@ -3052,14 +3166,31 @@
                 parentBanner.classList.remove("hidden");
                 addPlayerBox.classList.add("hidden");
                 addPlayerBox.classList.remove("flex");
-                if (mdSheetBtn) mdSheetBtn.classList.add("hidden");
-                if (mdInlineSheetBtn) mdInlineSheetBtn.classList.add("hidden");
-                if (mdCoachToolbar) mdCoachToolbar.classList.add("hidden");
+
+                // Clean Parent View for Session Plan (Basic overview + Trainer of the Week + Attendance)
+                if (trainerCoachCtrl) { trainerCoachCtrl.classList.add("hidden"); trainerCoachCtrl.classList.remove("flex"); }
+                if (coachWeekNotes) { coachWeekNotes.classList.add("hidden"); coachWeekNotes.classList.remove("grid"); }
+                if (coachEquipBox) coachEquipBox.classList.add("hidden");
+                if (parentSessionSummary) parentSessionSummary.classList.remove("hidden");
+                if (phaseCards) { phaseCards.classList.add("hidden"); phaseCards.classList.remove("grid"); }
+                if (coachDrillWorkspace) { coachDrillWorkspace.classList.add("hidden"); coachDrillWorkspace.classList.remove("grid"); }
+
+                // Clean Parent View for Matchday (Matchday POTW + Positions & Lineup only)
+                if (mdPotwCoachCtrl) { mdPotwCoachCtrl.classList.add("hidden"); mdPotwCoachCtrl.classList.remove("flex"); }
+                if (mdCoachViewCtrl) { mdCoachViewCtrl.classList.add("hidden"); mdCoachViewCtrl.classList.remove("grid"); }
+                if (mdFormationBar) { mdFormationBar.classList.add("hidden"); mdFormationBar.classList.remove("flex"); }
+                if (mdCoachToolbar) { mdCoachToolbar.classList.add("hidden"); mdCoachToolbar.classList.remove("flex"); }
                 if (mdCoachHint) mdCoachHint.classList.add("hidden");
-                squadSubtitle.textContent = "Parent Read-Only View: Select any player to inspect their 12-week progress and session star awards.";
+                if (mdInlineSheetBtn) mdInlineSheetBtn.classList.add("hidden");
+                if (mdLegendOpp) { mdLegendOpp.classList.add("hidden"); mdLegendOpp.classList.remove("inline-flex"); }
+                if (mdLegendArrows) { mdLegendArrows.classList.add("hidden"); mdLegendArrows.classList.remove("flex"); }
+                if (mdCoachSidebar) mdCoachSidebar.classList.add("hidden");
+                if (mdPitchColumn) mdPitchColumn.className = "lg:col-span-12 bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-zinc-200/80 space-y-3";
+
+                squadSubtitle.textContent = "Parent Read-Only View: Select any player to inspect their attendance and 12-week progress.";
             }
 
-            renderQuickPlayerStrip();
+            renderWeek();
             renderSquadView();
             if (currentView === "matchday") renderMatchdayView();
         }
@@ -3201,6 +3332,7 @@
             });
             selectedPlayerId = newId;
             nameInput.value = "";
+            renderTrainerAwardBanner();
             renderSquadView();
             renderQuickPlayerStrip();
             await saveHubData();
@@ -3216,6 +3348,7 @@
             if (selectedPlayerId === playerId) {
                 selectedPlayerId = hubData.players[0].id;
             }
+            renderTrainerAwardBanner();
             renderSquadView();
             renderQuickPlayerStrip();
             await saveHubData();
@@ -3226,6 +3359,7 @@
             const player = hubData.players.find(p => p.id === playerId);
             if (!player) return;
             player[field] = value.trim() || player[field];
+            renderTrainerAwardBanner();
             renderSquadView();
             renderQuickPlayerStrip();
             await saveHubData();
@@ -3235,7 +3369,7 @@
             if (!isCoachAuthenticated) return;
             const player = hubData.players.find(p => p.id === playerId);
             if (!player) return;
-            if (!player.weeks[weekNum]) player.weeks[weekNum] = { attended: true, rating: 3, star: false, starReason: "", note: "" };
+            if (!player.weeks[weekNum]) player.weeks[weekNum] = { attended: false, rating: 0, star: false, starReason: "", note: "" };
             player.weeks[weekNum].attended = !player.weeks[weekNum].attended;
             renderSquadView();
             renderQuickPlayerStrip();
@@ -3246,8 +3380,9 @@
             if (!isCoachAuthenticated) return;
             const player = hubData.players.find(p => p.id === playerId);
             if (!player) return;
-            if (!player.weeks[weekNum]) player.weeks[weekNum] = { attended: true, rating: 3, star: false, starReason: "", note: "" };
-            player.weeks[weekNum].rating = rating;
+            if (!player.weeks[weekNum]) player.weeks[weekNum] = { attended: false, rating: 0, star: false, starReason: "", note: "" };
+            // Clicking the already-selected star resets it back to 0 (empty)
+            player.weeks[weekNum].rating = player.weeks[weekNum].rating === rating ? 0 : rating;
             renderSquadView();
             await saveHubData();
         };
@@ -3256,35 +3391,119 @@
             if (!isCoachAuthenticated) return;
             const player = hubData.players.find(p => p.id === playerId);
             if (!player) return;
-            if (!player.weeks[weekNum]) player.weeks[weekNum] = { attended: true, rating: 3, star: false, starReason: "", note: "" };
+            if (!player.weeks[weekNum]) player.weeks[weekNum] = { attended: false, rating: 0, star: false, starReason: "", note: "" };
             player.weeks[weekNum].note = noteText;
             await saveHubData();
         };
 
+        // Toggling ⭐ on a player immediately makes them that week's Trainer / Star of the Week
         window.toggleSessionStar = async function (playerId, weekNum) {
             if (!isCoachAuthenticated) return;
             const player = hubData.players.find(p => p.id === playerId);
             if (!player) return;
-            if (!player.weeks[weekNum]) player.weeks[weekNum] = { attended: true, rating: 3, star: false, starReason: "", note: "" };
-            const current = Boolean(player.weeks[weekNum].star);
-            player.weeks[weekNum].star = !current;
-            if (!current && !player.weeks[weekNum].starReason) {
-                player.weeks[weekNum].starReason = "Great effort & attitude!";
+            if (!player.weeks[weekNum]) player.weeks[weekNum] = { attended: false, rating: 0, star: false, starReason: "", note: "" };
+            const turningOn = !Boolean(player.weeks[weekNum].star);
+
+            // Ensure single weekly Trainer/Star of the Week winner when selecting ⭐
+            if (turningOn) {
+                hubData.players.forEach(p => {
+                    if (p.weeks && p.weeks[weekNum] && p.id !== playerId) {
+                        p.weeks[weekNum].star = false;
+                    }
+                });
             }
+
+            player.weeks[weekNum].star = turningOn;
+            if (turningOn && !player.weeks[weekNum].starReason) {
+                player.weeks[weekNum].starReason = "Great effort, listening & attitude!";
+            }
+            renderTrainerAwardBanner();
             renderSquadView();
             renderQuickPlayerStrip();
             await saveHubData();
-            showToast(!current ? `⭐ Awarded Session Star to ${player.name}!` : `Removed Session Star for ${player.name}`);
+            showToast(turningOn ? `🏆 ${player.name} is Week ${weekNum} Trainer of the Week!` : `Cleared Week ${weekNum} Trainer of the Week`);
+        };
+
+        window.selectWeeklyStarPlayer = async function (playerId) {
+            if (!isCoachAuthenticated) return;
+            const weekNum = curriculum[currentWeekIdx].week;
+            if (!playerId) {
+                hubData.players.forEach(p => {
+                    if (p.weeks && p.weeks[weekNum]) p.weeks[weekNum].star = false;
+                });
+                renderTrainerAwardBanner();
+                renderSquadView();
+                renderQuickPlayerStrip();
+                await saveHubData();
+                return;
+            }
+            const target = hubData.players.find(p => p.id === playerId);
+            if (target && (!target.weeks?.[weekNum]?.star)) {
+                await toggleSessionStar(playerId, weekNum);
+            }
+        };
+
+        window.updateActiveWeekStarReason = async function (reasonText) {
+            if (!isCoachAuthenticated) return;
+            const weekNum = curriculum[currentWeekIdx].week;
+            const winner = hubData.players.find(p => p.weeks?.[weekNum]?.star);
+            if (!winner) {
+                showToast("Select a player first to attach a praise note");
+                return;
+            }
+            winner.weeks[weekNum].starReason = reasonText;
+            renderTrainerAwardBanner();
+            renderSquadView();
+            await saveHubData();
         };
 
         window.updateSessionStarReason = async function (playerId, weekNum, reasonText) {
             if (!isCoachAuthenticated) return;
             const player = hubData.players.find(p => p.id === playerId);
             if (!player) return;
-            if (!player.weeks[weekNum]) player.weeks[weekNum] = { attended: true, rating: 3, star: false, starReason: "", note: "" };
+            if (!player.weeks[weekNum]) player.weeks[weekNum] = { attended: false, rating: 0, star: false, starReason: "", note: "" };
             player.weeks[weekNum].starReason = reasonText;
+            renderTrainerAwardBanner();
             await saveHubData();
         };
+
+        function renderTrainerAwardBanner() {
+            const weekNum = curriculum[currentWeekIdx].week;
+            const tagEl = document.getElementById("trainer-award-tag");
+            const nameEl = document.getElementById("trainer-award-name");
+            const reasonEl = document.getElementById("trainer-award-reason");
+            const selectEl = document.getElementById("trainer-award-select");
+            const noteInput = document.getElementById("trainer-award-note-input");
+
+            if (!tagEl || !nameEl) return;
+
+            const winners = hubData.players.filter(p => p.weeks?.[weekNum]?.star);
+            const primaryWinner = winners[0] || null;
+
+            tagEl.textContent = `Week ${weekNum} Trainer of the Week`;
+            if (winners.length > 0) {
+                nameEl.textContent = winners.map(w => w.name).join(" & ");
+                const reason = primaryWinner?.weeks?.[weekNum]?.starReason;
+                reasonEl.textContent = reason
+                    ? `⭐ "${reason}"`
+                    : `⭐ Recognized for standout effort and attitude in Week ${weekNum} training!`;
+            } else {
+                nameEl.textContent = "To Be Announced";
+                reasonEl.textContent = isCoachAuthenticated
+                    ? "Tap ⭐ on any player below (or choose from the dropdown) to update this week's award!"
+                    : "Awarded after Thursday's training session for effort, attitude & teamwork!";
+            }
+
+            if (selectEl) {
+                selectEl.innerHTML = `<option value="">-- Select Star Winner --</option>` +
+                    hubData.players.map(p =>
+                        `<option value="${p.id}" ${primaryWinner && primaryWinner.id === p.id ? "selected" : ""}>${escapeHtml(p.name)}</option>`
+                    ).join("");
+            }
+            if (noteInput) {
+                noteInput.value = primaryWinner?.weeks?.[weekNum]?.starReason || "";
+            }
+        }
 
         function getPlayerSummaryStats(player) {
             let attendedCount = 0;
@@ -3295,10 +3514,10 @@
                 const rec = player.weeks?.[w];
                 if (rec?.attended) {
                     attendedCount++;
-                    if (rec.rating) {
-                        ratingSum += rec.rating;
-                        ratingCount++;
-                    }
+                }
+                if (rec && rec.rating > 0) {
+                    ratingSum += rec.rating;
+                    ratingCount++;
                 }
                 if (rec?.star) starCount++;
             }
@@ -3312,34 +3531,36 @@
             const titleEl = document.getElementById("quick-checkin-title");
             const subEl = document.getElementById("quick-checkin-subtitle");
 
-            titleEl.textContent = `Week ${weekNum} Squad Attendance (${hubData.players.length}/${MAX_SQUAD_SIZE} Players)`;
+            const presentCount = hubData.players.filter(p => Boolean(p.weeks?.[weekNum]?.attended)).length;
+            titleEl.textContent = `Week ${weekNum} Squad Attendance (${presentCount}/${hubData.players.length} Attending)`;
             subEl.textContent = isCoachAuthenticated
-                ? "Tap Present/Absent or award ⭐ Session Stars for this week, or click a name to open their 12-week card."
-                : "Tap any player card to view their full 12-week progress record.";
+                ? "Toggle Attended/Absent or tap ⭐ to set this week's Trainer of the Week."
+                : "See who attended Week " + weekNum + " training or tap any player to view their progress card.";
 
             stripEl.innerHTML = hubData.players.map(player => {
-                const rec = player.weeks?.[weekNum] || { attended: true, rating: 3, star: false };
+                const rec = player.weeks?.[weekNum] || { attended: false, rating: 0, star: false };
+                const isPresent = Boolean(rec.attended);
                 const isStar = Boolean(rec.star);
                 return `
-                    <div class="rounded-xl p-2.5 border ${isStar ? "border-amber-400 bg-amber-50/60" : rec.attended ? "border-pink-200 bg-pink-50/40" : "border-zinc-200 bg-zinc-50"} flex items-center justify-between gap-2 transition">
+                    <div class="rounded-xl p-2.5 border ${isStar ? "border-amber-400 bg-amber-50/70" : isPresent ? "border-pink-300 bg-pink-50/50" : "border-zinc-200 bg-zinc-50"} flex items-center justify-between gap-2 transition">
                         <button onclick="openPlayerWeekRecord('${player.id}')" class="text-left min-w-0 flex-1 group">
                             <div class="text-xs font-extrabold text-zinc-900 truncate group-hover:text-pink-600 flex items-center gap-1">
                                 <span>${escapeHtml(player.name)}</span>
-                                ${isStar ? `<span title="Session Star">⭐</span>` : ""}
+                                ${isStar ? `<span title="Trainer of the Week">🏆</span>` : ""}
                             </div>
                             <div class="text-[11px] text-zinc-500 truncate">${escapeHtml(player.position)}</div>
                         </button>
                         <div class="flex items-center gap-1 shrink-0">
                             ${isCoachAuthenticated ? `
-                                <button onclick="toggleSessionStar('${player.id}', ${weekNum})" title="Toggle Session Star" class="px-1.5 py-1 rounded-lg text-[11px] font-bold ${isStar ? "bg-amber-400 text-zinc-950" : "bg-zinc-200 text-zinc-500 hover:bg-amber-200"}">
+                                <button onclick="toggleSessionStar('${player.id}', ${weekNum})" title="Crown Trainer of the Week" class="px-1.5 py-1 rounded-lg text-[11px] font-bold transition ${isStar ? "bg-amber-400 text-zinc-950 shadow-xs" : "bg-zinc-200 text-zinc-500 hover:bg-amber-200"}">
                                     ⭐
                                 </button>
-                                <button onclick="togglePlayerAttendance('${player.id}', ${weekNum})" class="px-2 py-1 rounded-lg text-[10px] font-bold ${rec.attended ? "bg-pink-600 text-white" : "bg-zinc-200 text-zinc-600"}">
-                                    ${rec.attended ? "In" : "Out"}
+                                <button onclick="togglePlayerAttendance('${player.id}', ${weekNum})" class="px-2 py-1 rounded-lg text-[10px] font-bold transition ${isPresent ? "bg-emerald-600 text-white" : "bg-zinc-200 text-zinc-600 hover:bg-zinc-300"}">
+                                    ${isPresent ? "Attended" : "Absent"}
                                 </button>
                             ` : `
-                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${rec.attended ? "bg-pink-100 text-pink-800" : "bg-zinc-200 text-zinc-600"}">
-                                    ${rec.attended ? "Trained" : "Absent"}
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isPresent ? "bg-emerald-100 text-emerald-800" : "bg-zinc-200 text-zinc-600"}">
+                                    ${isPresent ? "Attended" : "Absent"}
                                 </span>
                             `}
                         </div>
@@ -3353,6 +3574,7 @@
             const addBtn = document.getElementById("add-player-btn");
             const rosterListEl = document.getElementById("squad-roster-list");
             const recordPanelEl = document.getElementById("player-record-panel");
+            const activeWeekNum = curriculum[currentWeekIdx].week;
 
             countPill.textContent = `${hubData.players.length}/${MAX_SQUAD_SIZE}`;
             if (addBtn) {
@@ -3363,8 +3585,10 @@
             rosterListEl.innerHTML = hubData.players.map((player, index) => {
                 const isSelected = player.id === selectedPlayerId;
                 const stats = getPlayerSummaryStats(player);
+                const weekRec = player.weeks?.[activeWeekNum] || { attended: false, rating: 0, star: false };
+                const isPresentThisWeek = Boolean(weekRec.attended);
                 return `
-                    <div onclick="selectPlayer('${player.id}')" class="cursor-pointer rounded-2xl p-4 border transition flex items-center justify-between gap-3 ${
+                    <div onclick="selectPlayer('${player.id}')" class="cursor-pointer rounded-2xl p-3.5 sm:p-4 border transition flex items-center justify-between gap-3 ${
                         isSelected
                             ? "bg-black text-white border-pink-500 shadow-md"
                             : "bg-white text-zinc-900 border-zinc-200/80 hover:border-pink-400"
@@ -3383,8 +3607,34 @@
                                 <div class="text-xs ${isSelected ? "text-pink-300" : "text-zinc-500"}">${escapeHtml(player.position)}</div>
                             </div>
                         </div>
-                        <div class="flex items-center gap-3 shrink-0 text-right">
-                            <div>
+
+                        <div class="flex items-center gap-2.5 shrink-0">
+                            <!-- Direct Week Attendance Toggle on Player Card -->
+                            ${isCoachAuthenticated ? `
+                                <button onclick="event.stopPropagation(); togglePlayerAttendance('${player.id}', ${activeWeekNum})"
+                                    class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold border transition flex items-center gap-1 ${
+                                        isPresentThisWeek
+                                            ? "bg-emerald-600 text-white border-emerald-500 shadow-xs"
+                                            : isSelected
+                                                ? "bg-zinc-900 text-zinc-400 border-zinc-700 hover:text-white"
+                                                : "bg-zinc-100 text-zinc-600 border-zinc-300 hover:bg-zinc-200"
+                                    }" title="Toggle Week ${activeWeekNum} Attendance">
+                                    <span>${isPresentThisWeek ? "✓" : "○"}</span>
+                                    <span>W${activeWeekNum}: ${isPresentThisWeek ? "Attended" : "Absent"}</span>
+                                </button>
+                            ` : `
+                                <span class="px-2.5 py-1 rounded-xl text-[11px] font-bold ${
+                                    isPresentThisWeek
+                                        ? "bg-emerald-100 text-emerald-800"
+                                        : isSelected
+                                            ? "bg-zinc-800 text-zinc-400"
+                                            : "bg-zinc-100 text-zinc-500"
+                                }">
+                                    W${activeWeekNum}: ${isPresentThisWeek ? "Attended" : "Absent"}
+                                </span>
+                            `}
+
+                            <div class="text-right hidden sm:block">
                                 <div class="text-xs font-bold ${isSelected ? "text-pink-400" : "text-pink-600"}">${stats.attendedCount}/12 Wks</div>
                                 <div class="text-[11px] ${isSelected ? "text-zinc-400" : "text-zinc-500"}">Avg ★ ${stats.avgRating}</div>
                             </div>
@@ -3397,7 +3647,6 @@
             if (!selectedPlayer) return;
 
             const stats = getPlayerSummaryStats(selectedPlayer);
-            const activeWeekNum = curriculum[currentWeekIdx].week;
 
             recordPanelEl.innerHTML = `
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-100 pb-4">
@@ -3427,7 +3676,7 @@
                             <div class="text-sm font-extrabold text-pink-400">${stats.attendedCount} / 12</div>
                         </div>
                         <div class="bg-zinc-950 text-white px-3 py-2 rounded-xl text-center border border-pink-500/30">
-                            <div class="text-xs text-zinc-400">Stars</div>
+                            <div class="text-xs text-zinc-400">Awards</div>
                             <div class="text-sm font-extrabold text-amber-400">⭐ ${stats.starCount}</div>
                         </div>
                         ${isCoachAuthenticated ? `
@@ -3441,16 +3690,18 @@
                 <!-- 12-Week Progress Log -->
                 <div class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1">
                     ${curriculum.map(wk => {
-                        const rec = selectedPlayer.weeks?.[wk.week] || { attended: true, rating: 3, star: false, starReason: "", note: "" };
+                        const rec = selectedPlayer.weeks?.[wk.week] || { attended: false, rating: 0, star: false, starReason: "", note: "" };
+                        const isPresent = Boolean(rec.attended);
                         const isHighlighted = wk.week === activeWeekNum;
                         const isStar = Boolean(rec.star);
+                        const currentRating = Number(rec.rating) || 0;
                         return `
                             <div class="rounded-xl p-3.5 border ${isStar ? "border-amber-400 bg-amber-50/40" : isHighlighted ? "border-pink-400 bg-pink-50/40" : "border-zinc-200/80 bg-zinc-50/50"} space-y-2">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                     <div class="flex items-center gap-1.5 flex-wrap">
                                         <span class="px-2 py-0.5 rounded bg-black text-pink-400 text-[11px] font-bold">W${wk.week}</span>
                                         <span class="text-xs font-bold text-zinc-900">${wk.shortTitle}</span>
-                                        ${isStar ? `<span class="px-2 py-0.5 rounded-full bg-amber-400 text-zinc-950 text-[10px] font-extrabold">⭐ Session Star</span>` : ""}
+                                        ${isStar ? `<span class="px-2 py-0.5 rounded-full bg-amber-400 text-zinc-950 text-[10px] font-extrabold">🏆 Trainer of the Week</span>` : ""}
                                     </div>
 
                                     <div class="flex items-center gap-2 flex-wrap">
@@ -3466,26 +3717,29 @@
                                         <!-- Attendance Badge/Button -->
                                         ${isCoachAuthenticated ? `
                                             <button onclick="togglePlayerAttendance('${selectedPlayer.id}', ${wk.week})" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold transition ${
-                                                rec.attended ? "bg-pink-600 text-white" : "bg-zinc-200 text-zinc-600"
+                                                isPresent ? "bg-emerald-600 text-white" : "bg-zinc-200 text-zinc-600 hover:bg-zinc-300"
                                             }">
-                                                ${rec.attended ? "✓ Present" : "✕ Absent"}
+                                                ${isPresent ? "✓ Attended" : "✕ Absent"}
                                             </button>
                                         ` : `
                                             <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${
-                                                rec.attended ? "bg-pink-100 text-pink-800" : "bg-zinc-200 text-zinc-600"
+                                                isPresent ? "bg-emerald-100 text-emerald-800" : "bg-zinc-200 text-zinc-600"
                                             }">
-                                                ${rec.attended ? "✓ Present" : "✕ Absent"}
+                                                ${isPresent ? "✓ Attended" : "✕ Absent"}
                                             </span>
                                         `}
 
-                                        <!-- 1-5 Star Skill Effort Rating -->
-                                        <div class="flex items-center gap-0.5">
-                                            ${[1, 2, 3, 4, 5].map(star => `
-                                                <button ${isCoachAuthenticated ? `onclick="setPlayerRating('${selectedPlayer.id}', ${wk.week}, ${star})"` : "disabled"}
-                                                    class="text-sm leading-none ${star <= (rec.rating || 0) ? "text-pink-500" : "text-zinc-300"} ${isCoachAuthenticated ? "hover:scale-110 cursor-pointer" : "cursor-default"}">
-                                                    ★
-                                                </button>
-                                            `).join("")}
+                                        <!-- 1-5 Star Skill Effort Rating (Defaults to Empty ☆) -->
+                                        <div class="flex items-center gap-0.5" title="Skill Effort Rating">
+                                            ${[1, 2, 3, 4, 5].map(star => {
+                                                const isFilled = star <= currentRating;
+                                                return `
+                                                    <button ${isCoachAuthenticated ? `onclick="setPlayerRating('${selectedPlayer.id}', ${wk.week}, ${star})"` : "disabled"}
+                                                        class="text-sm leading-none ${isFilled ? "text-pink-500" : "text-zinc-300"} ${isCoachAuthenticated ? "hover:scale-110 cursor-pointer" : "cursor-default"}">
+                                                        ${isFilled ? "★" : "☆"}
+                                                    </button>
+                                                `;
+                                            }).join("")}
                                         </div>
                                     </div>
                                 </div>
@@ -3493,12 +3747,12 @@
                                 <!-- Session Star Praise Note -->
                                 ${isStar ? (isCoachAuthenticated ? `
                                     <input type="text" maxlength="80" value="${escapeHtml(rec.starReason || "")}"
-                                        placeholder="Session Star praise (e.g. Best First Touch, Great Teamwork)..."
+                                        placeholder="Trainer of the Week praise (e.g. Best First Touch, Great Teamwork)..."
                                         onchange="updateSessionStarReason('${selectedPlayer.id}', ${wk.week}, this.value)"
                                         class="w-full px-2.5 py-1 rounded-lg border border-amber-300 text-xs font-semibold bg-white text-zinc-800 focus:outline-none focus:border-amber-500">
                                 ` : `
                                     <p class="text-xs font-bold text-amber-800 bg-amber-100/80 px-2.5 py-1 rounded-lg">
-                                        ⭐ ${escapeHtml(rec.starReason || "Session Star Award")}
+                                        🏆 ${escapeHtml(rec.starReason || "Trainer of the Week Award")}
                                     </p>
                                 `) : ""}
 
@@ -3532,7 +3786,7 @@
             return Math.hypot(x2 - x1, y2 - y1);
         }
 
-        // Build animated drill elements & timeline sequence for Under-11 players
+        // Build animated drill elements & timeline sequence
         function buildDrillSimulation(diagram) {
             const layer = drillElementsEl;
             layer.innerHTML = "";
@@ -3676,16 +3930,19 @@
 
         // 7v7 Matchday Formation, Goal Kick & Kick-In Visual Board + Interactive Editor
         window.setMatchdayFormation = function (formationKey) {
+            if (!isCoachAuthenticated) return;
             matchdayFormation = formationKey;
             renderMatchdayView();
         };
 
         window.setMatchdayBoard = function (mode) {
+            if (!isCoachAuthenticated) return;
             matchdayBoardMode = mode;
             renderMatchdayView();
         };
 
         window.setMatchdayTool = function (tool) {
+            if (!isCoachAuthenticated) return;
             matchdayTool = tool;
             const tools = ["drag", "run", "pass", "dribble"];
             tools.forEach(t => {
@@ -3995,8 +4252,9 @@
         }
 
         function getActiveMatchdayLayout() {
-            const key = getLayoutKey();
-            const def = getDefaultMatchdayBoard(matchdayFormation, matchdayBoardMode);
+            const effectiveMode = isCoachAuthenticated ? matchdayBoardMode : "attack";
+            const key = `${matchdayFormation}_${effectiveMode}`;
+            const def = getDefaultMatchdayBoard(matchdayFormation, effectiveMode);
             if (!customMatchdayLayouts[key]) {
                 customMatchdayLayouts[key] = {
                     players: def.players.map(p => ({ ...p })),
@@ -4136,7 +4394,8 @@
             const { meta, state } = getActiveMatchdayLayout();
             const lineup = hubData.matchdayLineup || createDefaultMatchdayLineup(hubData.players);
 
-            const retreatHtml = meta.retreatLine ? `
+            // Only show Retreat Line & Tactical Arrows in Coach Mode (Parent View shows positions only)
+            const retreatHtml = (isCoachAuthenticated && meta.retreatLine) ? `
                 <g>
                     <line x1="300" y1="16" x2="300" y2="364" stroke="#fde047" stroke-width="3" stroke-dasharray="7 5" />
                     <rect x="242" y="20" width="116" height="17" rx="4" fill="#09090b" stroke="#fde047" stroke-width="1.2" />
@@ -4144,23 +4403,24 @@
                 </g>
             ` : "";
 
-            const arrowsHtml = state.arrows.map(a => {
+            const arrowsHtml = isCoachAuthenticated ? state.arrows.map(a => {
                 const isRun = a.type === "run";
                 const isDribble = a.type === "dribble";
                 const stroke = isRun ? "#f472b6" : isDribble ? "#fde047" : "#ffffff";
                 const dash = isRun ? `stroke-dasharray="4 4"` : isDribble ? `stroke-dasharray="7 4"` : "";
                 const marker = isRun ? "url(#md-arrow-run)" : isDribble ? "url(#md-arrow-dribble)" : "url(#md-arrow-pass)";
-                const handles = isCoachAuthenticated ? `
-                    <circle cx="${a.x1}" cy="${a.y1}" r="7" fill="#ffffff" stroke="#09090b" stroke-width="2" class="cursor-grab" />
-                    <circle cx="${a.x2}" cy="${a.y2}" r="8" fill="#fde047" stroke="#09090b" stroke-width="2" class="cursor-grab" />
-                ` : "";
                 return `<g>
                     <line x1="${a.x1}" y1="${a.y1}" x2="${a.x2}" y2="${a.y2}" stroke="${stroke}" stroke-width="2.6" ${dash} marker-end="${marker}" />
-                    ${handles}
+                    <circle cx="${a.x1}" cy="${a.y1}" r="7" fill="#ffffff" stroke="#09090b" stroke-width="2" class="cursor-grab" />
+                    <circle cx="${a.x2}" cy="${a.y2}" r="8" fill="#fde047" stroke="#09090b" stroke-width="2" class="cursor-grab" />
                 </g>`;
-            }).join("");
+            }).join("") : "";
 
-            const playersHtml = state.players.map(p => {
+            const visiblePlayers = isCoachAuthenticated
+                ? state.players
+                : state.players.filter(p => !p.fixedName);
+
+            const playersHtml = visiblePlayers.map(p => {
                 const fill = p.team === "gk" ? "#facc15" : p.team === "black" ? "#18181b" : "#ec4899";
                 const stroke = p.team === "gk" ? "#09090b" : p.team === "black" ? "#f472b6" : "#09090b";
                 const textFill = p.team === "gk" ? "#09090b" : "#ffffff";
@@ -4180,15 +4440,50 @@
         function renderMatchdayView() {
             const { meta } = getActiveMatchdayLayout();
 
-            // Update formation tabs & headings
+            // Render Matchday Player of the Week Banner
+            const mdPotw = hubData.matchdayPotw || { name: "", reason: "" };
+            const mdPotwNameEl = document.getElementById("matchday-potw-name");
+            const mdPotwReasonEl = document.getElementById("matchday-potw-reason");
+            const mdPotwSelect = document.getElementById("matchday-potw-select");
+            const mdPotwNoteInput = document.getElementById("matchday-potw-note-input");
+
+            if (mdPotwNameEl) {
+                mdPotwNameEl.textContent = mdPotw.name || "To Be Announced";
+            }
+            if (mdPotwReasonEl) {
+                mdPotwReasonEl.textContent = mdPotw.name
+                    ? (mdPotw.reason ? `🏅 "${mdPotw.reason}"` : `🏅 Standout 7v7 matchday performance!`)
+                    : "Awarded after Sunday's 7v7 fixture for standout effort, teamwork & attitude!";
+            }
+            if (mdPotwSelect) {
+                mdPotwSelect.innerHTML = `<option value="">-- Select Matchday POTW --</option>` +
+                    hubData.players.map(p =>
+                        `<option value="${escapeHtml(p.name)}" ${mdPotw.name === p.name ? "selected" : ""}>${escapeHtml(p.name)}</option>`
+                    ).join("");
+            }
+            if (mdPotwNoteInput) {
+                mdPotwNoteInput.value = mdPotw.reason || "";
+            }
+
+            // Update formation headings
             const pill = document.getElementById("md-formation-pill");
             const heading = document.getElementById("md-main-heading");
             const sub = document.getElementById("md-main-sub");
             const rolesHeading = document.getElementById("md-roles-heading");
+            const lineupSub = document.getElementById("md-lineup-sub");
             if (pill) pill.textContent = `7v7 MATCHDAY • ${matchdayFormation}`;
-            if (heading) heading.textContent = `${matchdayFormation} Formation, Goal Kick & Kick-In Setup`;
+            if (heading) {
+                heading.textContent = isCoachAuthenticated
+                    ? `${matchdayFormation} Formation, Goal Kick & Kick-In Setup`
+                    : `${matchdayFormation} Matchday Player Positions`;
+            }
             if (sub) sub.textContent = meta.subtitle;
             if (rolesHeading) rolesHeading.textContent = `${matchdayFormation} Player Responsibilities`;
+            if (lineupSub) {
+                lineupSub.textContent = isCoachAuthenticated
+                    ? "Synced with your Matchday Google Sheet tab or editable below."
+                    : "Starting 7 positions & 3 rolling substitutes.";
+            }
 
             ["3-2-1", "2-3-1", "3-1-2", "2-2-2"].forEach(f => {
                 const fBtn = document.getElementById(`md-form-${f}`);
@@ -4214,8 +4509,8 @@
                     : extraCol + "px-3 py-2.5 rounded-xl text-xs font-bold bg-zinc-100 text-zinc-800 hover:bg-zinc-200 transition text-center";
             });
 
-            document.getElementById("md-board-tag").textContent = meta.tag;
-            document.getElementById("md-board-title").textContent = meta.title;
+            document.getElementById("md-board-tag").textContent = isCoachAuthenticated ? meta.tag : `7v7 Positions • ${matchdayFormation}`;
+            document.getElementById("md-board-title").textContent = isCoachAuthenticated ? meta.title : "Player Positions on the Pitch";
 
             renderMatchdayBoardLayer();
             bindMatchdaySvgInteractions();
@@ -4301,7 +4596,6 @@
                 `<span class="w-2 h-2 rounded-full ${i === activeStepIdx ? "bg-pink-500 scale-125" : i < activeStepIdx ? "bg-pink-300/60" : "bg-zinc-700"} transition"></span>`
             ).join("");
 
-            // Compute sequential positions for each player
             const pos = players.map(p => ({ x: p.startX, y: p.startY, moving: false }));
             for (let s = 0; s <= activeStepIdx; s++) {
                 const st = steps[s];
@@ -4365,7 +4659,7 @@
             if (simRafId) cancelAnimationFrame(simRafId);
             simLastTimestamp = performance.now();
             const tick = (now) => {
-                if (simPlaying && currentView === "plan") {
+                if (simPlaying && currentView === "plan" && isCoachAuthenticated) {
                     const dt = Math.min(100, now - simLastTimestamp);
                     simElapsedMs += dt * simSpeed;
                     renderSimFrame(simElapsedMs);
@@ -4408,6 +4702,8 @@
 
         function renderWeek() {
             renderWeekTabs();
+            renderTrainerAwardBanner();
+
             const weekObj = curriculum[currentWeekIdx];
             const phaseObj = weekObj.phases[currentPhaseIdx];
 
@@ -4416,6 +4712,20 @@
             document.getElementById("week-goal").textContent = weekObj.goal;
             document.getElementById("week-gk-focus").textContent = weekObj.gkFocus;
             document.getElementById("week-rainy-day").textContent = weekObj.rainyDay;
+
+            // Simple 4-part summary for Parent View
+            const parentSummaryGrid = document.getElementById("parent-phase-summary-grid");
+            if (parentSummaryGrid) {
+                parentSummaryGrid.innerHTML = weekObj.phases.map((ph, idx) => `
+                    <div class="rounded-xl p-3 bg-zinc-50 border border-zinc-200/80">
+                        <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-pink-600">
+                            <span>Part ${idx + 1} &bull; ${ph.name}</span>
+                            <span>${ph.duration}m</span>
+                        </div>
+                        <div class="text-xs font-extrabold text-zinc-900 mt-1">${ph.title}</div>
+                    </div>
+                `).join("");
+            }
 
             equipmentListEl.innerHTML = weekObj.equipment.map(item =>
                 `<li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-pink-500 shrink-0"></span><span>${item}</span></li>`
@@ -4454,7 +4764,6 @@
 
             document.getElementById("drill-progression").textContent = phaseObj.progression;
 
-            // Reset timer to phase duration if in phase mode and not running
             if (!isTimerRunning && timerMode === "phase") {
                 timerSeconds = phaseObj.duration * 60;
                 updateTimerDisplay();
