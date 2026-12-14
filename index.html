@@ -3108,6 +3108,7 @@
             const mdPotwCoachCtrl = document.getElementById("matchday-potw-coach-controls");
             const mdCoachViewCtrl = document.getElementById("md-coach-view-controls");
             const mdFormationBar = document.getElementById("md-formation-bar");
+            const mdFormationHint = document.getElementById("md-formation-hint");
             const mdCoachToolbar = document.getElementById("md-coach-toolbar");
             const mdCoachHint = document.getElementById("md-coach-hint");
             const mdInlineSheetBtn = document.getElementById("md-inline-sheet-btn");
@@ -3143,6 +3144,7 @@
                 if (mdPotwCoachCtrl) { mdPotwCoachCtrl.classList.remove("hidden"); mdPotwCoachCtrl.classList.add("flex"); }
                 if (mdCoachViewCtrl) { mdCoachViewCtrl.classList.remove("hidden"); mdCoachViewCtrl.classList.add("grid"); }
                 if (mdFormationBar) { mdFormationBar.classList.remove("hidden"); mdFormationBar.classList.add("flex"); }
+                if (mdFormationHint) mdFormationHint.classList.remove("hidden");
                 if (mdCoachToolbar) { mdCoachToolbar.classList.remove("hidden"); mdCoachToolbar.classList.add("flex"); }
                 if (mdCoachHint) mdCoachHint.classList.remove("hidden");
                 if (mdInlineSheetBtn) mdInlineSheetBtn.classList.remove("hidden");
@@ -3175,10 +3177,11 @@
                 if (phaseCards) { phaseCards.classList.add("hidden"); phaseCards.classList.remove("grid"); }
                 if (coachDrillWorkspace) { coachDrillWorkspace.classList.add("hidden"); coachDrillWorkspace.classList.remove("grid"); }
 
-                // Clean Parent View for Matchday (Matchday POTW + Positions & Lineup only)
+                // Parent View for Matchday: Matchday POTW + Formation Position Tabs + Positions & Lineup only
                 if (mdPotwCoachCtrl) { mdPotwCoachCtrl.classList.add("hidden"); mdPotwCoachCtrl.classList.remove("flex"); }
                 if (mdCoachViewCtrl) { mdCoachViewCtrl.classList.add("hidden"); mdCoachViewCtrl.classList.remove("grid"); }
-                if (mdFormationBar) { mdFormationBar.classList.add("hidden"); mdFormationBar.classList.remove("flex"); }
+                if (mdFormationBar) { mdFormationBar.classList.remove("hidden"); mdFormationBar.classList.add("flex"); }
+                if (mdFormationHint) mdFormationHint.classList.add("hidden");
                 if (mdCoachToolbar) { mdCoachToolbar.classList.add("hidden"); mdCoachToolbar.classList.remove("flex"); }
                 if (mdCoachHint) mdCoachHint.classList.add("hidden");
                 if (mdInlineSheetBtn) mdInlineSheetBtn.classList.add("hidden");
@@ -3930,7 +3933,6 @@
 
         // 7v7 Matchday Formation, Goal Kick & Kick-In Visual Board + Interactive Editor
         window.setMatchdayFormation = function (formationKey) {
-            if (!isCoachAuthenticated) return;
             matchdayFormation = formationKey;
             renderMatchdayView();
         };
